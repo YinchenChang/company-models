@@ -37,7 +37,7 @@
 **檔案：** `build_fortinet.py`（Excel 產生器，全部活公式；含敏感度整本重算）、`gen_html_json.py`（依列標籤產生 `html.json`）、`segments.json`、`make_fortinet.sh`、`data/`（`research_fortinet.md`、`facts_fortinet.csv`、`make_research.py`、`check_clause8.py`、`sens_v03_20261224.json`（前一版在 `data/_待刪除/`）、`tk_names.txt`、`tokenomics_snapshot_v22.0.json`）、`dist/`。共用位置：`software_ai/data/relmult_hist/companies.d/fortinet.json`、`peer_ps.d/20261202/fortinet.csv`；`raw/FTNT.txt` 已存在，未修改。共用庫產物 `out/fortinet.json`、`out/peer_ps_20261202_fortinet.json` 由 `data/tools/relmult_hist.py`、`peer_ps_current.py` 產生（工作單 G11 第 7 條 c、d）。
 
 ## v0.4 版本要點（2026-12-29；Gemini 稽核成立項目修正）
-- 目標價、評等不變（@TP@）。
+- 目標價、評等不變（187.71 美元，以 2026-12-24 收盤 202.14 計上檔 −7.1%，評等中立不變）。
 - Tokenomics 快照更新到 v22.6：只有 Astra 層級價格下降，基準目標價不變。
 - 績效型股票改用 10-K 的 0.4 百萬股（只作敏感度）。
 

@@ -2,36 +2,36 @@
  {
   "page": "Fortinet",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-23）",
-  "value": 199.410004,
+  "label": "最新收盤（2026-12-24）",
+  "value": 202.139999,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Fortinet",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
   "page": "Fortinet",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 199.410004,
+  "value": 202.139999,
   "source": "In!E9"
  },
  {
@@ -59,28 +59,28 @@
   "page": "Fortinet",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 192.157112356547,
+  "value": 193.581359228327,
   "source": "Val!B29"
  },
  {
   "page": "Fortinet",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 186.914494236976,
+  "value": 188.305855620749,
   "source": "Val!C29"
  },
  {
   "page": "Fortinet",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 179.276058073504,
+  "value": 180.630504206131,
   "source": "Val!D29"
  },
  {
   "page": "Fortinet",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.06566603485950984,
+  "value": -0.07140647770068997,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -311,42 +311,42 @@
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 3.53321245102903,
+  "value": 3.53293991344108,
   "source": "PL!F138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 3.98380138617456,
+  "value": 3.98311459060309,
   "source": "PL!G138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 4.48663860489442,
+  "value": 4.4854749270845,
   "source": "PL!H138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 4.97663917830069,
+  "value": 4.97495376518542,
   "source": "PL!I138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 5.48060324466445,
+  "value": 5.47835131089869,
   "source": "PL!J138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 5.99103183432397,
+  "value": 5.98817645433069,
   "source": "PL!K138"
  },
  {
@@ -478,779 +478,807 @@
  {
   "page": "Fortinet",
   "fig": "圖1",
-  "label": "敏感度：PSU 計入比例（高案）",
-  "value": 186.307105402494,
+  "label": "敏感度：未歸屬 PSU（績效型，達標機率無證據）（低案）",
+  "value": 187.705893668989,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "圖3",
+  "label": "敏感度相對基準：未歸屬 PSU（績效型，達標機率無證據）（低案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "圖1",
+  "label": "敏感度：未歸屬 PSU（績效型，達標機率無證據）（高案）",
+  "value": 187.705893668989,
   "source": "Sens!E12"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
+  "label": "敏感度相對基準：未歸屬 PSU（績效型，達標機率無證據）（高案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "圖1",
+  "label": "敏感度：PSU 計入比例（高案）",
+  "value": 187.689026427679,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "圖3",
   "label": "敏感度相對基準：PSU 計入比例（高案）",
-  "value": -4.5269028656425014e-05,
+  "value": -8.985994515298135e-05,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整後；兩來源原始值皆 1.04）（低案）",
-  "value": 188.378240071889,
-  "source": "Sens!D13"
+  "value": 189.768454662753,
+  "source": "Sens!D14"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整後；兩來源原始值皆 1.04）（低案）",
-  "value": 0.011071005397195854,
+  "value": 0.010988259097507225,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整後；兩來源原始值皆 1.04）（高案）",
-  "value": 184.545610187487,
-  "source": "Sens!E13"
+  "value": 185.936103323686,
+  "source": "Sens!E14"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整後；兩來源原始值皆 1.04）（高案）",
-  "value": -0.009499634550703018,
+  "value": -0.009428528378677026,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低案）",
-  "value": 189.227831641675,
-  "source": "Sens!D14"
+  "value": 190.617994989217,
+  "source": "Sens!D15"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低案）",
-  "value": 0.015630966262700774,
+  "value": 0.015514170936813398,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高案）",
-  "value": 183.954621698156,
-  "source": "Sens!E14"
+  "value": 185.345166027571,
+  "source": "Sens!E15"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高案）",
-  "value": -0.012671610920468646,
+  "value": -0.012576736911527386,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：永續成長率（低案）",
-  "value": 186.15303857679,
-  "source": "Sens!D15"
+  "value": 187.543360258115,
+  "source": "Sens!D16"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（低案）",
-  "value": -0.0008721824784446719,
+  "value": -0.0008658940201452525,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：永續成長率（高案）",
-  "value": 186.478040875212,
-  "source": "Sens!E15"
+  "value": 187.868427079862,
+  "source": "Sens!E16"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（高案）",
-  "value": 0.0008721824784447829,
+  "value": 0.0008658940201398124,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（Sens 用）（低案）",
-  "value": 189.542169412125,
-  "source": "Sens!D16"
+  "value": 190.933117934182,
+  "source": "Sens!D17"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（Sens 用）（低案）",
-  "value": 0.017318092150923947,
+  "value": 0.017192983140337903,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（Sens 用）（高案）",
-  "value": 183.680076841769,
-  "source": "Sens!E16"
+  "value": 185.069932521316,
+  "source": "Sens!E17"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（Sens 用）（高案）",
-  "value": -0.014145158735056396,
+  "value": -0.014043038799417817,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：RONIC 高於 WACC 的幅度（高案）",
-  "value": 188.611701297283,
-  "source": "Sens!E17"
+  "value": 190.002394452361,
+  "source": "Sens!E18"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 高於 WACC 的幅度（高案）",
-  "value": 0.012324047552119355,
+  "value": 0.012234569402608919,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）（高案）",
-  "value": 192.593926468649,
-  "source": "Sens!E18"
+  "value": 193.985293385059,
+  "source": "Sens!E19"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）（高案）",
-  "value": 0.033697601133438004,
+  "value": 0.033453396658623014,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：終值折現時點（1＝最後預測年度 FY2032 年底，工作單 G14 第 2 節第 3 點（低案）",
-  "value": 187.148082126946,
-  "source": "Sens!D19"
+  "value": 188.538621134247,
+  "source": "Sens!D20"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：終值折現時點（1＝最後預測年度 FY2032 年底，工作單 G14 第 2 節第 3 點（低案）",
-  "value": 0.004468453904431957,
+  "value": 0.004436341603244909,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：每受保護單位模組數（低案）",
-  "value": 185.420131059793,
-  "source": "Sens!D20"
+  "value": 186.810298798752,
+  "source": "Sens!D21"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：每受保護單位模組數（低案）",
-  "value": -0.0048058721646342395,
+  "value": -0.004771266648751826,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：每受保護單位模組數（高案）",
-  "value": 186.699286297233,
-  "source": "Sens!E20"
+  "value": 188.089720041948,
+  "source": "Sens!E21"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：每受保護單位模組數（高案）",
-  "value": 0.0020596594991288963,
+  "value": 0.00204482856375221,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：每模組每受保護單位年價（低案）",
-  "value": 184.972426726689,
-  "source": "Sens!D21"
+  "value": 186.362501363633,
+  "source": "Sens!D22"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組每受保護單位年價（低案）",
-  "value": -0.007208808246951359,
+  "value": -0.007156899973130515,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：每模組每受保護單位年價（高案）",
-  "value": 186.763244059105,
-  "source": "Sens!E21"
+  "value": 188.153691104107,
+  "source": "Sens!E22"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組每受保護單位年價（高案）",
-  "value": 0.0024029360823172308,
+  "value": 0.0023856333243732486,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：代理身分單價 ÷ AI 前單位單價（低案）",
-  "value": 184.316381369988,
-  "source": "Sens!D22"
+  "value": 185.69540111877,
+  "source": "Sens!D23"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：代理身分單價 ÷ AI 前單位單價（低案）",
-  "value": -0.010729960361615554,
+  "value": -0.010710865337901443,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：代理身分單價 ÷ AI 前單位單價（高案）",
-  "value": 191.245171672169,
-  "source": "Sens!E22"
+  "value": 192.663474079406,
+  "source": "Sens!E23"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：代理身分單價 ÷ AI 前單位單價（高案）",
-  "value": 0.026458512013638913,
+  "value": 0.026411426479551414,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：受保護代理身分數（每 1 個 AI 前單位）FY2026（低案）",
-  "value": 186.416612755543,
-  "source": "Sens!D23"
+  "value": 187.807576830863,
+  "source": "Sens!D24"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護代理身分數（每 1 個 AI 前單位）FY2026（低案）",
-  "value": 0.0005424830891220811,
+  "value": 0.0005417153392812679,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：受保護代理身分數（每 1 個 AI 前單位）FY2026（高案）",
-  "value": 185.982902633653,
-  "source": "Sens!E23"
+  "value": 187.371248596415,
+  "source": "Sens!E24"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護代理身分數（每 1 個 AI 前單位）FY2026（高案）",
-  "value": -0.0017853427193307292,
+  "value": -0.0017828160109033542,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（低案）",
-  "value": 187.000872428828,
-  "source": "Sens!D24"
+  "value": 188.395363416503,
+  "source": "Sens!D25"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（低案）",
-  "value": 0.0036783442961056956,
+  "value": 0.0036731385149249007,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（高案）",
-  "value": 185.336727229379,
-  "source": "Sens!E24"
+  "value": 186.721172522419,
+  "source": "Sens!E25"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（高案）",
-  "value": -0.005253520442049298,
+  "value": -0.005246085390938848,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
-  "value": 185.736948786538,
-  "source": "Sens!D25"
+  "value": 187.125243928359,
+  "source": "Sens!D26"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
-  "value": -0.003105435758680608,
+  "value": -0.0030934017535643177,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
-  "value": 187.507611510824,
-  "source": "Sens!E25"
+  "value": 188.90220720496,
+  "source": "Sens!E26"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
-  "value": 0.006398133975169751,
+  "value": 0.006373340296286223,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（低案）",
-  "value": 186.195074277677,
-  "source": "Sens!D26"
+  "value": 187.585403218991,
+  "source": "Sens!D27"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（低案）",
-  "value": -0.0006465668322735985,
+  "value": -0.0006419108512942806,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（高案）",
-  "value": 186.556470622649,
-  "source": "Sens!E26"
+  "value": 187.946874568984,
+  "source": "Sens!E27"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（高案）",
-  "value": 0.001293133664547419,
+  "value": 0.00128382170258301,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（低案）",
-  "value": 187.096642431239,
-  "source": "Sens!D27"
+  "value": 188.487158807847,
+  "source": "Sens!D28"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（低案）",
-  "value": 0.004192364772078072,
+  "value": 0.004162176922562377,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（高案）",
-  "value": 185.466798027334,
-  "source": "Sens!E27"
+  "value": 186.856975470886,
+  "source": "Sens!E28"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（高案）",
-  "value": -0.004555399404232108,
+  "value": -0.0045225974608982256,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
-  "value": 187.242538288388,
-  "source": "Sens!D28"
+  "value": 188.633084067423,
+  "source": "Sens!D29"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
-  "value": 0.004975422682135244,
+  "value": 0.0049395912952474585,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
-  "value": 182.108393218784,
-  "source": "Sens!E28"
+  "value": 183.497887837533,
+  "source": "Sens!E29"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
-  "value": -0.022580760109457865,
+  "value": -0.02241808048327265,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（低案）",
-  "value": 186.971650043927,
-  "source": "Sens!D29"
+  "value": 188.362139293702,
+  "source": "Sens!D30"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（低案）",
-  "value": 0.003521500777073694,
+  "value": 0.00349613755799405,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（高案）",
-  "value": 183.7236098297,
-  "source": "Sens!E29"
+  "value": 185.113433653021,
+  "source": "Sens!E30"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（高案）",
-  "value": -0.013911506791718709,
+  "value": -0.01381128724993419,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
-  "value": 186.912478836806,
-  "source": "Sens!D30"
+  "value": 188.302956915814,
+  "source": "Sens!D31"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
-  "value": 0.003203914776421124,
+  "value": 0.003180844432502994,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
-  "value": 184.823191948988,
-  "source": "Sens!E30"
+  "value": 186.213235551927,
+  "source": "Sens!E31"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
-  "value": -0.008009786941055252,
+  "value": -0.00795211108125482,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Product 2026 年第四季年增（對 2025 年第四季 691.1）（低案）",
-  "value": 184.36105722839,
-  "source": "Sens!D31"
+  "value": 185.736796853143,
+  "source": "Sens!D32"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 2026 年第四季年增（對 2025 年第四季 691.1）（低案）",
-  "value": -0.010490174359504834,
+  "value": -0.010490330257388769,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Product 2026 年第四季年增（對 2025 年第四季 691.1）（高案）",
-  "value": 188.570711838628,
-  "source": "Sens!E31"
+  "value": 189.977928456503,
+  "source": "Sens!E32"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 2026 年第四季年增（對 2025 年第四季 691.1）（高案）",
-  "value": 0.012104047337884394,
+  "value": 0.01210422722006066,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2026（Service）（低案）",
-  "value": 184.211122514115,
-  "source": "Sens!D32"
+  "value": 185.585742017149,
+  "source": "Sens!D33"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2026（Service）（低案）",
-  "value": -0.011294909780369289,
+  "value": -0.011295072362399128,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2026（Service）（高案）",
-  "value": 188.446499009415,
-  "source": "Sens!E32"
+  "value": 189.852679539752,
+  "source": "Sens!E33"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2026（Service）（高案）",
-  "value": 0.011437367417381328,
+  "value": 0.011436965716956848,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2032（Service）（低案）",
-  "value": 184.429078817425,
-  "source": "Sens!D33"
+  "value": 185.814134771365,
+  "source": "Sens!D34"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2032（Service）（低案）",
-  "value": -0.010125086245357018,
+  "value": -0.010078313795303884,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2032（Service）（高案）",
-  "value": 188.309488626162,
-  "source": "Sens!E33"
+  "value": 189.705162571827,
+  "source": "Sens!E34"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2032（Service）（高案）",
-  "value": 0.010701999967868137,
+  "value": 0.010651071544741209,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2027（低案）",
-  "value": 173.37397971468,
-  "source": "Sens!D34"
+  "value": 174.659127916212,
+  "source": "Sens!D35"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2027（低案）",
-  "value": -0.0694604434517545,
+  "value": -0.06950642570544119,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2027（高案）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2027（高案）",
-  "value": 0.042224632404427975,
+  "value": 0.042224001746693274,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2032（低案）",
-  "value": 185.683593872266,
-  "source": "Sens!D35"
+  "value": 187.073817665708,
+  "source": "Sens!D36"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2032（低案）",
-  "value": -0.003391804326490222,
+  "value": -0.003367374305229043,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2032（高案）",
-  "value": 186.986918811412,
-  "source": "Sens!E35"
+  "value": 188.37741095663,
+  "source": "Sens!E36"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2032（高案）",
-  "value": 0.003603451898850585,
+  "value": 0.003577497086080683,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：經銷商流失（FY2028 一次性損失受保護單位與 Product 比例）（高案）",
-  "value": 183.558428126164,
-  "source": "Sens!E36"
+  "value": 184.948201237678,
+  "source": "Sens!E37"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：經銷商流失（FY2028 一次性損失受保護單位與 Product 比例）（高案）",
-  "value": -0.01479807644543052,
+  "value": -0.014691560171115725,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率（最近四季，核心率；扣 AI 增量前）（低案）",
-  "value": 182.675441937251,
-  "source": "Sens!D37"
+  "value": 184.065027324586,
+  "source": "Sens!D38"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率（最近四季，核心率；扣 AI 增量前）（低案）",
-  "value": -0.01953727420752549,
+  "value": -0.019396654379022937,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率（最近四季，核心率；扣 AI 增量前）（高案）",
-  "value": 188.516307975171,
-  "source": "Sens!E37"
+  "value": 189.907126579544,
+  "source": "Sens!E38"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率（最近四季，核心率；扣 AI 增量前）（高案）",
-  "value": 0.011812048809275444,
+  "value": 0.011727031408170774,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率每年改善（低案）",
-  "value": 184.669205179268,
-  "source": "Sens!D38"
+  "value": 186.059219192343,
+  "source": "Sens!D39"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率每年改善（低案）",
-  "value": -0.008836270711257477,
+  "value": -0.008772630653515079,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率每年改善（高案）",
-  "value": 188.785041546099,
-  "source": "Sens!E38"
+  "value": 190.175905383957,
+  "source": "Sens!E39"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率每年改善（高案）",
-  "value": 0.013254406066878222,
+  "value": 0.013158945980267234,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：股票薪酬（SBC，non-GAAP 調節項）占營收（低案）",
-  "value": 187.066030107886,
-  "source": "Sens!D39"
+  "value": 188.456542593261,
+  "source": "Sens!D40"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬（SBC，non-GAAP 調節項）占營收（低案）",
-  "value": 0.004028061121410964,
+  "value": 0.003999069552902412,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：股票薪酬（SBC，non-GAAP 調節項）占營收（高案）",
-  "value": 185.438317023081,
-  "source": "Sens!E39"
+  "value": 186.828485651262,
+  "source": "Sens!E40"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬（SBC，non-GAAP 調節項）占營收（高案）",
-  "value": -0.004708263756260211,
+  "value": -0.00467437649706548,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：SBC 占營收每年下降（低案）",
-  "value": 185.114911481455,
-  "source": "Sens!D40"
+  "value": 186.505017455544,
+  "source": "Sens!D41"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC 占營收每年下降（低案）",
-  "value": -0.006444058538067399,
+  "value": -0.006397647883996105,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：SBC 占營收每年下降（高案）",
-  "value": 187.516167970547,
-  "source": "Sens!E40"
+  "value": 188.906769882434,
+  "source": "Sens!E41"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC 占營收每年下降（高案）",
-  "value": 0.006444058538067621,
+  "value": 0.006397647883995994,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：收購無形資產年攤銷（年化最近一季）（低案）",
-  "value": 186.314915215435,
-  "source": "Sens!D41"
+  "value": 187.705268998706,
+  "source": "Sens!D42"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（低案）",
-  "value": -3.3518973613366754e-06,
+  "value": -3.327920454654354e-06,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：收購無形資產年攤銷（年化最近一季）（高案）",
-  "value": 186.315915470777,
-  "source": "Sens!E41"
+  "value": 187.706269510543,
+  "source": "Sens!E42"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（高案）",
-  "value": 2.0167119532121802e-06,
+  "value": 2.002289574587479e-06,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率（利息收入淨額占平均餘額）（低案）",
-  "value": 186.315539726001,
-  "source": "Sens!D42"
+  "value": 187.705893668989,
+  "source": "Sens!D43"
  },
  {
   "page": "Fortinet",
@@ -1263,8 +1291,8 @@
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率（利息收入淨額占平均餘額）（高案）",
-  "value": 186.315539726001,
-  "source": "Sens!E42"
+  "value": 187.705893668989,
+  "source": "Sens!E43"
  },
  {
   "page": "Fortinet",
@@ -1277,525 +1305,525 @@
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：有效稅率（GAAP 與 non-GAAP 預測用）（低案）",
-  "value": 186.313846124011,
-  "source": "Sens!D43"
+  "value": 187.704222550325,
+  "source": "Sens!D44"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（GAAP 與 non-GAAP 預測用）（低案）",
-  "value": -9.089966368169833e-06,
+  "value": -8.902856651671343e-06,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：有效稅率（GAAP 與 non-GAAP 預測用）（高案）",
-  "value": 186.317233527425,
-  "source": "Sens!E43"
+  "value": 187.707564981786,
+  "source": "Sens!E44"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（GAAP 與 non-GAAP 預測用）（高案）",
-  "value": 9.091036778263728e-06,
+  "value": 8.90389089192034e-06,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率（NOPAT 用）（低案）",
-  "value": 187.321723572821,
-  "source": "Sens!D44"
+  "value": 188.712289874811,
+  "source": "Sens!D45"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率（NOPAT 用）（低案）",
-  "value": 0.005400429015742558,
+  "value": 0.005361558905532915,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率（NOPAT 用）（高案）",
-  "value": 184.973961263573,
-  "source": "Sens!E44"
+  "value": 186.364032061226,
+  "source": "Sens!E45"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率（NOPAT 用）（高案）",
-  "value": -0.007200572020996998,
+  "value": -0.007148745207379181,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：折舊（不含收購無形資產攤銷）占營收（低案）",
-  "value": 186.200666127735,
-  "source": "Sens!D45"
+  "value": 187.590993650223,
+  "source": "Sens!D46"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊（不含收購無形資產攤銷）占營收（低案）",
-  "value": -0.0006165540374942768,
+  "value": -0.0006121279226779519,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：折舊（不含收購無形資產攤銷）占營收（高案）",
-  "value": 186.597064223006,
-  "source": "Sens!E45"
+  "value": 187.98748291558,
+  "source": "Sens!E46"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊（不含收購無形資產攤銷）占營收（高案）",
-  "value": 0.001511009212752823,
+  "value": 0.0015001619879211336,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（含房地產購置）（低案）",
-  "value": 187.189362711511,
-  "source": "Sens!D46"
+  "value": 188.579917630535,
+  "source": "Sens!D47"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（含房地產購置）（低案）",
-  "value": 0.004690016660956253,
+  "value": 0.004656347994524301,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（含房地產購置）（高案）",
-  "value": 185.801969378064,
-  "source": "Sens!E46"
+  "value": 187.192205201783,
+  "source": "Sens!E47"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（含房地產購置）（高案）",
-  "value": -0.0027564547149006025,
+  "value": -0.0027366666925859873,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入）（低案）",
-  "value": 185.789477040352,
-  "source": "Sens!D47"
+  "value": 187.179709627647,
+  "source": "Sens!D48"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入）（低案）",
-  "value": -0.0028235040749827744,
+  "value": -0.002803236654198682,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入）（高案）",
-  "value": 186.84160241165,
-  "source": "Sens!E47"
+  "value": 188.232077710331,
+  "source": "Sens!E48"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入）（高案）",
-  "value": 0.0028235040749828855,
+  "value": 0.002803236654198571,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：年度買回（占用現金，不計入 DCF）（低案）",
-  "value": 185.056152935514,
-  "source": "Sens!D48"
+  "value": 186.452413545767,
+  "source": "Sens!D49"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：年度買回（占用現金，不計入 DCF）（低案）",
-  "value": -0.006759429687609897,
+  "value": -0.006677894330971101,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：年度買回（占用現金，不計入 DCF）（高案）",
-  "value": 187.703392925236,
-  "source": "Sens!E48"
+  "value": 189.086916179292,
+  "source": "Sens!E49"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：年度買回（占用現金，不計入 DCF）（高案）",
-  "value": 0.007448939585372294,
+  "value": 0.007357374258787797,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：年度淨發行（股票薪酬）占股數（低案）",
-  "value": 186.782000527843,
-  "source": "Sens!D49"
+  "value": 188.17647050878,
+  "source": "Sens!D50"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：年度淨發行（股票薪酬）占股數（低案）",
-  "value": 0.0025036065296968335,
+  "value": 0.0025069902206737993,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：年度淨發行（股票薪酬）占股數（高案）",
-  "value": 185.544300931382,
-  "source": "Sens!E49"
+  "value": 186.927848794635,
+  "source": "Sens!E50"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：年度淨發行（股票薪酬）占股數（高案）",
-  "value": -0.004139422807958981,
+  "value": -0.0041450210174330815,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
-  "value": 235.657597614431,
-  "source": "Sens!D50"
+  "value": 237.598701609052,
+  "source": "Sens!D51"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
-  "value": 0.2648306091965993,
+  "value": 0.2658030974139083,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
-  "value": 136.973481837571,
-  "source": "Sens!E50"
+  "value": 137.813085728926,
+  "source": "Sens!E51"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
-  "value": -0.26483060919659906,
+  "value": -0.2658030974139083,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：同業是否把 Zscaler 放回（4 家；係數一併重算）（高案）",
-  "value": 140.438717762977,
-  "source": "Sens!E51"
+  "value": 141.381915034604,
+  "source": "Sens!E52"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：同業是否把 Zscaler 放回（4 家；係數一併重算）（高案）",
-  "value": -0.24623186037241596,
+  "value": -0.2467902191503656,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（低案）",
-  "value": 153.152470540085,
-  "source": "Sens!D52"
+  "value": 154.24647802931,
+  "source": "Sens!D53"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（低案）",
-  "value": -0.17799411275455712,
+  "value": -0.1782544755823341,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（高案）",
-  "value": 277.285788419975,
-  "source": "Sens!E52"
+  "value": 279.489055982245,
+  "source": "Sens!E53"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（高案）",
-  "value": 0.4882590514336942,
+  "value": 0.4889732576810377,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
-  "value": 186.914494236976,
-  "source": "Sens!D53"
+  "value": 188.305855620749,
+  "source": "Sens!D54"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
-  "value": 0.0032147319104773864,
+  "value": 0.0031962872344222237,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：凍結全部 AI 變數（代理身分數、加購、侵蝕、分析次數 FY2032 都等於 FY202（低案）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：凍結全部 AI 變數（代理身分數、加購、侵蝕、分析次數 FY2032 都等於 FY202（低案）",
-  "value": -0.007146354012086742,
+  "value": -0.007198422837840002,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：最樂觀疊加（費用率改善、SBC 下降、折現率下調、終值替代法同時取）（高案）",
-  "value": 203.886106123353,
-  "source": "Sens!E55"
+  "value": 205.279465144718,
+  "source": "Sens!E56"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：最樂觀疊加（費用率改善、SBC 下降、折現率下調、終值替代法同時取）（高案）",
-  "value": 0.09430542628484773,
+  "value": 0.09362290726320599,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照）（低案）",
-  "value": 142.884096198036,
-  "source": "Sens!D56"
+  "value": 142.910095167207,
+  "source": "Sens!D57"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照）（低案）",
-  "value": -0.23310693027450136,
+  "value": -0.23864886512715155,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：PS 單獨（共用庫 ps_only）（高案）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：PS 單獨（共用庫 ps_only）（高案）",
-  "value": 0.11049190926579544,
+  "value": 0.11065353250994625,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：PSG 單獨（共用庫 psg_only）（高案）",
-  "value": 168.145062437669,
-  "source": "Sens!E58"
+  "value": 169.373044301119,
+  "source": "Sens!E59"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：PSG 單獨（共用庫 psg_only）（高案）",
-  "value": -0.09752529131522703,
+  "value": -0.09766794749769114,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（路由到便宜模型）（低案）",
-  "value": 187.214981090993,
-  "source": "Sens!D59"
+  "value": 188.605521956982,
+  "source": "Sens!D60"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（低案）",
-  "value": 0.004827516622149419,
+  "value": 0.004792754614191486,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（路由到便宜模型）（高案）",
-  "value": 177.271773350255,
-  "source": "Sens!E59"
+  "value": 178.660276931647,
+  "source": "Sens!E60"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（高案）",
-  "value": -0.04854005408805906,
+  "value": -0.04819037143976712,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：現金流折現上緣（終值改用 FCFF、營運資金流入用最近四季 0.71，同時取）（高案）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：現金流折現上緣（終值改用 FCFF、營運資金流入用最近四季 0.71，同時取）（高案）",
-  "value": 0.051298887504090285,
+  "value": 0.05092788457834296,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "圖1",
   "label": "敏感度：Product 路徑同時取低（硬體下行群組）（低案）",
-  "value": 171.42295763777,
-  "source": "Sens!D61"
+  "value": 172.696515642112,
+  "source": "Sens!D62"
  },
  {
   "page": "Fortinet",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 路徑同時取低（硬體下行群組）（低案）",
-  "value": -0.07993204490689454,
+  "value": -0.07996220967544787,
   "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 56.438724465018474,
+  "value": 57.215804387433195,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -1809,21 +1837,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -1851,7 +1879,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -1892,85 +1920,85 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：現價",
-  "value": 199.410004,
+  "value": 202.139999,
   "source": "RevDCF!B4"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：現價折回評價日的每股價值（以 ke 折現）",
-  "value": 194.996448024162,
+  "value": 197.613359027101,
   "source": "RevDCF!B5"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：評價日股數（百萬）",
-  "value": 746.278303291388,
+  "value": 746.300336618832,
   "source": "RevDCF!B6"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：現價隱含企業價值 EV（US$M）",
-  "value": 140703.218379319,
+  "value": 142660.516362303,
   "source": "RevDCF!B7"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：模型 EV（情境 B）",
-  "value": 37558.9852296615,
+  "value": 37558.0116707722,
   "source": "RevDCF!B8"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：每 1 個百分點核心率對 EV 的影響（FY2026 第四季＋明確期）",
-  "value": 442.40139760198,
+  "value": 442.398306244203,
   "source": "RevDCF!B9"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：每 1 個百分點核心率對 EV 的影響（終值）",
-  "value": 659.853282272806,
+  "value": 659.827936096575,
   "source": "RevDCF!B10"
  },
  {
@@ -1984,63 +2012,63 @@
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：現價隱含核心 Non-GAAP 營業利益率起點（改善路徑不動）",
-  "value": 1.3093816574681,
+  "value": 1.32717231176555,
   "source": "RevDCF!B12"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：明確期 FCFF 現值（情境 B；US$M）",
-  "value": 14909.1464978398,
+  "value": 14909.042960847,
   "source": "RevDCF!B13"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：現價所需終值（FY2032 年底，US$M）",
-  "value": 230942.453492438,
+  "value": 234539.305531967,
   "source": "RevDCF!B14"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：模型終值（FY2032 年底，US$M）",
-  "value": 41582.3198160192,
+  "value": 41581.3082292055,
   "source": "RevDCF!B15"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：所需終值 × (WACC − g) ÷ 終端年 NOPAT（＜1 才有 RONIC 解）",
-  "value": 3.9196637123878,
+  "value": 3.98084839163497,
   "source": "RevDCF!B16"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：隱含 Non-GAAP 營業利益率 − 模型",
-  "value": 0.935756817665538,
+  "value": 0.953547471962987,
   "source": "RevDCF!B18"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：現價隱含 EV ÷ FY2027E 營收（情境 B）",
-  "value": 15.3683619197702,
+  "value": 15.5821485277371,
   "source": "RevDCF!B19"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：模型 EV ÷ FY2027E 營收",
-  "value": 4.10239428065267,
+  "value": 4.10228794331701,
   "source": "RevDCF!B20"
  },
  {
   "page": "Fortinet",
   "fig": "表4",
   "label": "RevDCF：模型永續價值占 EV",
-  "value": 0.60304714286941,
+  "value": 0.603039609989543,
   "source": "RevDCF!B21"
  },
  {
@@ -2355,35 +2383,35 @@
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS（完全稀釋，GAAP） FY2027",
-  "value": 3.53321245102903,
+  "value": 3.53293991344108,
   "source": "PL!F138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS（完全稀釋，GAAP） FY2028",
-  "value": 3.98380138617456,
+  "value": 3.98311459060309,
   "source": "PL!G138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS（完全稀釋，GAAP） FY2029",
-  "value": 4.48663860489442,
+  "value": 4.4854749270845,
   "source": "PL!H138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS（完全稀釋，GAAP） FY2030",
-  "value": 4.97663917830069,
+  "value": 4.97495376518542,
   "source": "PL!I138"
  },
  {
   "page": "Fortinet",
   "fig": "表5",
   "label": "EPS（完全稀釋，GAAP） FY2031",
-  "value": 5.48060324466445,
+  "value": 5.47835131089869,
   "source": "PL!J138"
  },
  {
@@ -2859,7 +2887,7 @@
   "page": "Fortinet",
   "fig": "表8",
   "label": "Palo Alto Networks（PANW） 模型",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Recon!B51"
  },
  {
@@ -2880,7 +2908,7 @@
   "page": "Fortinet",
   "fig": "表8",
   "label": "Check Point（CHKP） 模型",
-  "value": 6.8409,
+  "value": 6.8594,
   "source": "Recon!B52"
  },
  {
@@ -2901,7 +2929,7 @@
   "page": "Fortinet",
   "fig": "表8",
   "label": "Zscaler（ZS；併購標的，不進中位） 模型",
-  "value": 13.4173,
+  "value": 13.5191,
   "source": "Recon!B53"
  },
  {
@@ -2922,7 +2950,7 @@
   "page": "Fortinet",
   "fig": "表8",
   "label": "CrowdStrike（CRWD） 模型",
-  "value": 46.0759,
+  "value": 46.5365,
   "source": "Recon!B54"
  },
  {
@@ -2943,7 +2971,7 @@
   "page": "Fortinet",
   "fig": "表8",
   "label": "同業中位數（3 家，不含 Zscaler） 模型",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Recon!B55"
  },
  {
@@ -2964,7 +2992,7 @@
   "page": "Fortinet",
   "fig": "表8",
   "label": "Fortinet（FTNT；本公司，不進中位） 模型",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Recon!B56"
  },
  {
@@ -2992,112 +3020,112 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -3111,21 +3139,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -3153,7 +3181,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -3194,148 +3222,148 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -3349,21 +3377,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -3391,7 +3419,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -3432,148 +3460,148 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -3587,21 +3615,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -3629,7 +3657,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -3670,148 +3698,148 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -3825,21 +3853,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -3867,7 +3895,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -3908,148 +3936,148 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -4063,21 +4091,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -4105,7 +4133,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -4146,148 +4174,148 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -4301,21 +4329,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -4343,7 +4371,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -4384,148 +4412,148 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -4539,21 +4567,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -4581,7 +4609,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -4622,148 +4650,148 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
-  "value": 140.438717762977,
+  "value": 141.381915034604,
   "source": "Val!B57"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B59"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
-  "value": 151.546353995826,
+  "value": 152.243577245772,
   "source": "Val!B61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 PANW（Val!B62）",
-  "value": 152.861608328186,
+  "value": 153.988489525613,
   "source": "Val!B62"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CHKP（Val!B63）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B63"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業處理：再拿掉 CRWD（Val!B64）",
-  "value": 144.802779131371,
+  "value": 145.703529725707,
   "source": "Val!B64"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
-  "value": 130.196151576025,
+  "value": 130.897254403034,
   "source": "Val!B65"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
-  "value": 193.462171814445,
+  "value": 195.033340471922,
   "source": "Val!B66"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "相對倍數改用現行值（Val!B67）",
-  "value": 147.1250670319,
+  "value": 148.735292935554,
   "source": "Val!B67"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
-  "value": 181.342079087931,
+  "value": 182.687989996568,
   "source": "Val!B69"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!E60）",
-  "value": 195.873319638669,
-  "source": "Sens!E60"
+  "label": "現金流折現上緣（Sens!E61）",
+  "value": 197.265357756438,
+  "source": "Sens!E61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
-  "value": 206.901899436214,
-  "source": "Sens!E57"
+  "label": "歷史相對倍數：PS 單獨（Sens!E58）",
+  "value": 208.476213876399,
+  "source": "Sens!E58"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "現金流折現上緣（Sens!G60）",
-  "value": 82.0759548302605,
-  "source": "Sens!G60"
+  "label": "現金流折現上緣（Sens!G61）",
+  "value": 82.0928019937307,
+  "source": "Sens!G61"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "同業中位 P/S（3 家（Val!B51）",
-  "value": 32.745,
+  "value": 33.0319,
   "source": "Val!B51"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "DCF 目標價（三情境加權）（Val!B17）",
-  "value": 62.960395004925,
+  "value": 62.9738738188315,
   "source": "Val!B17"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
-  "value": 309.670684447077,
+  "value": 312.437913519146,
   "source": "Val!B18"
  },
  {
@@ -4777,21 +4805,21 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Palo Alto P/S 補足（Val!B68）",
-  "value": 31.6931989947845,
+  "value": 31.9708834898709,
   "source": "Val!B68"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "對照：Fortinet 現價 P/S（Val!B47）",
-  "value": 18.5903224747997,
+  "value": 18.8448307060146,
   "source": "Val!B47"
  },
  {
@@ -4819,7 +4847,7 @@
   "page": "Fortinet",
   "fig": "命題",
   "label": "FY2028 Non-GAAP EPS（Val!C77）",
-  "value": 4.38891612016367,
+  "value": 4.38815948401074,
   "source": "Val!C77"
  },
  {
@@ -4860,36 +4888,36 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "凍結全部 AI 變數（Sens!D54）",
-  "value": 184.984062921166,
-  "source": "Sens!D54"
+  "label": "凍結全部 AI 變數（Sens!D55）",
+  "value": 186.354707277205,
+  "source": "Sens!D55"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
   "label": "加權目標價（DCF（Val!B16）",
-  "value": 186.315539726001,
+  "value": 187.705893668989,
   "source": "Val!B16"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  },
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "Product 營收年增 FY2027（Sens!E34）",
-  "value": 194.182644902164,
-  "source": "Sens!E34"
+  "label": "Product 營收年增 FY2027（Sens!E35）",
+  "value": 195.631587651133,
+  "source": "Sens!E35"
  }
 ]

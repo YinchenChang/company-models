@@ -9,7 +9,7 @@
 **檔案：** `build_relx.py`（Excel 產生器，全部活公式）、`sens_relx.py`、`kreq_relx.py`（主導變數整本重算反解）、`gen_html_json.py`、`gen_readme_md.py`、`html.json`、`segments.json`、`make_v01.sh`、`gen_facts_relx.py`、`data/`（`research_relx.md`、`facts_relx.csv`、Tokenomics v22.5 快照與 `tk_names.txt`、`sens_v02_20261224.json`、`kreq_v02.json`）、`dist/`。共用位置（唯讀）：`software_ai/data/relmult_hist/out/relx.json`、`out/peer_ps_<日期>_relx.json`、`software_ai/data/px/closes_<日期>.csv`、`px/peer_fundamentals_<日期>.csv`、`market_params_<日期>.json`（經 `data/tools/px.py` 讀取）。
 
 ## v0.3 版本要點（2026-12-29；Gemini 稽核成立項目修正）
-- 加權目標價 @TP@。
+- 加權目標價 34.07 → 34.28 美元，以 2026-12-24 收盤 42.88 計上檔 −20.1%，評等中立不變。
 - 淨債務的匯率重估：前版假設淨債務全為美元，多扣約 374 百萬英鎊。年報附注 21 有幣別拆分，扣掉已換匯的兩筆後美元約 38%、歐元約 56%；英鎊對美元貶、對歐元升，兩者大致相抵。
 - 其他投資 159 百萬英鎊（2026-06-30）加進淨現金。
 - 選擇權補入兩項歐元計畫合計 629,503 股（影響約 −0.01%）。

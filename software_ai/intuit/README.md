@@ -9,7 +9,7 @@
 **檔案：** `build_intuit.py`、`facts_intuit.py`（事實總帳與 Q 頁歷史數字，單一來源；執行後產生 `data/facts_intuit.csv`）、`sens_intuit.py`、`kreq_intuit.py`、`gen_html_json.py`、`html.json`、`segments.json`、`make_v03.sh`、`data/`（`research_intuit.md`、`facts_intuit.csv`、`consensus_intuit.json`、Tokenomics v22.5 快照與 `tk_names.txt`、`sens_v01.json`、`kreq_v01.json`）、`dist/`。共用資料檔（本資料夾外，唯讀）：`software_ai/data/relmult_hist/companies.d/intuit.json`、`out/intuit.json`（方法 v2）、`peer_ps.d/20261223/intuit.csv`、`out/peer_ps_20261223_intuit.json`、`px/closes_20261223.csv`、`market_params_20261223.json`（經 `data/tools/px.py`，程式不寫死、`data/` 不留副本）。
 
 ## v0.4 版本要點（2026-12-29；Gemini 稽核成立項目修正）
-- 加權目標價 @TP@。
+- 加權目標價 379.23 → 378.54 美元，以 2026-12-24 收盤 284.41 計上檔 +33.1%，評等買進不變。
 - 現金扣除特殊目的公司質押的 350 百萬美元；它只能清償這些公司的擔保循環信貸，而該筆信貸本來就沒有列入債務。
 - 長期投資 371 百萬美元全為非上市權益投資（一檔私募合夥權益 306、其他 65）；GBS 分部 FY2026 第 1 季營業利益 2,105 百萬美元，兩處「未找到」更正。
 
