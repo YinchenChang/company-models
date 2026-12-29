@@ -50,7 +50,9 @@ def command(f, T):
         return T[f]["cmd"].split()
     if os.path.exists(os.path.join(HERE, "pai_cfg", f + ".py")):
         return ["pai.py", f]
-    raise SystemExit(f"{f}：batch72.csv 沒有這檔，也沒有 pai_cfg/{f}.py")
+    if os.path.exists(os.path.join(HERE, f + ".py")):   # 自己有產生程式的（intuit、palantir、paloalto 等）
+        return [f + ".py"]
+    raise SystemExit(f"{f}：batch72.csv 沒有這檔，也沒有 pai_cfg/{f}.py 或 {f}.py")
 
 
 def generate(f, cmd, out, repo, env=None):

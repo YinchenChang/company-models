@@ -42,7 +42,7 @@ def inval(key):
         if IN_.cell(r, 1).value == key: return IN_.cell(r, 5).value
 sh_out, sh_ts, sh_tr, sh_dil, nd0 = (inval(k) for k in ("sh_out", "sh_tsy", "sh_trust", "sh_dil", "nd0"))
 if not (sh_out - sh_ts - 1e-6 <= sh_dil <= sh_out - sh_ts + sh_tr + 15.0 + 1e-6): fail.append(f"稀釋股數 {sh_dil} 超出合理區間")
-if abs(nd0 - (inval("borrow0") + inval("lease0") - inval("cash0"))) > 1e-6: fail.append("淨債務不等於借款＋租賃−現金")
+if abs(nd0 - (inval("borrow0") + inval("lease0") - inval("cash0") + inval("bb_paid") + inval("pens") * (1 - inval("tax")) - inval("eqinv"))) > 1e-6: fail.append("淨債務不等於借款＋租賃−現金＋期後買回＋稅後退休給付−非營業股權投資")
 snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))["source"]["version"]
 if snap not in str(wb["README"]["A1"].value): fail.append("README 未記 Tokenomics 快照版本")
 # Excel 相容掃描
