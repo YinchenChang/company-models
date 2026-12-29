@@ -29,7 +29,7 @@ FY2025 合併營收 RMB 431,846M [本專案：data/facts_pdd.csv，Verified]。
 | 合計 | US GAAP 合併 | 100%（RMB 431,846M） | FY2025 | [本專案：facts_pdd.csv] |
 
 - 3Q26 營收 RMB 108,341M：線上行銷服務年增 12.1%、交易服務年減 11.7%；經營利潤 RMB 31,164M [本專案：research_pdd.md (3)，Verified]。
-- 經營利潤 FY2023／FY2024／FY2025 為 RMB 58,699M／108,423M／94,624M [本專案：research_pdd.md (3)]。
+- 經營利潤 FY2023／FY2024／FY2025 為 RMB 58,699M／108,423M／93,102M（FY2025 取經查核 20-F）[本專案：facts_pdd.csv]。
 - 本專案推估國內主站經營利潤率 FY2025 約 35%、9M26 約 37%（合併數 Verified，拆分 Assumed）[本專案：software_ai/pdd/README.md 命題]。
 
 ## 市場定位與產業位置
@@ -53,7 +53,7 @@ FY2025 合併營收 RMB 431,846M [本專案：data/facts_pdd.csv，Verified]。
 | 美團、快手 | 即時零售與直播電商 | 本圖另列；P/S 0.94／0.61 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
 | Sea、MercadoLibre | 東南亞與拉美電商（Temu 的海外競爭者） | P/S 1.55／2.02 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
 
-- 同業 P/S 中位 1.13 倍（2026-12-24 現價口徑）[本專案：20261224_拼多多個股模型_v0.2.xlsx Val!B57，Derived]。
+- 同業 P/S 中位 1.13 倍（2026-12-24 現價口徑）[本專案：20261229_拼多多個股模型_v0.3.xlsx Val!B57，Derived]。
 
 ## 主要客戶
 - 財報揭露的客戶集中度：未找到；客戶為大量商家與消費者。
