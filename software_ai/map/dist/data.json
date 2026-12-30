@@ -3753,8 +3753,8 @@
    "link": "models/snowflake.html",
    "read": {
     "name": "Snowflake",
-    "ver": "v2.3",
-    "date": "2026-12-29",
+    "ver": "v2.4",
+    "date": "2026-12-30",
     "model_ver": "v0.6",
     "px_date": "2026-12-24",
     "page": "stocks/snowflake.html",
@@ -4758,8 +4758,8 @@
    "link": "models/trendmicro.html",
    "read": {
     "name": "趨勢科技 Trend Micro",
-    "ver": "v2.2",
-    "date": "2026-12-29",
+    "ver": "v2.3",
+    "date": "2026-12-30",
     "model_ver": "v0.6",
     "px_date": "2026-12-25",
     "page": "stocks/trendmicro.html",
@@ -7249,8 +7249,8 @@
    "link": "models/mongodb.html",
    "read": {
     "name": "MongoDB",
-    "ver": "v2.2",
-    "date": "2026-12-29",
+    "ver": "v2.3",
+    "date": "2026-12-30",
     "model_ver": "v0.4",
     "px_date": "2026-12-24",
     "page": "stocks/mongodb.html",
@@ -7841,8 +7841,8 @@
    "link": "models/kuaishou.html",
    "read": {
     "name": "快手 Kuaishou",
-    "ver": "v2.2",
-    "date": "2026-12-29",
+    "ver": "v2.3",
+    "date": "2026-12-30",
     "model_ver": "v0.4",
     "px_date": "2026-12-24",
     "page": "stocks/kuaishou.html",
