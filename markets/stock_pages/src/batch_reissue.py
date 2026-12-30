@@ -189,7 +189,24 @@ def finish(f, root, out, P, readings, man, h):
             t = t[:j] + s + t[j:]
     t, n = VER.subn(f"個股閱讀頁 {ver}（{note}）", t); assert n >= 1, f
     new = dict(zip(h, man)); new.update(version=ver, date=P["date"], model_version=p1["mver"], price_date=p1["d"], source_file=f"{P['date']}_{new['name']}_個股閱讀頁_{ver}.html")
+    t = hide_tp(t)
     return t, [new[k] for k in h], p0, p1, warn
+
+
+def hide_tp(t):
+    """台股頁對外不公開目標價（pai.py 的 notp）：把改版方塊裡以元計的目標價拿掉，只留上檔空間（2026-12-30）。"""
+    if "台股不公開目標價" not in t:
+        return t
+    def box(m):
+        b = m[0]
+        b = re.sub(r"目標價由 [\d,.]+ 改為 <b>[\d,.]+</b>(（[^）]*）)?，|目標價 [\d,.]+，和前次幾乎相同，", "", b)
+        b = re.sub(r"同一收盤價下目標價 [\d,.]+ → [\d,.]+ 元，", "", b)
+        b = re.sub(r"目標價只少 [\d.]+ 元，", "目標價幾乎不變，", b)
+        if '<th class="n">目標價</th>' in b:
+            b = b.replace('<th class="n">目標價</th>', "", 1)
+            b = re.sub(r'(<tr><td class="">[^<]*</td><td class="n">[^<]*</td>)<td class="n">[^<]*</td>(<td class="n">[^<]*</td><td class="">[^<]*</td></tr>)', r"\1\2", b)
+        return b
+    return re.sub(r"<!--(RERATE|FIXNOTE)-->.*?<!--/\1-->", box, t, flags=re.S)
 
 
 # ───── 逐句比對與可重現性 ─────

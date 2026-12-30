@@ -1721,10 +1721,10 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "Tesla",
-    "ver": "v2.3",
-    "date": "2026-12-24",
+    "ver": "v2.4",
+    "date": "2026-12-30",
     "model_ver": "v0.7",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/tesla.html",
     "url": "../stocks/tesla.html",
     "local": "../../../markets/stock_pages/site/tesla.html"
@@ -2772,10 +2772,10 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "達明機器人",
-    "ver": "v2.3",
-    "date": "2026-12-25",
+    "ver": "v2.4",
+    "date": "2026-12-30",
     "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/techman.html",
     "url": "../stocks/techman.html",
     "local": "../../../markets/stock_pages/site/techman.html"
@@ -9970,7 +9970,7 @@
    "sections": {
     "公司在做什麼": "<ul><li>本業是電動車與儲能。車賣給個人與車隊，另向車主收 FSD（Full Self-Driving，監督式輔助駕駛軟體）月費或買斷費<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>FSD 活躍數 3Q26 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 對帳!C4（Verified）、對帳!C8（Interested-party）\">174 萬</span>戶（含早期買斷），北美新車搭配率 &gt;<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 對帳!C4（Verified）、對帳!C8（Interested-party）\">75%</span>。</li><li>Robotaxi：純視覺路線（只用相機，不用光達）的無人叫車服務；公司說 3Q26 已在 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料；Interested-party：公司揭露\">6</span> 城無人營運。德州登記 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Eletric Vehicles\">2,862</span> 台（其中 Cybercab <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Eletric Vehicles\">2,128</span>，2026-12-23），登記不等於營運。</li><li>Optimus：全尺寸人形機器人；公司稱 2027 年底起對外交付，Fremont 設計產能 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 對帳!C17；Interested-party\">100 萬</span>台／年。</li><li>3Q26 營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題\">2.6%</span>，市值主要押在 FSD、Robotaxi、Optimus 這三個尚無分部揭露的業務。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>汽車分部</td><td>賣車、FSD、碳權、租賃、服務及其他（Robotaxi 收入亦在此）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!D49、Hist!F49；占比為換算 Derived\">86.5%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!D49、Hist!F49；占比為換算 Derived\">82,056</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!D49、Hist!F49；占比為換算 Derived\">94,827</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>能源分部</td><td>儲能電池（Megapack、Powerwall）與太陽能</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!E49；Derived\">13.5%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!E49；Derived\">12,771</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>Optimus</td><td>人形機器人，尚未列報</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 分部\">0%</span></td><td>FY2025</td></tr></tbody></table></div><ul><li>3Q26 單季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!F47、D47、E47；Verified\">28,046</span> 百萬美元，其中汽車分部 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!F47、D47、E47；Verified\">25,165</span>、能源分部 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!F47、D47、E47；Verified\">2,881</span>。</li><li>FSD 年末年化營收（不含買斷一次性收入）基準 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D15、D18；Derived\">13.2 億</span>美元、2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D15、D18；Derived\">49.9 億</span>美元；這是智慧車線自己的估計，低於 Tesla 個股模型採用的路徑。</li><li>本專案 Tesla 模型：合併營收 FY2025 實績 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 PL!C14、E43、H42；模型假設\">948 億</span>美元、情境 B FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 PL!C14、E43、H42；模型假設\">1,153 億</span>美元、Optimus FY2030 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 PL!C14、E43、H42；模型假設\">69 億</span>美元。</li><li>Robotaxi 分部營收（情境 B）FY2030 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 對帳!C14；Derived\">22.76 億</span>、FY2035 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 對帳!C14；Derived\">297.78 億</span>美元。</li></ul>",
-    "市場定位與產業位置": "<ul><li>智慧車：純視覺端到端自駕，車隊資料規模最大<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料（判斷）\" aria-label=\"出處\">ⓘ</sup>。</li><li>人形：量產規模目標最大、垂直整合；但 2026 年上半年與第三季全球出貨都不在前五名<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料；Interested-party：Counterpoint\" aria-label=\"出處\">ⓘ</sup>。</li><li>Robotaxi：<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（判斷）\">8</span> 個城市無安全員營運，車隊規模遠小於 Waymo。</li><li>Robotaxi 分部價值情境 A／B／C＝<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">163.2</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">0.5</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">6.5</span> 十億美元，加權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">38.93</span>；情境 B 近零，因 2032 年價格 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">0.90</span> 對全成本約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">0.92 美元</span>／英里，沒有毛利。</li><li>目標價與評等見地圖可投資性頁與個股閱讀頁。</li></ul>",
+    "市場定位與產業位置": "<ul><li>智慧車：純視覺端到端自駕，車隊資料規模最大<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料（判斷）\" aria-label=\"出處\">ⓘ</sup>。</li><li>人形：量產規模目標最大、垂直整合；但 2026 年上半年與第三季全球出貨都不在前五名<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料；Interested-party：Counterpoint\" aria-label=\"出處\">ⓘ</sup>。</li><li>Robotaxi：<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（判斷）\">8</span> 個城市無安全員營運，車隊規模遠小於 Waymo。</li><li>Robotaxi 分部價值情境 A／B／C＝<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">163.2</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">0.7</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">8.2</span> 十億美元，加權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">38.41</span>；情境 B 近零，因 2032 年價格 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">0.90</span> 對全成本約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果\">0.92 美元</span>／英里，沒有毛利。</li><li>目標價與評等見地圖可投資性頁與個股閱讀頁。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長</td><td>Elon Musk</td><td>2008</td><td>早期投資人與董事長，亦主導 SpaceX（含 xAI）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Vaibhav Taneja</td><td>2023</td><td>原會計長，接替 Zachary Kirkhorn<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案只記錄到：2025 年 CEO 獎酬為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!C25、C26、C29、C40；Verified\">12</span> 批市值閘門（首批 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!C25、C26、C29、C40；Verified\">2 兆</span>、最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!C25、C26、C29、C40；Verified\">8.5 兆</span>美元）的限制股，共 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!C25、C26、C29、C40；Verified\">423.7</span> 百萬股、每股抵付 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!C25、C26、C29、C40；Verified\">334.09 美元</span>。</li><li>3Q26 持有 SpaceX（含 xAI）股權公允價值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Tesla個股模型 v0.7 Hist!C20；Verified\">2,865</span> 百萬美元。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Waymo（Alphabet）</td><td>Robotaxi</td><td>逾 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Waymo 公司揭露，2026-12-22\">7,000</span> 台、<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Waymo 公司揭露，2026-12-22\">15</span> 城市、單週逾 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Waymo 公司揭露，2026-12-22\">92.5 萬</span>趟</td></tr><tr><td>百度 Apollo Go、小馬智行</td><td>Robotaxi（中國）</td><td>小馬 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司第三季公告\">2,768</span> 台（2026-09-30）</td></tr><tr><td>宇樹、智元、Figure</td><td>人形整機</td><td>份額未取得</td></tr><tr><td>比亞迪、小鵬、華為乾崑</td><td>智慧車自駕</td><td>份額未取得</td></tr></tbody></table></div><ul><li>Robotaxi 每英里成本：線 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 頁面\">1</span> 的 Tesla 成本錨點目前高於 Waymo，成本落差拆成安全員、稼動率、車型、遠端監看比等八個假說。</li><li>人形：中國廠以小型機與低價搶出貨量，Tesla 走全尺寸、混合關節（旋轉＋線性）路線；人形模型假設混合架構龍頭旋轉關節全用諧波、線性關節全用滾柱絲杠<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 情境!B12:D12、F11\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>公司以個人消費者與車隊為主要客戶；未找到 10-K 揭露單一客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：網路搜尋，2026-11-17\">10%</span> 以上（查過：網路搜尋 Tesla 10-K 客戶集中度）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未找到</td><td>—</td><td>查過：網路搜尋 Tesla 10-K、法說<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：網路搜尋，2026-11-17\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
@@ -13317,12 +13317,12 @@
   "TSLA": {
    "map": "實體 AI 地圖",
    "ccy": "USD",
-   "tp": 83.326486563809,
+   "tp": 83.2417836907255,
    "tp_src": "Tesla個股模型 v0.7｜Val!C11",
    "close": 393.519989,
    "close_date": "2026-12-24",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/TSLA/history/；每週換價，2026-12-25 抓取）",
-   "up": -0.788253484211678,
+   "up": -0.788468728355434,
    "vtier": "強力放空",
    "gate": -50279.809315121,
    "gate_src": "Tesla個股模型 v0.7｜Val!C16",
@@ -13332,7 +13332,7 @@
    "mfile": "Tesla個股模型 v0.7",
    "tw": false,
    "dcf_up": -0.911911909718615,
-   "cmp_up": -0.664595058704739,
+   "cmp_up": -0.665025546992252,
    "dcf_w": 0.500000000000003,
    "dcf_tier": "強力放空",
    "cmp_tier": "強力放空",
@@ -16461,14 +16461,14 @@
    "mfile": "Waymo個股模型 v0.3"
   },
   "TSLA-RT": {
-   "lo": -6.54340099929696,
-   "mid": -0.457924615666979,
+   "lo": -8.24702637357603,
+   "mid": -0.647414794517626,
    "wacc": 0.1515,
    "kind": "企業價值",
-   "base": 38.9319913182611,
-   "hi": 163.187215503675,
+   "base": 38.4103689294112,
+   "hi": 163.183331680256,
    "unit": "十億美元",
-   "note": "加權值幾乎全靠樂觀情境撐起來（25% 機率、1,632 億美元）；中間情境是 −5 億美元。Tesla 個股模型讀的是三個情境值。",
+   "note": "加權值幾乎全靠樂觀情境撐起來（25% 機率、1,632 億美元）；中間情境是 −6 億美元。Tesla 個股模型讀的是三個情境值。",
    "src": "TeslaRobotaxi個股模型 v0.4｜給Tesla模型!C4；TeslaRobotaxi個股模型 v0.4｜給Tesla模型!C5；TeslaRobotaxi個股模型 v0.4｜給Tesla模型!C6；TeslaRobotaxi個股模型 v0.4｜給Tesla模型!C7",
    "mfile": "TeslaRobotaxi個股模型 v0.4"
   }

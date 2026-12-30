@@ -329,7 +329,7 @@ def run(P, s):
         o["opex"] = o["own"] * o["opx"]
         o["sga"] = P["sga"] * o["rev"]
         o["ebit"] = o["rev"] - o["opex"] - o["da"] - o["sga"]
-        o["nopat"] = o["ebit"] * (1 - P["tax"])
+        o["nopat"] = o["ebit"] - max(0, o["ebit"]) * P["tax"]
         o["dwc"] = P["wc"] * (o["rev"] - rev_prev)
         o["fcff"] = o["nopat"] + o["da"] - o["capex"] - o["dwc"]
         o["df"] = (1 + D["wacc"]) ** -(D["frac0"] + (t - 2027) + 0.5)
@@ -600,7 +600,7 @@ def build():
         U = lambda key: R[(s, key)]
         spec = [
             ("ebit", "EBIT", lambda y, C: f"=每英里經濟!{C}{U('ebit')}"),
-            ("nopat", "NOPAT", lambda y, C: f"={C}{VR[(s,'ebit')]}*(1-tax)"),
+            ("nopat", "NOPAT", lambda y, C: f"={C}{VR[(s,'ebit')]}-MAX(0,{C}{VR[(s,'ebit')]})*tax"),
             ("da", "＋折舊", lambda y, C: f"=每英里經濟!{C}{U('da')}"),
             ("capex", "− 資本支出", lambda y, C: f"=每英里經濟!{C}{U('capex')}"),
             ("dwc", "− 營運資金增加", lambda y, C: f"=wc*(市場天花板與情境!{C}{R[(s,'rev')]}-市場天花板與情境!{CL(ord(C)-65)}{R[(s,'rev')]})"),

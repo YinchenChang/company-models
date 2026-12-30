@@ -41,6 +41,11 @@ for name, ms in maps():
             linked.add(folder)
             if rd["page"] != f"stocks/{folder}.html" or folder not in site:
                 err.append(f"{name}：{folder} 接到不存在的閱讀頁 {rd['page']}")
+# 台股頁對外不公開目標價（實體 AI 地圖）：改版方塊也不能寫出以元計的目標價（2026-12-30）
+for f in sorted(site):
+    x = open(os.path.join(HERE, "site", f + ".html"), encoding="utf-8").read()
+    if "台股不公開目標價" in x and re.search(r"目標價由 [\d,.]+ 改為|同一收盤價下目標價 [\d,.]+", x):
+        err.append(f"{f}：台股頁的改版說明寫出目標價（batch_reissue.hide_tp 沒有套用）")
 notes = []
 if mf - linked:
     err.append(f"這些閱讀頁沒有任何地圖接上：{sorted(mf - linked)}")
