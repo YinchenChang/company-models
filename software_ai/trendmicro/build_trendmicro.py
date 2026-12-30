@@ -303,7 +303,7 @@ def block(s):
     row(s, "fcf", "自由現金流（淨利＋折舊攤銷淨額 − 資本支出 − 營運資金增加）", "¥B",
         lambda y: f"={P('ni', y)}+(dan-cx_r)*{P('rev', y)}-nwc_k*({P('rev', y)}-{cl(y - 1)}{R[s]['rev']})")
     row(s, "fcfd", "自由現金流扣股利", "¥B", lambda y: f"={P('fcf', y)}-{P('div', y)}", bold=True)
-    row(s, "nopat", "NOPAT（營業利益扣未計股票薪酬後 ×(1−稅率)）", "¥B", lambda y: f"=({P('oi', y)}-sbc_r*{P('rev', y)})*(1-te)")
+    row(s, "nopat", "NOPAT（營業利益扣未計股票薪酬後 ×(1−稅率)）", "¥B", lambda y: f"=({P('oi', y)}-sbc_r*{P('rev', y)})-MAX(0,{P('oi', y)}-sbc_r*{P('rev', y)})*te")
     row(s, "fcff", "FCFF（NOPAT＋折舊攤銷淨額 − 資本支出 − 營運資金增加）", "¥B", lambda y: f"={P('nopat', y)}+(dan-cx_r)*{P('rev', y)}-nwc_k*({P('rev', y)}-{cl(y - 1)}{R[s]['rev']})", bold=True)
     for y in FC: PL[f"{cl(y)}{R[s]['inf_r']}"] = f"={P('inf', y)}/{P('cogs', y)}"
     cur[0] += 1

@@ -878,7 +878,7 @@ def main():
         r = res[tag]; m = meta[tag]
         note = ""
         cases.append(dict(m, tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], rt=r["rt"], note=note))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), note=""))
     # ---- 反解：格點＋內插＋驗證 ----
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]

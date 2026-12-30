@@ -1,0 +1,34 @@
+# 算式稽核（tools/formula_audit/README.md）：不執行模型公式、照規格另算；「不符」擋，「提醒」不擋。約 1 分鐘，不呼叫 API。
+name: formula-audit
+on:
+  pull_request:
+    paths:
+      - "**/dist/*.xlsx"
+      - "tools/fcff_dcf.py"
+      - "tools/formula_audit/**"
+      - ".github/workflows/formula-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/dist/*.xlsx"
+      - "tools/formula_audit/**"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install openpyxl
+      - name: 這次改了哪些公式（給人讀）
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          python3 tools/formula_audit/check.py --diff "$BASE"
+      - name: 算式稽核
+        run: python3 tools/formula_audit/check.py

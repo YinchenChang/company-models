@@ -919,7 +919,7 @@ def main():
         r = res[tag]; m = meta[tag]
         note = "整本重算；cr_k、k_rt 隨錨點重算" if m["key"] in ("fl25", "fl26", "g_anc", "gm_rk", "gm_ls") else ""
         cases.append(dict(m, tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], rt=rating(r["tp"] / px0 - 1), note=note))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2035)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), note=""))
     up_ = base["liq_tp"] / px0 - 1
     cases.append(dict(drv="保守情境改以清算計（DCF 用目標時點淨現金，不用 0）", set="情境 C 的 DCF＝目標時點每股淨現金", key="liq_alt", tp=base["liq_tp"], dcf=base["liq_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), note="另一種估值做法；假設公司在 2027 年底停止燒錢且淨現金全數可分配，屬上限"))

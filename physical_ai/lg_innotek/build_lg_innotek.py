@@ -768,7 +768,7 @@ def main():
     res = run_cases(jobs)
     base = res["base"]; print("基準", base); px0 = base["tp"] / (1 + base["up"])      # 現價＝換價後的最新收盤
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     w2 = run_cases([("wacc2", {"wacc_adj": 0.02})])["wacc2"]
     cases.append(dict(drv="WACC 加 2 個百分點", set="wacc_adj＝+0.02", key="wacc_adj", **{k: w2[k] for k in ("tp", "dcf", "cmp", "up", "rt")}))

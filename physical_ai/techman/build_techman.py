@@ -475,7 +475,7 @@ def build(path, L, sens=None):
         prow("cx", "資本支出（含無形資產）", lambda y: f"=Hist!{hc[y]}{hr['cx']}+Hist!{hc[y]}{hr['cxi']}" if y <= 2025 else (f"=(Hist!G{hr['cx']}+Hist!G{hr['cxi']})*4/3" if y == 2026 else f"=fc_cx*{c_('rev', y)}"))
         prow("dwc", "營運資金增加", lambda y: None if y <= 2025 else (f"=(Hist!D{b['wc']}-Hist!C{b['wc']})+fc_wc*(Hist!D{a['rev']}-Hist!I{hr['rev']})" if y == 2026 else f"=fc_wc*({c_('rev', y)}-{P(y)}{p['rev']})"),
              note="FY2026＝前三季實際變動＋第四季模型")
-        prow("nopat", "NOPAT（＝營業利益 ×（1 − 有效稅率））", lambda y: None if y <= 2025 else f"={c_('op', y)}*(1-{c_('taxr', y)})")
+        prow("nopat", "NOPAT（＝營業利益 ×（1 − 有效稅率））", lambda y: None if y <= 2025 else f"={c_('op', y)}-MAX(0,{c_('op', y)})*{c_('taxr', y)}")
         prow("fcff", "FCFF（＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加）", lambda y: None if y <= 2025 else f"={c_('nopat', y)}+{c_('da', y)}-{c_('cx', y)}-{c_('dwc', y)}")
         prow("div", "現金股利發放", lambda y: None if y <= 2025 else (f"=Hist!G{hr['div']}" if y == 2026 else f"=payout*{P(y)}{p['ni']}"), note="FY2026＝實付；之後＝發放率 × 上年淨利")
         prow("fcfe", "股東自由現金流扣股利（＝稅後淨利＋折舊攤銷 − 資本支出 − 營運資金增加 − 股利）", lambda y: None if y <= 2025 else f"={c_('ni', y)}+{c_('da', y)}-{c_('cx', y)}-{c_('dwc', y)}-{c_('div', y)}")
@@ -509,7 +509,7 @@ def build(path, L, sens=None):
         for i, l in enumerate(labs): D.cell(bb + i, 1, l)
         for j, y in enumerate(FY):
             c = CL(2 + j); pc = YC[y]
-            D[f"{c}{bb}"] = f"=PL!{pc}{p['op']}"; D[f"{c}{bb + 1}"] = f"=PL!{pc}{p['taxr']}"; D[f"{c}{bb + 2}"] = f"={c}{bb}*(1-{c}{bb + 1})"
+            D[f"{c}{bb}"] = f"=PL!{pc}{p['op']}"; D[f"{c}{bb + 1}"] = f"=PL!{pc}{p['taxr']}"; D[f"{c}{bb + 2}"] = f"={c}{bb}-MAX(0,{c}{bb})*{c}{bb + 1}"
             D[f"{c}{bb + 3}"] = f"=PL!{pc}{p['da']}"; D[f"{c}{bb + 4}"] = f"=-PL!{pc}{p['cx']}"; D[f"{c}{bb + 5}"] = f"=-PL!{pc}{p['dwc']}"
             D[f"{c}{bb + 6}"] = f"=PL!{pc}{p['fcff']}"; D[f"{c}{bb + 7}"] = f"=ROUND(SUM({c}{bb + 2}:{c}{bb + 5})-{c}{bb + 6},6)"
             D[f"{c}{bb + 8}"] = j + 0.5; D[f"{c}{bb + 9}"] = f"=1/(1+wacc)^{c}{bb + 8}"; D[f"{c}{bb + 10}"] = f"={c}{bb + 6}*{c}{bb + 9}"

@@ -360,7 +360,7 @@ def build(path, ov=None, sens=None, rev=None):
             w("aeps", f"={cell('ani')}/{cell('sh')}")
             w("ebit", f"={cell('aoi')}-{cell('sbc')}")
             w("da", f"=da_r*{cell('rev')}"); w("cx", f"=cx_r*{cell('rev')}"); w("dwc", f"=wc_r*({cell('rev')}-{prev('rev')})")
-            w("fcff", f"={cell('ebit')}*(1-tax_w)+{cell('da')}-{cell('cx')}-{cell('dwc')}")
+            w("fcff", f"={cell('ebit')}-MAX(0,{cell('ebit')})*tax_w+{cell('da')}-{cell('cx')}-{cell('dwc')}")
             w("fat", f"={cell('fin')}*(1-tax_w)"); w("div", f"=pay_r*MAX(0,{cell('ni')})")
             w("fcfad", f"={cell('fcff')}+{cell('fat')}-{cell('div')}")
         for y in (2024, 2025): P[f"{COL[y]}{R['aeps']}"] = f"={COL[y]}{R['ani']}/(h_ni_{y % 100}/h_eps_{y % 100})"
@@ -401,7 +401,7 @@ def build(path, ov=None, sens=None, rev=None):
         for i, l in enumerate(rows): D.cell(b + i, 1, l)
         for j, y in enumerate(range(2027, 2033)):
             c = "BCDEFG"[j]; pc = COL[y]
-            D[f"{c}{b}"] = f"=PL!{pc}{R['ebit']}"; D[f"{c}{b+1}"] = f"={c}{b}*(1-tax_w)"
+            D[f"{c}{b}"] = f"=PL!{pc}{R['ebit']}"; D[f"{c}{b+1}"] = f"={c}{b}-MAX(0,{c}{b})*tax_w"
             D[f"{c}{b+2}"] = f"=PL!{pc}{R['da']}"; D[f"{c}{b+3}"] = f"=-PL!{pc}{R['cx']}"; D[f"{c}{b+4}"] = f"=-PL!{pc}{R['dwc']}"
             D[f"{c}{b+5}"] = f"=PL!{pc}{R['fcff']}"; D[f"{c}{b+6}"] = f"=ROUND(SUM({c}{b+1}:{c}{b+4})-{c}{b+5},9)"
             D[f"{c}{b+7}"] = j + 0.5; D[f"{c}{b+8}"] = f"=1/(1+wacc)^{c}{b+7}"; D[f"{c}{b+9}"] = f"={c}{b+5}*{c}{b+8}"
@@ -781,7 +781,7 @@ def main():
         cases.append(dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}", **r))
     r = run_case({"cmp_sbc": 0, "rel_k": "=pe_self/pe_med"}, "relk")
     cases.append(dict(drv="兩邊都不扣股票報酬，且改用現行相對倍數（Mobileye 現行前瞻 P/E ÷ 同業中位數）", set="cmp_sbc＝0、rel_k＝現行比值", key="rel_k", **r))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), insum=base["insum"]))
     def solve(target_up, key, lo, hi, n=14):
         f = lambda x: run_case({key: x}, "rev")["up"] - target_up

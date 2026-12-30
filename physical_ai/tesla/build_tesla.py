@@ -652,7 +652,7 @@ def build(path_out):
             D[f"{c}{rows['rev']}"] = f"=PL!{pc}{R['rev']}"
             D[f"{c}{rows['core']}"] = f"=PL!{pc}{R['rev']}-PL!{pc}{R['seg_opt']}"
             D[f"{c}{rows['ebit']}"] = f"=PL!{pc}{R['ebit']}"
-            D[f"{c}{rows['nopat']}"] = f"={c}{rows['ebit']}*(1-tax_t)"
+            D[f"{c}{rows['nopat']}"] = f"={c}{rows['ebit']}-MAX(0,{c}{rows['ebit']})*tax_t"
             D[f"{c}{rows['cxr']}"] = f"=cx_r27+(cx_ss-cx_r27)*({y}-2027)/8"
             D[f"{c}{rows['cx']}"] = (f"={c}{rows['core']}*{c}{rows['cxr']}+Optimus!{pc}{orow[s]['cx']}" + ("+tail_tfab" if y in (2027, 2028) else ""))
             D[f"{c}{rows['ppe0']}"] = f"={p}{rows['ppe1']}"
