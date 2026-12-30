@@ -38,7 +38,7 @@ FY2026 營收 3,195.3 百萬美元 [本專案：research_veeva.md (3)，Verified
 - 在本圖歸在「垂直軟體與專業資訊（法律、醫療、金融、政府）」次產業 [本專案：產業地位資料]。
 - 客戶 1,552 家（商業 767、研發與品質 1,196，2026-01-31）；前 10 大客戶占總營收 28%，無單一客戶逾 10% [本專案：research_veeva.md (4)，Verified]。
 - 前 20 大藥廠的 CRM 決定已全部完成，14 家承諾 Vault CRM，逾 200 家上線 [本專案：research_veeva.md (4)，Interested-party]。
-- 現價日 P/S 為同業中位的 2.71 倍，高於近 20 季相對值的最高 2.63 [本專案：20261224_Veeva個股模型_v0.2.xlsx In!E59、E76，Derived]。
+- 現價日 P/S 為同業中位的 2.71 倍，高於近 20 季相對值的最高 2.63 [本專案：20261230_Veeva個股模型_v0.3.xlsx In!E59、E76，Derived]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -56,7 +56,7 @@ FY2026 營收 3,195.3 百萬美元 [本專案：research_veeva.md (3)，Verified
 | Workday（WDAY）、ServiceNow（NOW） | 按席位企業 SaaS、工作流平台 | P/S 3.81／5.40 倍；本圖另列 | [本專案：data/relmult_hist/out/peer_ps_20261225_veeva.json] |
 | Thomson Reuters、RELX、Wolters Kluwer、Verisk | 垂直專業資訊與受監管產業資料 | P/S 5.89／5.82／3.57／8.69 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_veeva.json] |
 
-- 同業 P/S 中位 4.61 倍（8 家），Veeva 12.48 倍（2026-12-24 現價口徑）[本專案：20261224_Veeva個股模型_v0.2.xlsx In!E55、E58，Derived]。
+- 同業 P/S 中位 4.61 倍（8 家），Veeva 12.48 倍（2026-12-24 現價口徑）[本專案：20261230_Veeva個股模型_v0.3.xlsx In!E55、E58，Derived]。
 - Salesforce 已宣布部分大型 Veeva CRM 客戶承諾轉用其 CRM；IQVIA 把 CRM 軟體授權給 Salesforce；前 20 大藥廠中 6 家未承諾 Vault CRM [本專案：research_veeva.md (8)，Verified]。
 
 ## 主要客戶
@@ -82,7 +82,7 @@ FY2026 營收 3,195.3 百萬美元 [本專案：research_veeva.md (3)，Verified
 - Vault CRM 轉換與 Salesforce 流失｜前 20 大中 6 家未承諾，流失比例為假設 [本專案：research_veeva.md (8)(9)]｜Q4 FY2027 財報（期末 2027-01-31 之後）
 - AI 代理營收與採用率｜10% 加價的適用範圍未揭露，模型以採用率情境代入 [本專案：research_veeva.md (5)]｜公司揭露時
 - 增量營業利益率｜非 GAAP 利益率已持平在約 45%，模型反解顯示評等對此敏感 [本專案：README 結果；research_veeva.md (6)]｜FY2028 指引
-- 相對同業的 P/S 倍數｜現行相對值高於近 20 季最高 [本專案：20261224_Veeva個股模型_v0.2.xlsx In!E59、E76]｜每週換價
+- 相對同業的 P/S 倍數｜現行相對值高於近 20 季最高 [本專案：20261230_Veeva個股模型_v0.3.xlsx In!E59、E76]｜每週換價
 
 ## 來源
 1. 本專案：`software_ai/veeva/data/research_veeva.md`；`software_ai/veeva/data/facts_veeva.csv`；`software_ai/veeva/README.md`；`software_ai/data/relmult_hist/companies.d/veeva.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/veeva.csv`；`software_ai/map/build_position.py`

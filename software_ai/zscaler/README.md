@@ -1,6 +1,8 @@
-# software_ai/zscaler/ — Zscaler（ZS）個股模型 v0.4（原型 P：按防護範圍計價；v0.4＝逐檔查核後修正與併購加權對照；v0.3＝G14 十二月全批更新；v0.2＝G13b 延伸期與股票薪酬占營收收斂）
+# software_ai/zscaler/ — Zscaler（ZS）個股模型 v0.5（原型 P：按防護範圍計價；v0.5＝股數與評價日對齊、圖表單位更正；v0.4＝逐檔查核後修正與併購加權對照；v0.3＝G14 十二月全批更新；v0.2＝G13b 延伸期與股票薪酬占營收收斂）
 
 **本版未做先驗**（工作單 G 節：先驗跳過）。工作單：`software_ai/docs/workorders/20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2–G10）。樣板：`software_ai/paloalto/`（v0.2.2）；參照：`software_ai/crowdstrike/`。
+
+**v0.5（2026-12-30；依外部稽核）：** 評價日與淨現金是 2026-07-31，v0.4 的股數卻用第一季（流通 164.129、RSU 11.866 百萬股），期間不一致；改回 10-K 的 163.055 與 8.879，PSA 與選擇權同步。2026-12-24 收盤下：加權目標價 254.14 → 256.20 美元（DCF 45.64、同業比較 466.76），評等中立不變。HTML 四張圖標題寫「十億美元」、刻度其實是百萬美元，已改；Tokenomics 快照 v22.0 → v22.6（取用層級的市場價沒變；Astra 市場價 8.04 → 6.27 美元，模型沒有取用）。第一季淨現金比 7 月底多約 0.42 十億美元（原寫 0.15）。
 
 **v0.4（2026-12-24；逐檔查核與獨立挑戰後修正）：先看兩組結果。**
 
@@ -74,13 +76,13 @@
 
 **獨立經營口徑：** 2026-11-22 簽約、11-23 公告 CrowdStrike 以全股票併購 ZS（每 1 股 ZS 換 1.135 股 CRWD；未交割）。本模型不預測交易結果，不把交易價值或協同效益放進預測；現價 264.94（2026-12-02 收盤）已含交易預期，CRWD 同時是同業之一。揭露位置：README 本節與下方「併購錨定價格」、Recon 6b、HTML 橫幅、重點觀察與估值章；Sens 加「排除 CRWD」案（`ps_ex_crwd`）。**橫幅：併購進行中：評等為獨立經營口徑，現價受換股條款錨定，不宜單獨據以操作。**
 
-**建置：** `bash software_ai/zscaler/make_zscaler.sh`（整支可一次跑完，含敏感度整本重算約 10 分鐘；`SENS=0` 只供除錯，不可交付；`ZS_SCRATCH` 可指定建置暫存位置）。腳本內含：LibreOffice 重算後錯誤值掃描、G11 第 8 條 Excel 相容掃描（`scan_excel_compat.py`，沿用 `software_ai/mongodb/` 做法）、與 Tokenomics 快照重現檢查；未設 `TOKENOMICS_DIR` 時預設 `/home/claude/tokenomics`，該資料夾不存在即失敗，不靜默略過。成品 `dist/20261224_Zscaler個股模型_v0.4.xlsx` 與同名 `.html`。需要 python3＋openpyxl、LibreOffice（soffice）。預設暫存在 `/home/claude/scratch/zscaler/`（不存在則用系統暫存資料夾）。
+**建置：** `bash software_ai/zscaler/make_zscaler.sh`（整支可一次跑完，含敏感度整本重算約 10 分鐘；`SENS=0` 只供除錯，不可交付；`ZS_SCRATCH` 可指定建置暫存位置）。腳本內含：LibreOffice 重算後錯誤值掃描、G11 第 8 條 Excel 相容掃描（`scan_excel_compat.py`，沿用 `software_ai/mongodb/` 做法）、與 Tokenomics 快照重現檢查；未設 `TOKENOMICS_DIR` 時預設 `/home/claude/tokenomics`，該資料夾不存在即失敗，不靜默略過。成品 `dist/20261230_Zscaler個股模型_v0.5.xlsx` 與同名 `.html`。需要 python3＋openpyxl、LibreOffice（soffice）。預設暫存在 `/home/claude/scratch/zscaler/`（不存在則用系統暫存資料夾）。
 
-**命題：** AI 讓零信任與資安的受保護範圍從人與端點擴大到代理（非人類流量）。ARR ＝ 受保護單位 × 每單位營收；每單位營收 ＝ R0 ×（1 − 價格侵蝕 ＋ 模組加購 ＋ 代理單位數 × 代理單價比）；營收 ＝ 年初年末 ARR 平均 × 營收轉換率（Derived，FY2025 0.974、FY2026 0.988，基準 0.981）。AI 淨效果 ＝ AI 營收增量 − 價格侵蝕 − 推論成本增量；推論成本只讀 Tokenomics v22.0 快照（市場價；全成本只作下限對照）。
+**命題：** AI 讓零信任與資安的受保護範圍從人與端點擴大到代理（非人類流量）。ARR ＝ 受保護單位 × 每單位營收；每單位營收 ＝ R0 ×（1 − 價格侵蝕 ＋ 模組加購 ＋ 代理單位數 × 代理單價比）；營收 ＝ 年初年末 ARR 平均 × 營收轉換率（Derived，FY2025 0.974、FY2026 0.988，基準 0.981）。AI 淨效果 ＝ AI 營收增量 − 價格侵蝕 − 推論成本增量；推論成本只讀 Tokenomics v22.6 快照（市場價；全成本只作下限對照）。
 
 **結構：** README、In、Q、Hist、TK、PL（情境 B）、PL_A、PL_C、Val、RevDCF、Recon、Sens、RelHist、Sources。官方分部只有一個、損益表只有單一營收線（10-K FY2026），`segments.json` 官方分部列為「合併營收」；地理（美國、EMEA、亞太、其他）為揭露細項，只在 Hist 頁記錄並以核對列檢查，不建模。估值＝FCFF DCF（至 FY2032，股票薪酬費用化、期中折現、RONIC＝WACC）與同業 P/S Comparable 各半；三情境 25／50／25。
 
-**檔案：** `build_zscaler.py`（Excel 產生器，全部活公式）、`gen_html_json.py`（依列標籤產生 `html.json`）、`scan_excel_compat.py`、`segments.json`、`make_zscaler.sh`、`data/`（`research_zscaler.md`、`facts_zscaler.csv`、`make_research.py`、`tokenomics_snapshot_v22.0.json`、`tk_names.txt`、`sens_v04_20261224.json`（舊版在 `data/_待刪除/`）、`decomp_v03.json`＋`make_decomp.py`（影響拆解））、`dist/`。共用位置（各一家一檔）：`software_ai/data/relmult_hist/companies.d/zscaler.json`、`peer_ps.d/20261127/zscaler.csv`（`out/` 內兩個 json 為共用庫工具產生）。　v0.1 成品（原始 git 檔）放在 `dist/_待刪除/`，待專案負責人確認後刪除；`dist/` 只留 v0.4 的 `.xlsx` 與 `.html`。
+**檔案：** `build_zscaler.py`（Excel 產生器，全部活公式）、`gen_html_json.py`（依列標籤產生 `html.json`）、`scan_excel_compat.py`、`segments.json`、`make_zscaler.sh`、`data/`（`research_zscaler.md`、`facts_zscaler.csv`、`make_research.py`、`tokenomics_snapshot_v22.6.json`、`tk_names.txt`、`sens_v05_20261230.json`（舊版在 `data/_待刪除/`）、`decomp_v03.json`＋`make_decomp.py`（影響拆解））、`dist/`。共用位置（各一家一檔）：`software_ai/data/relmult_hist/companies.d/zscaler.json`、`peer_ps.d/20261127/zscaler.csv`（`out/` 內兩個 json 為共用庫工具產生）。　v0.1 成品（原始 git 檔）放在 `dist/_待刪除/`，待專案負責人確認後刪除；`dist/` 只留 v0.5 的 `.xlsx` 與 `.html`。
 
 ## 主要輸出（情境 B 與三情境加權；v0.3 紀錄）
 - 現價 264.94（2026-12-02 收盤；共用資料檔 `software_ai/data/px/closes_20261202.csv`）。無風險利率 5.08%（共用資料檔 `market_params_20261202.json`，與現價日同日）。同業中位 P/S 13.78（7 家，價格日 2026-12-02，0 家逾期）。

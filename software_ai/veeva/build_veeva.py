@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Veeva Systems（VEEV）個股模型 v0.2 建置腳本（AI 軟體應用 Project；原型 S：按席位＋AI 加價；「垂直軟體與專業資訊」次產業；模板：workday/）。
+"""Veeva Systems（VEEV）個股模型 v0.3 建置腳本（AI 軟體應用 Project；原型 S：按席位＋AI 加價；「垂直軟體與專業資訊」次產業；模板：workday/）。
 
 用法（由 make_v01.sh 呼叫；敏感度與反解由 sens_veeva.py 呼叫本檔）：
-  python3 build_veeva.py <輸出 raw.xlsx> [--sens data/sens_v02_20261224.json] [--kreq data/kreq_v02.json] [--set 鍵=值 ...]
+  python3 build_veeva.py <輸出 raw.xlsx> [--sens data/sens_v03_20261230.json] [--kreq data/kreq_v02.json] [--set 鍵=值 ...]
 公開 repo：只含公司與市場事實，不含非公開情境。本版未做先驗。
 """
 import datetime as dt
@@ -21,8 +21,8 @@ from veeva_inputs import D, HCOLS, HIST, HLAB, HSUF, INP, SCN_ROWS, SEC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-VERSION = "v0.2"
-FILE_DATE = os.environ.get("VDATE", "20261224")
+VERSION = "v0.3"
+FILE_DATE = os.environ.get("VDATE", "20261230")
 BUILD_DATE = f"{FILE_DATE[:4]}-{FILE_DATE[4:6]}-{FILE_DATE[6:]}"
 YEARS = list(range(2024, 2034))
 YC = {y: L_(3 + i) for i, y in enumerate(YEARS)}          # C..L；FY2027E＝F
@@ -1130,7 +1130,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
         for j, v in enumerate(rw):
             f_(RD, f"{L_(j + 1)}{12 + i}", v)
     f_(RD, "A20", "版本要點", bold=True)
-    f_(RD, "A21", "版本沿革：v0.2（2026-12-24）：（1）同業法改除以基本流通股數，與 P/S 市值口徑一致；（2）FY2028 商業訂閱年增 12%→13.9%、R&D 與品質 16%→18%，錨定 Q3 FY2027 實績；（3）相對倍數加上近 20 季實際高低的上下限（本版在範圍內，沒有觸發）；（4）失效條件原本寫反；（5）同業 Verisk 等歷史 P/S 更正後重產；（6）相對倍數的成長比兩邊改用未來 12 個月，過去四季的結果並列；（7）失效條件改寫成評等翻動的兩個方向。v0.1（2026-12-21）：新建（樣板 workday/；市場輸入讀 2026-12-18 收盤檔與同業 P/S 檔）。數值皆為當版輸入的函數。")
+    f_(RD, "A21", "版本沿革：v0.3（2026-12-30）：只改一個高案——非流通權益投資的上限由 54.1 改為扣除受限現金後的 51.8 百萬美元；基準不變。v0.2（2026-12-24）：（1）同業法改除以基本流通股數，與 P/S 市值口徑一致；（2）FY2028 商業訂閱年增 12%→13.9%、R&D 與品質 16%→18%，錨定 Q3 FY2027 實績；（3）相對倍數加上近 20 季實際高低的上下限（本版在範圍內，沒有觸發）；（4）失效條件原本寫反；（5）同業 Verisk 等歷史 P/S 更正後重產；（6）相對倍數的成長比兩邊改用未來 12 個月，過去四季的結果並列；（7）失效條件改寫成評等翻動的兩個方向。v0.1（2026-12-21）：新建（樣板 workday/；市場輸入讀 2026-12-18 收盤檔與同業 P/S 檔）。數值皆為當版輸入的函數。")
     f_(RD, "A22", "官方分部：單一應報導分部（10-K FY2026）；營收以產品領域揭露（商業解決方案、R&D 與品質解決方案）與營收線（訂閱、專業服務）；對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
     f_(RD, "A23", "推論成本讀 Tokenomics v22.5 快照（data/tokenomics_snapshot_v22.5.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/research_veeva.md、facts_veeva.csv、segments.json。")

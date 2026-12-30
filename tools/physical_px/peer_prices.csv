@@ -55,3 +55,4 @@ KARN,KARN.SW,CHF,224.0,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.c
 KBX,KBX.DE,EUR,100.0,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/KBX.DE/history/；markets/invest_map/data/closes_extra_20261226_peers.csv，2026-12-26 抓取）
 MMSI,MMSI,USD,86.830002,2026-12-24,Yahoo Finance 日線（https://finance.yahoo.com/quote/MMSI/history/；markets/invest_map/data/closes_extra_20261226_peers.csv，2026-12-26 抓取）
 SKF-B,SKF-B.ST,SEK,276.100006,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/SKF-B.ST/history/；markets/invest_map/data/closes_extra_20261226_peers.csv，2026-12-26 抓取）
+NOK,NOK=X,NOK,9.9504,2026-12-23,挪威央行美元兌挪威克朗 2026-12-23（https://www.norges-bank.no/en/topics/Statistics/exchange_rates/）；之後每週換價改抓 Yahoo Finance NOK=X（tools/physical_px）

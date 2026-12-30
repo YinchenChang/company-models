@@ -21,8 +21,8 @@ from workday_inputs import D, HCOLS, HIST, HLAB, HSUF, INP, SCN_ROWS, SEC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-VERSION = "v0.2"
-FILE_DATE = os.environ.get("VDATE", "20261224")
+VERSION = "v0.3"
+FILE_DATE = os.environ.get("VDATE", "20261230")
 BUILD_DATE = f"{FILE_DATE[:4]}-{FILE_DATE[4:6]}-{FILE_DATE[6:]}"
 YEARS = list(range(2024, 2034))
 YC = {y: L_(3 + i) for i, y in enumerate(YEARS)}          # C..L；FY2027E＝F
@@ -154,7 +154,7 @@ def build(out, ov=None, sens=None, kreq=None):
     # ───────── In ─────────
     In = W["In"]
     f_(In, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁、不進目標價；情境 A／B／C 的驅動見本頁最後一節「情境驅動對照」）。金額 US$M；每股 US$；股數百萬股。標記：Verified／Interested-party／Analogy／Assumed／Derived；Interested-party 列須有來源誘因。")
-    f_(In, "A2", "事實總帳：data/facts_workday.csv（逐列出處）與 data/research_workday.md；Tokenomics v22.0 快照 data/tokenomics_snapshot_v22.0.json。本版未做先驗。")
+    f_(In, "A2", "事實總帳：data/facts_workday.csv（逐列出處）與 data/research_workday.md；Tokenomics v22.5 快照 data/tokenomics_snapshot_v22.5.json。本版未做先驗。")
     for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "說明", "來源誘因（Interested-party 列）"], 1):
         f_(In, f"{L_(j)}3", h, bold=True, fill=HDR)
     r = 4
@@ -683,7 +683,7 @@ def build(out, ov=None, sens=None, kreq=None):
               ("mc", "股權市值（現價 × 評價股數，US$M）", f"=px*B{vw['sh_val']}", "#,##0"), ("wd", "債務權重 D÷(D＋E)", f"=debt_0/(debt_0+B{vw['mc']})", "0.00%"),
               ("wacc", "WACC（含敏感度調整）", f"=(1-B{vw['wd']})*B{vw['ke']}+B{vw['wd']}*B{vw['kd']}+wacc_adj", "0.00%"), ("g", "永續成長率 g", "=g_tv", "0.0%"),
               ("ronic", "永續期 RONIC＝WACC＋差", f"=B{vw['wacc']}+ronic_sp", "0.00%"),
-              ("sh_basic", "評價股數：流通股（10-Q 封面 2026-11-20：Class A 約 194＋Class B 約 44，百萬股）", "=sh_basic", "0.000"),
+              ("sh_basic", "評價股數：流通股（10-Q 股東權益變動表，2026-10-31，百萬股）", "=sh_basic", "0.000"),
               ("rsu", "評價股數：RSU＋PSU 合計（PSU 未分列；9M 授予 0.073 百萬；扣預期沒收）", "=(rsu_dil+prsu)*(1-forfeit)", "0.000"),
               ("opt", "評價股數：選擇權庫藏股法淨增股數", "=opt_dil", "0.000"),
               ("sh_val", "評價股數合計（百萬股；股數口徑切換為 1 時改用最近一期稀釋加權股數）", f"=IF(sh_alt=1,sh_wd,B{vw['sh_basic']}+B{vw['rsu']}+B{vw['opt']})", "0.000")]
@@ -712,7 +712,7 @@ def build(out, ov=None, sens=None, kreq=None):
     for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"], 1):
         f_(V, f"{L_(j)}{c0 + 1}", h, bold=True, fill=HDR)
     clab0 = {"rev26": ("FY2027E 營收（US$M）", "#,##0.0"), "rev27": ("FY2028E 營收（US$M）", "#,##0.0"), "wt": ("FY2027 權重＝((2027-01-31) − (目標時點 − 365 天)) ÷ 365", "0.000"),
-             "ttm": ("目標時點 TTM 營收（US$M；日期加權）", "#,##0.0"), "ps": ("採用 P/S（同業中位 P/S × 相對倍數係數）", "0.00"), "shs": ("基本股數（百萬股；10-Q 封面流通股，與同業市值同口徑）", "0.000"),
+             "ttm": ("目標時點 TTM 營收（US$M；日期加權）", "#,##0.0"), "ps": ("採用 P/S（同業中位 P/S × 相對倍數係數）", "0.00"), "shs": ("基本股數（百萬股；10-Q 流通股 2026-10-31，與同業市值同口徑）", "0.000"),
              "cmpps": ("主腿每股價值（目標時點，US$）", "0.00")}
     clab = {"eps27": ("FY2028E 非 GAAP EPS（US$）", "0.00"), "eps28": ("FY2029E 非 GAAP EPS（US$）", "0.00"),
             "w27": ("FY2028 權重＝(2028-01-31 − 目標時點) ÷ 365", "0.000"), "ntm": ("目標時點 NTM 非 GAAP EPS（US$）", "0.00"),
@@ -1068,7 +1068,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
         for j, v in enumerate(rw):
             f_(RD, f"{L_(j + 1)}{12 + i}", v)
     f_(RD, "A20", "版本要點", bold=True)
-    f_(RD, "A21", "版本沿革：v0.2（2026-12-24）：同業法每股改除以基本股數；稅率 25% 改 21%，與同業模型同口徑；相對倍數係數的成長比改為未來 12 個月並夾在自身歷史區間（同業成長與 ServiceNow、SAP 模型用同一組賣方共識）；命題與失效條件改寫。v0.1（2026-12-07）：新建（工作單 G16 第三批；樣板 servicenow/；市場輸入讀 " + HI.PXC["date"] + " 共用資料檔）。數值皆為本版輸入的函數。")
+    f_(RD, "A21", "版本沿革：v0.3（2026-12-30）：流通股數由封面整數 238.0（2026-11-20）改為與評價日同日的 238.690 百萬股（2026-10-31），其餘未改。v0.2（2026-12-24）：同業法每股改除以基本股數；稅率 25% 改 21%，與同業模型同口徑；相對倍數係數的成長比改為未來 12 個月並夾在自身歷史區間（同業成長與 ServiceNow、SAP 模型用同一組賣方共識）；命題與失效條件改寫。v0.1（2026-12-07）：新建（工作單 G16 第三批；樣板 servicenow/；市場輸入讀 " + HI.PXC["date"] + " 共用資料檔）。數值皆為本版輸入的函數。")
     f_(RD, "A22", "官方分部：單一應報導分部；營收線訂閱服務、專業服務；對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
     f_(RD, "A23", "推論成本讀 Tokenomics v22.5 快照（data/tokenomics_snapshot_v22.5.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/research_workday.md、facts_workday.csv、segments.json。")

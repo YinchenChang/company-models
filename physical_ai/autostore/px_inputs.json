@@ -411,6 +411,22 @@
    "symbol": "KARN.SW",
    "anchor": 216.5,
    "anchor_close": 216.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E10",
+   "kind": "value",
+   "symbol": "NOK=X",
+   "anchor": 9.77018,
+   "anchor_close": 9.77018
+  },
+  {
+   "sheet": "In",
+   "cell": "H10",
+   "kind": "note",
+   "symbol": "NOK=X",
+   "anchor": 9.77018,
+   "anchor_close": 9.77018
   }
  ]
 }
