@@ -120,7 +120,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
      "total": pl("rev", "B", "F"),
      "bars": [{"name": [f"@PL!A{B[k]}"], "y": pl(k, "B", "F"), "color": c} for k, c in (("mcore", "#0b7a80"), ("mhum", "#b4472f"), ("lg", "#6fa8dc"), ("lm", "#c29a2b"))],
      "lines": [{"name": [f"@PL!A{B['pai']}"], "y": pl("pai", "B", "F"), "axis": "r", "color": "#3b3838", "labels": True}],
-     "caption": "堆疊＝公司法說會的三大產品線（微型線性滑軌拆成核心與人形命題子列，合計等於合併營收）；紅色＝人形機器人微型線性元件（實體 AI 線二乙，命題子列）；折線＝人形子列占合併營收（右軸）。這是模型輸出，非獨立證據。"},
+     "caption": "堆疊＝財務報告附註的三大產品線（微型線性滑軌拆成核心與人形命題子列，合計等於合併營收）；紅色＝人形機器人微型線性元件（實體 AI 線二乙，命題子列）；折線＝人形子列占合併營收（右軸）。這是模型輸出，非獨立證據。"},
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
@@ -156,7 +156,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "DCF 彙總（新台幣百萬元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("pvtv", "n0"), ("ev", "n0"), ("nc2", "n0"), ("tvsh", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：折現率組成、淨現金與股數（資產負債表為第三季底）", "head": ["項目", "數值"],
-     "rows": [[il(k), iv(k, f)] for k, f in (("rf", "p2"), ("beta_1", "n2"), ("beta_2", "n2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("kd", "p2"), ("sh_v", "n2"), ("cash_v", "n0"), ("debt_v", "n0"),
+     "rows": [[il(k), iv(k, f)] for k, f in (("rf", "p2"), ("beta_1", "n2"), ("beta_2", "n2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("kd", "p2"), ("sh_v", "n2"), ("sh_dil", "n3"), ("cash_v", "n0"), ("debt_v", "n0"), ("pen_v", "n1"),
                                             ("lease_v", "n0"), ("inv_v", "n0"), ("mi_v", "n0"))]
              + [[f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0"], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n0"], [f"@DCF!A{DBR['stub']}", f"@DCF!B{DBR['stub']}|n0"]]},
     {"type": "table", "caption": "上檔歸因、倍數與實體 AI 比重", "head": ["項目", "數值"],

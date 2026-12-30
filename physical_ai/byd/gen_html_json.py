@@ -34,7 +34,7 @@ LAB = dict(mkt="中國乘用車國內零售（線模型；萬台）", dshr="比�
            op="營業利益", opm="營業利益率", nonop="業外淨額（財務費用含匯兌、投資收益、資產減值、營業外）", pbt="稅前利益", tax="所得稅", pat="稅後淨利", nci="少數股東損益",
            ni="歸屬母公司股東淨利", nim="淨利率（歸屬母公司）", nig="淨利年增率", sh="股數（百萬股；歷史為加權平均）", eps="EPS（人民幣）", epshk="EPS（港元，換算）",
            da="折舊攤銷", cx="資本支出", dwc="營運資金增加", fcff="FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加）", div="股利（現金支付年）",
-           fcfad="自由現金流扣股利（收支關卡用）", nc="淨債務為負的淨現金（年末；現金及交易性金融資產 − 有息借款 − 租賃）")
+           fcfad="自由現金流扣股利（收支關卡用）", nc="淨債務為負的淨現金（年末；現金及交易性金融資產＋定期存款 − 有息借款 − 租賃）")
 PR = {}
 for s, nm in (("A", "情境 A（樂觀）"), ("B", "情境 B（基準）"), ("C", "情境 C（保守）")):
     h = find(P, nm)
@@ -57,7 +57,7 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（百萬人民幣；H 股價 × 總股數）", dd="負債 D（有息借款＋租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金（2026-09-30；DCF 口徑）＝現金及交易性金融資產 − 有息借款 − 租賃＋非營業權益投資 − 少數股東權益").items()}
+                                       nc="淨現金（2026-09-30；DCF 口徑）＝現金及交易性金融資產＋定期存款 − 有息借款 − 租賃＋非營業權益投資 − 少數股東權益 − 永續債").items()}
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", stub="＋Stub 期 FCFF（FY2026 第四季模型值）", eq="股權價值（百萬人民幣）",
                                           psv="每股價值（評價日，港元）", d12="DCF 情境價值推到 12 個月後（港元；×(1＋ke)^t − 期間股利）", tvs="終值占 EV", evsh="EV 占股權價值",
                                           alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（港元，推到 12 個月後）", cons="終值假設是否自洽（終端年 EBIT 為負即不自洽）").items()}
@@ -219,11 +219,11 @@ drivers = {"id": "drivers", "title": "驅動因子：國內零售 × 份額＋�
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
               (("nonop_r", "p1"), ("tax_w", "p1"), ("nci_r", "p1"), ("da_fy26", "n0"), ("da_r", "p1"), ("cx_fy30", "p1"), ("fc_wc", "p0"), ("wc_reset", "n0"), ("po_r", "p0"),
-               ("inv_v", "n0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("rel_k", "n2"))]},
+               ("inv_v", "n0"), ("cd_v", "n0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("rel_k", "n2"))]},
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（銷量實績、匯率、線模型讀值、資產負債表）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("vol_9m26", "n0"), ("vol_q3", "n0"), ("vol_oct", "n0"), ("vol_nov", "n0"), ("ovs_11m", "n0"), ("ocf_9m", "n0"), ("cx_9m", "n0"),
                                                                      ("fx_hk", "n4"), ("noa_pen_fy26", "p1"), ("noa_pen_fy27", "p1"), ("noa_pen_fy28", "p1"), ("noa_pen_fy30", "p1"),
-                                                                     ("noa_pen_fy32", "p1"), ("cash_v", "n0"), ("debt_v", "n0"), ("lease_v", "n0"), ("mi_v", "n0"), ("dps_tgt", "n3"))]}]}
+                                                                     ("noa_pen_fy32", "p1"), ("cash_v", "n0"), ("debt_v", "n0"), ("lease_v", "n0"), ("mi_v", "n0"), ("perp_v", "n0"), ("dps_tgt", "n3"))]}]}
 
 RE = wb["對帳"]
 re_end = find(RE, "實體 AI 分部比重") - 2

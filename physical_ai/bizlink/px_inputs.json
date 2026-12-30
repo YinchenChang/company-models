@@ -133,6 +133,22 @@
    "symbol": "2308.TW",
    "anchor": 900.0,
    "anchor_close": 900.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E8",
+   "kind": "value",
+   "symbol": "TWD=X",
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
+  },
+  {
+   "sheet": "In",
+   "cell": "H8",
+   "kind": "note",
+   "symbol": "TWD=X",
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
   }
  ]
 }

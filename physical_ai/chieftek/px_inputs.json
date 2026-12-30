@@ -233,6 +233,22 @@
    "symbol": "6268.T",
    "anchor": 3105.0,
    "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E55",
+   "kind": "value",
+   "symbol": "TWD=X",
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
+  },
+  {
+   "sheet": "In",
+   "cell": "H55",
+   "kind": "note",
+   "symbol": "TWD=X",
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
   }
  ]
 }
