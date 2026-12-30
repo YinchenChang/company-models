@@ -33,7 +33,7 @@ asof: 2026-12-26
 - 營業利益率：FY2025 26.1%、FY2026 74.6%，FQ4 80.7% [本專案：20261225_美光個股模型_v0.7.0.xlsx Y!B15、Q!J11、Q!I11]。
 
 ## 市場定位與產業位置
-- HBM 營收市占：本專案 2026 全年 18–20% [本專案：先驗比對_HBM_20261008.md H3]；模型基準 19%，依據 Counterpoint 2026Q1 21%、Q2 18%；2027 年升到 21.5%（對照：UBS 位元口徑 20%）[本專案：20261225_美光個股模型_v0.7.0.xlsx In!E17、E18、H18]。
+- HBM 營收市占：模型基準 2026 年全年 21.5%（區間 20–22%），取 TrendForce 2026-12-24 的 21% 與 Counterpoint 2026-12-21 的 22% 平均；2027 年維持 21.5%（對照：UBS 位元口徑 20%）[本專案：20261225_美光個股模型_v0.7.0.xlsx In!E17、E18、H18]。
 - 2027 年 HBM 供給大部分已簽約且大幅漲價（公司說法：CY2027 HBM 已售罄、價量已定；模型 2027 年 HBM 單價 +100%）[本專案：20261225_美光個股模型_v0.7.0.xlsx In!E220、H220]。
 - 產業位元成長：公司估 CY2027 產業 DRAM 位元成長低 20% 段、NAND 中 20% 段 [本專案：20261225_美光個股模型_v0.7.0.xlsx In!H12、H14]。
 - 淨現金 US$68.3B（FY2026 年底）；FQ1 FY27 末（2026-12-03，扣客戶保證金與期後買回）US$73.4B [本專案：20261225_美光個股模型_v0.7.0.xlsx In!E51、Val!B185]。
@@ -56,13 +56,13 @@ asof: 2026-12-26
 | 三星電子 | HBM、DRAM、NAND | HBM 2026 營收市占 28–32%（本專案） | [本專案：先驗比對_HBM_20261008.md H3] |
 | Kioxia、SanDisk 等 | NAND | 本專案未建立 | — |
 
-- 三星 HBM4 放量後，模型假設美光 HBM 市占由 2026 年 19% 小升到 2027 年 21.5%，而 SK 海力士由 52% 降到 35.5% [本專案：20261225_美光個股模型_v0.7.0.xlsx In!E17、E18；20261224_SK海力士個股模型_v0.8.xlsx In!E22、E23]。
+- 三星 HBM4 放量後，模型假設美光 HBM 市占在 2026、2027 年都是 21.5%，而 SK 海力士由 45.5% 降到 35.5% [本專案：20261225_美光個股模型_v0.7.0.xlsx In!E17、E18；20261224_SK海力士個股模型_v0.8.xlsx In!E22、E23]。
 
 ## 主要客戶
 - 財報集中度原文口徑：FY2026 10-K Note 21：「No customer accounted for 10% or more of total revenue in 2026. Revenue from one customer was 17% (primarily included in the CMBU segment) of total revenue for 2025. Revenue from one customer was 10% (primarily included in the MCBU, AEBU, and CMBU segments) of total revenue for 2024.」前三大風險因子口徑：「In each of the last three years, approximately one-half of our total revenue was from our top ten customers」；FY2026「over half of our total revenue came from our top ten customers」。 [外部・未經本專案檢核：Micron Form 10-K，FY2026（期間至 2026-09-03），2026-10-09]
 - Q3 FY2026 10-Q：前九個月一家客戶占總營收 10%（前年同期 16%），主要在 CMBU。 [外部・未經本專案檢核：Micron Form 10-Q，Q3 FY2026（期間至 2026-05-28），2026-06-25]
 - 財報不具名單一客戶。FY2025 那家 17% 且主要在 CMBU（HBM）的客戶，市場普遍推測為 NVIDIA，但財報未證實，本次亦未找到可引用的官方證據。 [外部・未經本專案檢核]
-- 公開已知具名客戶：未找到可引用來源（本次搜尋額度用盡）。10-K 說明 CMBU 對象為「large hyperscale cloud customers」與 HBM 客戶、CDBU 含 OEM 與 NeoCloud。 [外部・未經本專案檢核：Micron Form 10-K，FY2026（期間至 2026-09-03），2026-10-09]
+- 公開已知具名客戶：NVIDIA（公司公告替 Vera Rubin 量產 HBM4）、AMD（HBM3E 用在 MI350，2025-06-12 公告）、Anthropic（2026-06-22 策略協議，供貨並入股）、Apple（見近期重大事件）。10-K 說明 CMBU 對象為「large hyperscale cloud customers」與 HBM 客戶。 [外部・未經本專案檢核：美光公告；Micron Form 10-K，FY2026]
 
 ## 前十大股東
 | 排名 | 股東 | 持股比例 | 標記 |

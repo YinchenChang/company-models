@@ -65,7 +65,7 @@ asof: 2026-12-26
 
 ## 主要客戶
 - 10-K 口徑：「net revenue from a single end customer which represented 10% or more of our total net revenue」——Customer A：FY2026 26.6%、FY2025 15.4%、FY2024 18.9%；Customer B：FY2026 15.0%、FY2025 16.0%、FY2024 11.4%。均不具名（來源 1）。 [外部・未經本專案檢核]
-- 具名客戶：未找到。10-K 全文僅 NVIDIA 出現 2 次，但為產品相容或供應關係用語，未將其指為 Customer A／B；10-K 另提到 Huawei 出口管制，已全面停止出貨（來源 1）。[外部・未經本專案檢核]
+- 具名客戶：NVIDIA（2026-03-02 宣布投資 20 億美元，加多年採購承諾）。10-K 全文 NVIDIA 只出現 2 次，但為產品相容或供應關係用語，未將其指為 Customer A／B；10-K 另提到 Huawei 出口管制，已全面停止出貨（來源 1）。[外部・未經本專案檢核]
 
 ## 前十大股東
 | 排名 | 股東 | 持股比例 | 標記 |

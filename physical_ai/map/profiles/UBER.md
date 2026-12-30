@@ -50,7 +50,7 @@ Robotaxi 的「需求聚合平台」（線 1 Robotaxi，P5 終端營運）：自
 |---|---|---|---|
 | Lyft | 美國叫車平台 | 2026 Q3 趟數 2.735 億（年增 10%） | [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 追蹤指標!B17；Verified] |
 | Waymo（自有 App） | Robotaxi 營運兼平台 | 叫車訂單金額份額：舊金山 15%、洛杉磯 15%、鳳凰城 16% | [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 追蹤指標!B8；Verified：YipitData] |
-| Tesla Robotaxi（自有 App） | Robotaxi | 德州登記 1,302 台 | [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 追蹤指標!B12] |
+| Tesla Robotaxi（自有 App） | Robotaxi | 德州登記 2,862 台，其中 Cybercab 2,128 台（2026-12-23）；登記不等於在營運 | [外部・未經本專案檢核：Eletric Vehicles] |
 | 滴滴、Grab、Bolt | 區域叫車平台 | 本專案未建立個股模型 | — |
 
 - Waymo 在灣區每趟價格高於 Uber（Waymo 19.69、Uber 17.47、Lyft 15.47 美元／趟），但價差在縮小 [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 追蹤指標!B19；Verified：Obi 模擬叫車]。
@@ -81,6 +81,7 @@ Robotaxi 的「需求聚合平台」（線 1 Robotaxi，P5 終端營運）：自
 
 ## 近期重大事件
 - 2026-11-04｜Q3 財報：總訂單金額年增 20%、營收年增 10%，EPS 低於預期；預估年底平台無人車約 700 台、2027 年 2,000 台以上；稱自駕單趟獲利目前低於人類司機｜平台承認 Robotaxi 初期壓低利潤率 [外部新聞：Stocktwits]
+- 2026-11-04｜Waymo 確認 2028 年 1 月起在奧斯汀、亞特蘭大也用自己的 App 叫車，結束 Uber 獨家；之後是否續留 Uber 由雙方再議｜平台分到的趟數可能低於本專案基準（2030 年 30%，外部機構估計）[外部新聞：TechCrunch]
 - 2026-09-10｜與文遠、AVOMO 取得西班牙首張 L4 載客全國營運許可｜歐洲 Robotaxi 落地 [外部新聞：MarkLines]
 - 2026-08-18｜百度稱 Apollo Go 在杜拜全無人商轉並上 Uber App，倫敦與 Uber、Lyft 測試 [外部新聞：Baidu 新聞稿]
 - 2026-08-14｜與小馬智行合作在歐洲五城部署 2,000 台以上 Robotaxi，車輛持有與營運由當地夥伴分擔 [外部新聞：Panabee]
@@ -99,3 +100,5 @@ Robotaxi 的「需求聚合平台」（線 1 Robotaxi，P5 終端營運）：自
 5. [Baidu Announces Second Quarter 2026 Results](https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-second-quarter-2026-results)（2026-08-18）
 6. [Pony.ai Q3 2026 Earnings Preview（Panabee）](https://www.panabee.com/news/pony-ai-earnings-q3-2026)
 7. [UBER Holders（Yahoo Finance）](https://finance.yahoo.com/quote/UBER/holders)（擷取 2026-11-17）
+8. [Eletric Vehicles](https://eletric-vehicles.com/tesla/tesla-adds-record-416-cybercabs-in-texas-in-a-day-fleet-hits-2862/)
+9. [TechCrunch](https://techcrunch.com/2026/11/04/waymo-confirms-its-shaking-up-its-uber-relationship-in-january-2028/)

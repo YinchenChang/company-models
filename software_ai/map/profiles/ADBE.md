@@ -30,8 +30,8 @@ asof: 2026-12-26
 | 服務與其他 | 專業服務等 | 2.3%（US$540M） | FY2025 | [本專案：data/research_adobe.md (3)；換算] |
 | 合計 | FY2026 起單一應報導分部 | 100%（US$23,769M） | FY2025 | [本專案：data/research_adobe.md (2)(3)] |
 
-- 9M FY2026 營收 US$19,776M（9M FY2025 US$17,575M）；Q3 FY2026 營收 US$6,760M [本專案：data/research_adobe.md (3)]。
-- Total Adobe ARR US$27.5B（Q3 FY2026，年增 11.2%）；RPO US$22.16B [本專案：data/research_adobe.md (4)(8)]。
+- FY2026 營收 US$26,642M（年增 12%）；Q4 FY2026 營收 US$6,866M [外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1]。
+- Total Adobe ARR US$28.1B（Q4 FY2026，年增 9.5%）；RPO US$23.36B [外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1]。
 - GAAP 毛利率 Q3 88.7%（上年同期 89.3%）；non-GAAP 營業利益率 Q3 44.0%（上年同期 46.3%），近四季 45.4% [本專案：data/research_adobe.md (5)(6)]。
 
 ## 市場定位與產業位置

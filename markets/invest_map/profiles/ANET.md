@@ -32,7 +32,7 @@ asof: 2026-12-26
 - non-GAAP 毛利率 FY2025 64.6%、FY2026 錨點 63.2%；營業利益率 48.8% [本專案：20261225_Arista個股模型_v0.6.xlsx Q!B6、Q!G6、Q!G9]。
 
 ## 市場定位與產業位置
-- IDC 2Q26 資料中心乙太網路交換器（全部速率）：NVIDIA 20.4% 第 1、Arista 18.7% 第 2、Cisco 18.2% [本專案：先驗比對_Arista_20261024.md 資料表]。
+- IDC 3Q26 資料中心乙太網路交換器（全部速率）：NVIDIA 20.3% 第 1、Arista 18.5% 第 2、Cisco 17.6%（上一季 20.4%／18.7%／18.2%，名次不變） [外部・未經本專案檢核：Converge Digest 引 IDC]。
 - Dell'Oro 2025 AI 後端乙太網路：Celestica（白牌）與 NVIDIA 並列第一、合計約 50%，Arista 第 3 [本專案：先驗比對_Arista_20261024.md 資料表]。
 - 本專案推算 Arista 在 AI 乙太網路的有效份額：FY2026 14.6% → FY2027 20.8% → FY2028 19.7%（情境 A；2027 年依公司 AI 營收目標約 US$7B 倒算）[本專案：20261225_Arista個股模型_v0.6.xlsx Units!C8:E8、In!H24]。
 - 客戶集中：2025 年兩家客戶 26%、16%，合計 42%（Next Platform 指為微軟、Meta）[本專案：先驗比對_Arista_20261024.md 資料表]。
@@ -50,8 +50,8 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA（Spectrum-X） | AI 乙太網路交換器 | 資料中心乙太網路 20.4%（IDC 2Q26）；年增 181% | [本專案：先驗比對_Arista_20261024.md 資料表] |
-| Cisco | 資料中心交換器 | 18.2%（IDC 2Q26） | [本專案：先驗比對_Arista_20261024.md 資料表] |
+| NVIDIA（Spectrum-X） | AI 乙太網路交換器 | 資料中心乙太網路 20.3%（IDC 3Q26） | [外部・未經本專案檢核：Converge Digest 引 IDC] |
+| Cisco | 資料中心交換器 | 17.6%（IDC 3Q26） | [外部・未經本專案檢核：Converge Digest 引 IDC] |
 | Celestica（白牌，用 Broadcom 晶片） | AI 後端交換器 | 與 NVIDIA 合計約 50%（Dell'Oro 2025） | [本專案：先驗比對_Arista_20261024.md 資料表] |
 
 - 本專案網通模型：AI scale-out 交換器市場 2026 US$32.1B → 2027 42.2B [本專案：20261225_Arista個股模型_v0.6.xlsx In!E5、E6]。

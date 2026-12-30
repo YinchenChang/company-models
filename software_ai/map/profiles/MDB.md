@@ -16,7 +16,7 @@ asof: 2026-12-26
 ## 公司在做什麼
 - 提供文件型資料庫（NoSQL，資料以類似 JSON 的文件存放，不必預先固定表格欄位），讓開發者快速做應用 [本專案：data/research_mongodb.md (1)；括號說明為一般背景，外部・未經本專案檢核]。
 - 雲端託管服務 Atlas 按消耗量計價（運算、儲存、資料傳輸）；自管版 Enterprise Advanced（EA）按年授權訂閱 [本專案：data/research_mongodb.md (1)(2)]。
-- 2026-09-29 發表 MongoDB 9.0 與 Atlas Infinite；2025-02 收購 Voyage AI（嵌入模型，公允價值 US$160.9M）；2026-11-17 公告收購 Firebolt（價格未揭露，未交割）[本專案：data/research_mongodb.md (5)]。
+- 2026-09-29 發表 MongoDB 9.0 與 Atlas Infinite；2025-02 收購 Voyage AI（嵌入模型，公允價值 US$160.9M）；2026-11-16 完成收購 Firebolt（約 1.64 億美元，已扣取得的現金）[本專案：data/research_mongodb.md (5)]。
 - AI 為什麼影響它：AI 原生客戶 2,200 家以上，占 Atlas 營收「低個位數百分比」，其 Atlas 營收年增 165%；有 AI 用例的客戶約占 Atlas ARR 的 40%（公司自揭，定義未公開）[本專案：data/research_mongodb.md (5)]。
 
 ## 主要產品與營收占比
@@ -75,7 +75,7 @@ asof: 2026-12-26
 
 ## 近期重大事件
 - 2026-12-01｜3Q FY27 財報：營收 US$7.817 億（年增 24%；Atlas 年增 29%、EA 及其他年增 10%）、non-GAAP 毛利率 75%、non-GAAP 營業利益 US$1.61 億、non-GAAP EPS US$1.68、RPO US$15.394 億（年增 55%）、自由現金流 US$1.69 億；上調 FY27 財測｜Atlas 動能與 RPO 擴張 [外部新聞：公司公告（SEC 8-K）]
-- 2026-11-17｜公告收購 Firebolt（價格未揭露，未交割，不入模型）[本專案：data/research_mongodb.md (5)]
+- 2026-11-16｜完成收購 Firebolt，約 1.64 億美元（已扣取得的現金；模型已從現金扣除）[本專案：data/research_mongodb.md (5)]
 - 2026-09-29｜Investor Day：發布 MongoDB 9.0 與 Atlas Infinite；中期營收與 Atlas 年增目標調為 20% 以上，非 GAAP 營業利益率每年 +100–200 bps [本專案：data/research_mongodb.md (4)(5)]
 - 2026-09-28｜執行長 Chirantan Desai 辭任，Dev Ittycheria 任臨時總裁兼執行長；公司同日重申 Q3 與全年指引；股價當日跌約 15%（媒體摘要）[本專案：data/research_mongodb.md (7)；8-K Item 5.02 accession 0001628280-26-063657]
 - 2026-09-01｜FY2027 Q2 財報：營收 US$771.8M（+30%）；FY2027 指引營收 US$2.99–3.03B、非 GAAP 營業利益 US$616.3–636.3M [本專案：data/research_mongodb.md (3.2)(7)]

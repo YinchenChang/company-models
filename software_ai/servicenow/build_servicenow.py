@@ -1067,7 +1067,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A30", "下一個事件：Q4 2026 財報預計 2027 年 1 月下旬（含 FY2027 指引）；指引與 AI 淨新增 ACV 實績屆時更新。")
     f_(RD, "A31", tf("承重 Assumed 1（席位占比與取代率：seat_sh、repl_*）。可證偽指標：續約率（FY2025 為 98%）與淨營收留存率（未揭露）；模型 FY2027 核心訂閱年增（情境 B）", (f"Thesis!G{TBB['core']}/Thesis!F{TBB['core']}-1", "0.0%"), "。"))
     f_(RD, "A32", tf("承重 Assumed 2（增量非 GAAP 營業利益率 inc_m，取 FY2024 到最近四季；9M26 實績 30.7% 為 Sens 下緣，反解值見 Recon 第 3 節）。可證偽指標：FY2027 各季非 GAAP 營業利益率；模型 FY2027 ", (f"PL!G{PBB['ngopm']}", "0.0%"), "，FY2032 ", (f"PL!L{PBB['ngopm']}", "0.0%"), "。"))
-    f_(RD, "A33", tf("承重 Assumed 3（AI 用量：ai_rev_26、price_0、ctx_m）。可證偽指標：公司揭露 Now Assist／AI 產品營收或 ACV（目標年淨新增 17 億美元，Interested-party）；模型 FY2032 AI 用量營收（情境 B）US$M ", (f"Thesis!L{TBB['aiRev']}", "#,##0"), "。"))
+    f_(RD, "A33", tf("承重 Assumed 3（AI 用量：ai_rev_26、price_0、ctx_m）。可證偽指標：公司揭露 Now Assist／AI 產品營收或 ACV（目標年底累計 17 億美元，Interested-party）；模型 FY2032 AI 用量營收（情境 B）US$M ", (f"Thesis!L{TBB['aiRev']}", "#,##0"), "。"))
     f_(RD, "A34", "失效條件（可觀察）：公司揭露的 AI 產品 ACV 遠超或遠低於模型 AI 用量營收；淨營收留存率低於 100%；續約率自 98% 明顯下滑；Armis 之後再有大型併購改變資本結構。")
     f_(RD, "A36", "風險登錄", bold=True)
     for j, h in enumerate(["風險", "是否建模", "理由", "觀察指標"], 1):

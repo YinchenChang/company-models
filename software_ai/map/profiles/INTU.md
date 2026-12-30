@@ -80,6 +80,7 @@ asof: 2026-12-07
 
 ## 近期重大事件
 - 2026-11-19｜Q1 FY2027 財報：營收 US$4,354M（+12.1%）、營業利益 US$868M；FY2027 指引營收 US$23,081–23,365M（+8–9%），Credit Karma 指引下修為 +3–7% [本專案：data/research_intuit.md (3)(4)(7)]
+- 2026-11-19｜簽約把 Mailchimp 賣給 Bending Spoons，約 36.8 億美元，尚未交割｜退出中小企業行銷，售價約為 2021 年買價的三成 [外部新聞：公司新聞稿]
 - 2026-08-01｜Mailchimp 獨立為第三分部；non-GAAP 起不再排除股票薪酬 [本專案：data/research_intuit.md (2)(6)]
 - 2026-07～08｜股東集體訴訟與衍生訴訟 [本專案：data/research_intuit.md (8)]
 - 2026-05｜重組計畫（總成本約 US$315M）[本專案：data/research_intuit.md (4)]
@@ -95,3 +96,4 @@ asof: 2026-12-07
 ## 來源
 1. 本專案：`software_ai/intuit/data/research_intuit.md`；`data/facts_intuit.csv`；`README.md`；`software_ai/map/dist/data.json`
 2. 外部管理層與股東資料：官網抓取失敗，本檔不列連結。
+3. [公司新聞稿](https://finviz.com/news/425503/intuit-reports-first-quarter-results-and-enters-agreement-to-sell-mailchimp-to-bending-spoons)

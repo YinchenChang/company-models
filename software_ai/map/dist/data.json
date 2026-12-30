@@ -9,7 +9,7 @@
   "models_note": "55／55 家有現行成品（版本 v0.2、v0.3、v0.4、v0.5、v0.6、v0.7）",
   "price_dates": "2026-12-23、2026-12-24、2026-12-25",
   "relmult_date": "2026-11-30",
-  "extract_date": "2026-12-29"
+  "extract_date": "2026-12-30"
  },
  "kpis": [
   {
@@ -353,7 +353,13 @@
      "period": "2026-10"
     }
    ],
-   "scope_notes": []
+   "scope_notes": [
+    {
+     "name": "Palo Alto Networks",
+     "scope": "2026-12-26",
+     "sign": 1
+    }
+   ]
   },
   {
    "code": "DEV",
@@ -681,7 +687,7 @@
      "model_at": {
       "k": "none"
      },
-     "score": 63
+     "score": 54.3
     }
    ],
    "b_pos": 0,
@@ -1369,22 +1375,11 @@
    "n_apac_sheet": 1,
    "archetype": null,
    "arch_only": false,
-   "answer": "還沒有證明。能看到財報的只有美圖，其餘公司沒有公開毛利。",
+   "answer": "還沒有證明。能看到財報的只有美圖。媒體報導 Perplexity 毛利率 2026 年第三季約 17%，Sierra 第二季、Harvey 六月仍為負，都未經查核。",
    "evidence": "美圖付費用戶 1,983 萬人（2026 年 9 月底），第三季影像與設計收入年增 28%；Cursor 已於 2026 年 8 月併入 SpaceX。",
    "answer_date": "2026-12-26",
    "pool_scope": "AI 原生應用（年化營收）",
    "companies": [
-    {
-     "tk": "ANYSPHERE",
-     "name": "Anysphere（Cursor）",
-     "short": "Anysphere",
-     "model_at": {
-      "k": "other",
-      "href": "../",
-      "map": "AI 算力地圖"
-     },
-     "score": 65.5
-    },
     {
      "tk": "HARVEY",
      "name": "Harvey",
@@ -1420,6 +1415,17 @@
       "k": "own"
      },
      "score": 50.8
+    },
+    {
+     "tk": "ANYSPHERE",
+     "name": "Grok Build（前 Cursor）",
+     "short": "Grok Build",
+     "model_at": {
+      "k": "other",
+      "href": "../",
+      "map": "AI 算力地圖"
+     },
+     "score": 48
     }
    ],
    "b_pos": 1,
@@ -1445,7 +1451,7 @@
    "sub_name": "資安",
    "imp": 1,
    "posn": 1,
-   "basis": "端點與雲端資安平台龍頭",
+   "basis": "獨立資安公司中端點防護第一；全市場第一是微軟（IDC 2024 年 28.6%，CrowdStrike 約 20%）",
    "tag": "[判斷]",
    "score": 93.8,
    "rank_all": 1,
@@ -1515,11 +1521,11 @@
    "ai_lean": null,
    "ai_show": "受益",
    "ai_note": null,
-   "ai_scope": null,
+   "ai_scope": "2026-12-26",
    "ai_base": 0.07703423813634794,
-   "ai_ev": "AI 防護產品年化營收逾 1 億美元（媒體轉述）；2026 財年扣除併購後營收仍增 14%",
+   "ai_ev": "AI 防護產品年化營收約 1.7 億美元、逾 1",
    "ai_ev_dir": "正",
-   "ai_date": "2026-12-26"
+   "ai_date": "000 家客戶（2026 年 8–10 月季法說會）；2026 財年扣除併購後營收仍增 14%"
   },
   {
    "tk": "SAP",
@@ -1768,7 +1774,7 @@
    "sub_name": "資料平台、資料庫與可觀測性",
    "imp": 1,
    "posn": 1,
-   "basis": "企業資料庫龍頭",
+   "basis": "大企業核心資料庫，更換成本最高；Gartner 2025 年資料庫營收排第三（前兩名是 AWS、微軟）",
    "tag": "[判斷]",
    "score": 85.8,
    "rank_all": 10,
@@ -2605,7 +2611,7 @@
    "ai_note": null,
    "ai_scope": null,
    "ai_base": 0.13564980234580096,
-   "ai_ev": "2026 年 12 月與一家 AI 公司簽下 7 年逾 86 億美元合約；營收年增 39%，連三季加速",
+   "ai_ev": "2026 年 12 月與一家 AI 公司簽下 7 年逾 86 億美元合約；營收年增 39%，連兩季加速",
    "ai_ev_dir": "正",
    "ai_date": "2026-12-26"
   },
@@ -2914,7 +2920,7 @@
    "sub_name": "開發工具與 DevOps",
    "imp": 1,
    "posn": 1,
-   "basis": "GitHub 與 Copilot",
+   "basis": "GitHub 程式碼倉庫第一；Copilot 使用率（21%）已被 Claude Code（39%）超過",
    "tag": "[判斷]",
    "score": 73.5,
    "rank_all": 50,
@@ -3196,66 +3202,6 @@
    "ai_date": "2026-12-26"
   },
   {
-   "tk": "ANYSPHERE",
-   "name": "Anysphere（Cursor）",
-   "short": "Anysphere",
-   "market": "SpaceX 旗下",
-   "apac": "否（SpaceX 旗下）",
-   "layer": "S5 AI 原生應用",
-   "sub": "AIN",
-   "sub_name": "AI 原生應用與代理",
-   "imp": 2,
-   "posn": 1,
-   "basis": "AI 寫程式工具年化營收領先（媒體報導）；2026-08 由 SpaceX 併購完成，營收併入 SpaceX 模型",
-   "tag": "[Interested-party：媒體；併購為公司申報]",
-   "score": 65.5,
-   "rank_all": 61,
-   "rank_sub": 1,
-   "model_at": {
-    "k": "other",
-    "href": "../",
-    "map": "AI 算力地圖"
-   },
-   "ai": "未評",
-   "ai_lean": null,
-   "ai_show": "未評",
-   "ai_note": null,
-   "ai_scope": null,
-   "ai_base": null,
-   "ai_ev": null,
-   "ai_ev_dir": null,
-   "ai_date": null
-  },
-  {
-   "tk": "CANVA",
-   "name": "Canva",
-   "short": "Canva",
-   "market": "未上市",
-   "apac": "未上市",
-   "layer": "S2 企業應用層",
-   "sub": "PRD",
-   "sub_name": "設計、文件與協作生產力",
-   "imp": 2,
-   "posn": 2,
-   "basis": "大眾設計平台（澳洲）；規劃 2027 年上市（媒體報導）",
-   "tag": "[判斷]",
-   "score": 63,
-   "rank_all": 62,
-   "rank_sub": 4,
-   "model_at": {
-    "k": "none"
-   },
-   "ai": "未評",
-   "ai_lean": null,
-   "ai_show": "未評",
-   "ai_note": null,
-   "ai_scope": null,
-   "ai_base": null,
-   "ai_ev": null,
-   "ai_ev_dir": null,
-   "ai_date": null
-  },
-  {
    "tk": "CTSH",
    "name": "Cognizant",
    "short": "Cognizant",
@@ -3269,7 +3215,7 @@
    "basis": "印度交付、美股掛牌",
    "tag": "[判斷]",
    "score": 60.5,
-   "rank_all": 63,
+   "rank_all": 61,
    "rank_sub": 6,
    "model_at": {
     "k": "own"
@@ -3298,7 +3244,7 @@
    "basis": "韓國 IT 服務龍頭（集團內需為主）",
    "tag": "[判斷]",
    "score": 60.5,
-   "rank_all": 63,
+   "rank_all": 61,
    "rank_sub": 6,
    "model_at": {
     "k": "own"
@@ -3327,7 +3273,7 @@
    "basis": "IP 與主機遊戲",
    "tag": "[判斷]",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "rank_sub": 5,
    "model_at": {
     "k": "own"
@@ -3356,7 +3302,7 @@
    "basis": "中小企業 CRM 與行銷自動化；營收約占全球 CRM 營收池的 4%",
    "tag": "[判斷]",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "rank_sub": 2,
    "model_at": {
     "k": "own"
@@ -3385,7 +3331,7 @@
    "basis": "線上遊戲（韓系、東京掛牌）",
    "tag": "[判斷]",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "rank_sub": 5,
    "model_at": {
     "k": "own"
@@ -3414,7 +3360,7 @@
    "basis": "IP 授權與遊戲",
    "tag": "[判斷]",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "rank_sub": 5,
    "model_at": {
     "k": "own"
@@ -3443,7 +3389,7 @@
    "basis": "日本最大廣告代理；2026-02 放棄出售海外業務、自行整頓",
    "tag": "[判斷]",
    "score": 56.8,
-   "rank_all": 69,
+   "rank_all": 67,
    "rank_sub": 3,
    "model_at": {
     "k": "own"
@@ -3459,6 +3405,35 @@
    "ai_date": "2026-12-26"
   },
   {
+   "tk": "CANVA",
+   "name": "Canva",
+   "short": "Canva",
+   "market": "未上市",
+   "apac": "未上市",
+   "layer": "S2 企業應用層",
+   "sub": "PRD",
+   "sub_name": "設計、文件與協作生產力",
+   "imp": 2,
+   "posn": 3,
+   "basis": "大眾設計平台（澳洲）；2026 年營收成長預測由 30% 降到 20%（媒體報導），散客最先被 AI 工具搶走",
+   "tag": "[判斷]",
+   "score": 54.3,
+   "rank_all": 68,
+   "rank_sub": 4,
+   "model_at": {
+    "k": "none"
+   },
+   "ai": "未評",
+   "ai_lean": null,
+   "ai_show": "未評",
+   "ai_note": null,
+   "ai_scope": null,
+   "ai_base": null,
+   "ai_ev": null,
+   "ai_ev_dir": null,
+   "ai_date": null
+  },
+  {
    "tk": "HARVEY",
    "name": "Harvey",
    "short": "Harvey",
@@ -3472,8 +3447,8 @@
    "basis": "法律 AI；垂直軟體的替代方",
    "tag": "[Interested-party：媒體]",
    "score": 50.8,
-   "rank_all": 70,
-   "rank_sub": 2,
+   "rank_all": 69,
+   "rank_sub": 1,
    "model_at": {
     "k": "none"
    },
@@ -3501,8 +3476,8 @@
    "basis": "AI 搜尋；直接分流搜尋廣告",
    "tag": "[Interested-party：媒體]",
    "score": 50.8,
-   "rank_all": 70,
-   "rank_sub": 2,
+   "rank_all": 69,
+   "rank_sub": 1,
    "model_at": {
     "k": "none"
    },
@@ -3530,8 +3505,8 @@
    "basis": "客服代理、按成果計價；客服軟體的替代方",
    "tag": "[Interested-party：媒體]",
    "score": 50.8,
-   "rank_all": 70,
-   "rank_sub": 2,
+   "rank_all": 69,
+   "rank_sub": 1,
    "model_at": {
     "k": "none"
    },
@@ -3559,8 +3534,8 @@
    "basis": "AI 修圖訂閱（亞太少數已獲利 AI 應用）",
    "tag": "[判斷]",
    "score": 50.8,
-   "rank_all": 70,
-   "rank_sub": 2,
+   "rank_all": 69,
+   "rank_sub": 1,
    "model_at": {
     "k": "own"
    },
@@ -3573,6 +3548,37 @@
    "ai_ev": "付費用戶 1,983 萬人、單季增加 139 萬；公司稱逾 46% 付費用戶使用 AI 功能；影像與設計收入年增 28%",
    "ai_ev_dir": "正",
    "ai_date": "2026-12-26"
+  },
+  {
+   "tk": "ANYSPHERE",
+   "name": "Grok Build（前 Cursor）",
+   "short": "Grok Build",
+   "market": "SpaceX 旗下",
+   "apac": "否（SpaceX 旗下）",
+   "layer": "S5 AI 原生應用",
+   "sub": "AIN",
+   "sub_name": "AI 原生應用與代理",
+   "imp": 2,
+   "posn": 3,
+   "basis": "開發者使用率半年由 18% 降到 12%，落後 Claude Code、Copilot、Codex（JetBrains 2026 年調查）；2026-08 由 SpaceX 併購完成，營收併入 SpaceX 模型",
+   "tag": "[Interested-party：JetBrains 調查；併購為公司申報]",
+   "score": 48,
+   "rank_all": 73,
+   "rank_sub": 5,
+   "model_at": {
+    "k": "other",
+    "href": "../",
+    "map": "AI 算力地圖"
+   },
+   "ai": "未評",
+   "ai_lean": null,
+   "ai_show": "未評",
+   "ai_note": null,
+   "ai_scope": null,
+   "ai_base": null,
+   "ai_ev": null,
+   "ai_ev_dir": null,
+   "ai_date": null
   }
  ],
  "models": {
@@ -3747,10 +3753,10 @@
    "link": "models/snowflake.html",
    "read": {
     "name": "Snowflake",
-    "ver": "v2.2",
-    "date": "2026-12-24",
-    "model_ver": "v0.5",
-    "px_date": "2026-12-23",
+    "ver": "v2.3",
+    "date": "2026-12-29",
+    "model_ver": "v0.6",
+    "px_date": "2026-12-24",
     "page": "stocks/snowflake.html",
     "url": "../stocks/snowflake.html"
    },
@@ -4136,10 +4142,10 @@
    "link": "models/palantir.html",
    "read": {
     "name": "Palantir",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.5",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.6",
+    "px_date": "2026-12-24",
     "page": "stocks/palantir.html",
     "url": "../stocks/palantir.html"
    },
@@ -4558,10 +4564,10 @@
    "link": "models/paloalto.html",
    "read": {
     "name": "Palo Alto Networks",
-    "ver": "v2.3",
-    "date": "2026-12-24",
-    "model_ver": "v0.6",
-    "px_date": "2026-12-23",
+    "ver": "v2.4",
+    "date": "2026-12-29",
+    "model_ver": "v0.7",
+    "px_date": "2026-12-24",
     "page": "stocks/paloalto.html",
     "url": "../stocks/paloalto.html"
    },
@@ -4752,10 +4758,10 @@
    "link": "models/trendmicro.html",
    "read": {
     "name": "趨勢科技 Trend Micro",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.5",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.6",
+    "px_date": "2026-12-25",
     "page": "stocks/trendmicro.html",
     "url": "../stocks/trendmicro.html"
    },
@@ -4955,10 +4961,10 @@
    "link": "models/salesforce.html",
    "read": {
     "name": "Salesforce",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.6",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.7",
+    "px_date": "2026-12-24",
     "page": "stocks/salesforce.html",
     "url": "../stocks/salesforce.html"
    },
@@ -5010,7 +5016,7 @@
   "HUBS": {
    "tk": "HUBS",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "folder": "hubspot",
    "name": "HubSpot",
    "sub": "CRM",
@@ -5766,10 +5772,10 @@
    "link": "models/nri.html",
    "read": {
     "name": "野村總合研究所 NRI",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.5",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.6",
+    "px_date": "2026-12-25",
     "page": "stocks/nri.html",
     "url": "../stocks/nri.html"
    },
@@ -6152,10 +6158,10 @@
    "link": "models/naver.html",
    "read": {
     "name": "Naver",
-    "ver": "v2.2",
-    "date": "2026-12-24",
-    "model_ver": "v0.5",
-    "px_date": "2026-12-23",
+    "ver": "v2.3",
+    "date": "2026-12-29",
+    "model_ver": "v0.6",
+    "px_date": "2026-12-24",
     "page": "stocks/naver.html",
     "url": "../stocks/naver.html"
    },
@@ -6799,10 +6805,10 @@
    "link": "models/fortinet.html",
    "read": {
     "name": "Fortinet",
-    "ver": "v2.2",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.3",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-24",
     "page": "stocks/fortinet.html",
     "url": "../stocks/fortinet.html"
    },
@@ -7243,10 +7249,10 @@
    "link": "models/mongodb.html",
    "read": {
     "name": "MongoDB",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-24",
     "page": "stocks/mongodb.html",
     "url": "../stocks/mongodb.html"
    },
@@ -7439,10 +7445,10 @@
    "link": "models/kakao.html",
    "read": {
     "name": "Kakao",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-24",
     "page": "stocks/kakao.html",
     "url": "../stocks/kakao.html"
    },
@@ -7835,10 +7841,10 @@
    "link": "models/kuaishou.html",
    "read": {
     "name": "快手 Kuaishou",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-24",
     "page": "stocks/kuaishou.html",
     "url": "../stocks/kuaishou.html"
    },
@@ -8045,10 +8051,10 @@
    "link": "models/nec.html",
    "read": {
     "name": "NEC",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-25",
     "page": "stocks/nec.html",
     "url": "../stocks/nec.html"
    },
@@ -8100,7 +8106,7 @@
   "018260": {
    "tk": "018260",
    "score": 60.5,
-   "rank_all": 63,
+   "rank_all": 61,
    "folder": "samsungsds",
    "name": "Samsung SDS",
    "sub": "ITS",
@@ -8255,10 +8261,10 @@
    "link": "models/samsungsds.html",
    "read": {
     "name": "三星 SDS",
-    "ver": "v2.2",
-    "date": "2026-12-24",
-    "model_ver": "v0.4",
-    "px_date": "2026-12-23",
+    "ver": "v2.3",
+    "date": "2026-12-29",
+    "model_ver": "v0.5",
+    "px_date": "2026-12-24",
     "page": "stocks/samsungsds.html",
     "url": "../stocks/samsungsds.html"
    },
@@ -8314,7 +8320,7 @@
   "CTSH": {
    "tk": "CTSH",
    "score": 60.5,
-   "rank_all": 63,
+   "rank_all": 61,
    "folder": "cognizant",
    "name": "Cognizant",
    "sub": "ITS",
@@ -8892,10 +8898,10 @@
    "link": "models/servicenow.html",
    "read": {
     "name": "ServiceNow",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-24",
     "page": "stocks/servicenow.html",
     "url": "../stocks/servicenow.html"
    },
@@ -9103,9 +9109,9 @@
    "link": "models/sap.html",
    "read": {
     "name": "SAP",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
     "px_date": "2026-12-23",
     "page": "stocks/sap.html",
     "url": "../stocks/sap.html"
@@ -9299,10 +9305,10 @@
    "link": "models/recruit.html",
    "read": {
     "name": "瑞可利",
-    "ver": "v2.2",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.3",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-25",
     "page": "stocks/recruit.html",
     "url": "../stocks/recruit.html"
    },
@@ -9365,7 +9371,7 @@
   "9697": {
    "tk": "9697",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "folder": "capcom",
    "name": "Capcom",
    "sub": "GAM",
@@ -9721,10 +9727,10 @@
    "link": "models/thomsonreuters.html",
    "read": {
     "name": "Thomson Reuters 湯森路透",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-24",
     "page": "stocks/thomsonreuters.html",
     "url": "../stocks/thomsonreuters.html"
    },
@@ -9918,10 +9924,10 @@
    "link": "models/nintendo.html",
    "read": {
     "name": "任天堂 Nintendo",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-25",
     "page": "stocks/nintendo.html",
     "url": "../stocks/nintendo.html"
    },
@@ -9978,7 +9984,7 @@
   "3659": {
    "tk": "3659",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "folder": "nexon",
    "name": "Nexon",
    "sub": "GAM",
@@ -10120,10 +10126,10 @@
    "link": "models/nexon.html",
    "read": {
     "name": "Nexon",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-25",
     "page": "stocks/nexon.html",
     "url": "../stocks/nexon.html"
    },
@@ -10179,7 +10185,7 @@
   "7832": {
    "tk": "7832",
    "score": 60.3,
-   "rank_all": 65,
+   "rank_all": 63,
    "folder": "bandainamco",
    "name": "萬代南夢宮",
    "sub": "GAM",
@@ -10957,10 +10963,10 @@
    "link": "models/intuit.html",
    "read": {
     "name": "Intuit",
-    "ver": "v2.3",
-    "date": "2026-12-24",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-23",
+    "ver": "v2.4",
+    "date": "2026-12-29",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-24",
     "page": "stocks/intuit.html",
     "url": "../stocks/intuit.html"
    },
@@ -11167,10 +11173,10 @@
    "link": "models/relx.html",
    "read": {
     "name": "RELX",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/relx.html",
     "url": "../stocks/relx.html"
    },
@@ -11580,10 +11586,10 @@
    "link": "models/teleperformance.html",
    "read": {
     "name": "Teleperformance",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/teleperformance.html",
     "url": "../stocks/teleperformance.html"
    },
@@ -11796,10 +11802,10 @@
    "link": "models/tcs.html",
    "read": {
     "name": "TCS 塔塔顧問服務",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/tcs.html",
     "url": "../stocks/tcs.html"
    },
@@ -12001,10 +12007,10 @@
    "link": "models/omnicom.html",
    "read": {
     "name": "Omnicom 宏盟",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/omnicom.html",
     "url": "../stocks/omnicom.html"
    },
@@ -12199,10 +12205,10 @@
    "link": "models/meituan.html",
    "read": {
     "name": "美團 Meituan",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/meituan.html",
     "url": "../stocks/meituan.html"
    },
@@ -12596,10 +12602,10 @@
    "link": "models/pdd.html",
    "read": {
     "name": "PDD Holdings 拼多多（含 Temu）",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/pdd.html",
     "url": "../stocks/pdd.html"
    },
@@ -13002,10 +13008,10 @@
    "link": "models/spgi.html",
    "read": {
     "name": "S&P Global",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/spgi.html",
     "url": "../stocks/spgi.html"
    },
@@ -13836,10 +13842,10 @@
    "link": "models/publicis.html",
    "read": {
     "name": "Publicis 陽獅集團",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/publicis.html",
     "url": "../stocks/publicis.html"
    },
@@ -14039,10 +14045,10 @@
    "link": "models/shopify.html",
    "read": {
     "name": "Shopify",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/shopify.html",
     "url": "../stocks/shopify.html"
    },
@@ -14432,10 +14438,10 @@
    "link": "models/spotify.html",
    "read": {
     "name": "Spotify",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/spotify.html",
     "url": "../stocks/spotify.html"
    },
@@ -14485,7 +14491,7 @@
   "4324": {
    "tk": "4324",
    "score": 56.8,
-   "rank_all": 69,
+   "rank_all": 67,
    "folder": "dentsu",
    "name": "電通 Dentsu",
    "sub": "AGY",
@@ -14691,7 +14697,7 @@
   "1357": {
    "tk": "1357",
    "score": 50.8,
-   "rank_all": 70,
+   "rank_all": 69,
    "folder": "meitu",
    "name": "美圖",
    "sub": "AIN",
@@ -14833,10 +14839,10 @@
    "link": "models/meitu.html",
    "read": {
     "name": "美圖公司 Meitu",
-    "ver": "v2.1",
-    "date": "2026-12-24",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "ver": "v2.2",
+    "date": "2026-12-29",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-24",
     "page": "stocks/meitu.html",
     "url": "../stocks/meitu.html"
    },
@@ -15414,12 +15420,12 @@
    "sections": {
     "公司在做什麼": "<ul><li>以免費遊玩加道具內購（F2P＋IAP）營運長壽 IP；三大 IP 合計 FY2025 營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)\">331.5B</span>，占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)\">70%</span>，各 IP 絕對營收未揭露。</li><li>營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)\">97%</span> 為外幣（韓元、人民幣、美元），以日圓報告，匯率影響大。</li><li>平台營收 FY2025：PC 線上 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">335.3B</span>、手機 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">136.2B</span>。</li><li>MAU、付費使用者數與 ARPPU 每季揭露，但範圍與期間定義未定，量與價分不出來<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI：公司稱創意決策以人為中心、同時加速 AI 活用；AI 營收、專案成本、推論成本未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>韓國</td><td>客戶所在地口徑</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；占比＝250.0÷475.1，換算\">52.6%</span>（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；占比＝250.0÷475.1，換算\">250.0B</span>）</td><td>FY2025</td></tr><tr><td>中國</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">23.0%</span>（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">109.5B</span>）</td><td>FY2025</td></tr><tr><td>北美及歐洲</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">14.4%</span>（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">68.6B</span>）</td><td>FY2025</td></tr><tr><td>其他地區</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">6.9%</span>（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">33.0B</span>）</td><td>FY2025</td></tr><tr><td>日本</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">2.9%</span>（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；換算\">14.0B</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>合併營收</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">100%</span>（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">475.1B</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">9M</span> 2026 合併營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">411.7B</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">9M</span> 2025 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">351.5B</span>）；北美及歐洲 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">9M</span> 2026 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">83.3B</span>（上年同期 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">29.8B</span>），中國 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">77.1B</span>（上年同期 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">92.8B</span>）。</li><li>營業利益 FY2025 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">124.0B</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">26.1%</span>，換算）；FY2023 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">134.7B</span>、FY2024 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">124.2B</span>。</li><li>公司指引 FY2026（2026-11-10）：營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">525.0B</span>、營業利益 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">139.1B</span>、淨利 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">132.6B</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>在本圖歸在「遊戲」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>單一 IP 集中：三大 IP 占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(7)\">70%</span>；2026 年第 3 季 IP 合計年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(7)\">72%</span>（公司說法）。</li><li>地區結構變動：中國與日本營收下滑，北美及歐洲因 ARC Raiders 上市大幅上升（2026Q1 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">44.5B</span>→Q3 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">13.3B</span>，一次性高基期）。</li><li>資產負債：2026-09-30 現金及約當現金 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">622.4B</span>、其他存款 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">214.4B</span>、無借款；特別股利每股 415 日圓（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">324.2B</span>）已宣告，2026-11-25 支付。</li><li>股東回饋政策：營業利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">33%</span> 以上（公司說法）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在本圖歸在「遊戲」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>單一 IP 集中：三大 IP 占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(7)\">70%</span>；2026 年第 3 季 MapleStory 系列年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(7)\">72%</span>、三大 IP 合計年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(7)\">24%</span>（公司說法）。</li><li>地區結構變動：中國與日本營收下滑，北美及歐洲因 ARC Raiders 上市大幅上升（2026Q1 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">44.5B</span>→Q3 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">13.3B</span>，一次性高基期）。</li><li>資產負債：2026-09-30 現金及約當現金 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">622.4B</span>、其他存款 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">214.4B</span>、無借款；特別股利每股 415 日圓（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">324.2B</span>）已宣告，2026-11-25 支付。</li><li>股東回饋政策：營業利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">33%</span> 以上（公司說法）。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>代表執行役</td><td>未確認</td><td>未確認</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：官網抓取失敗，2026-12-07\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>股票薪酬（權益交割型）FY2025 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">4.4B</span>（占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">0.93%</span>）。</li><li>稅：法定有效稅率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">30.6%</span>，FY2025 實際 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">36.1%</span>。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Krafton、Capcom、Take-Two、萬代南夢宮</td><td>日韓與 3A 遊戲</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Sony、任天堂、騰訊遊戲</td><td>平台與發行</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>NCSoft、Netmarble</td><td>韓國線上與手機遊戲</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>AI 生成內容與 UGC</td><td>外部供給增加</td><td>無公司證據；模型以 ARPPU 侵蝕與注意力分流兩個 Assumed 參數表達<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>空方論點：單一 IP 集中與免費遊玩 ARPPU 的長期侵蝕、匯率（日圓兌韓元與美元）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；營收為玩家付費，不適用單一客戶口徑，本專案研究包未記錄<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>本專案研究包未記錄<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：外部查詢未取得，2026-12-07\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶與平台抽成。查過：本專案研究包與 facts、公司官網。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：官網抓取失敗，未取得大株主の状況，2026-12-07\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：無資料，不推估。流通股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">781.2</span> 百萬股（特別股利總額÷<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">415</span>，與加權平均互核）。</li></ul>",
-    "近期重大事件": "<ul><li>2026-11-25｜特別股利每股 415 日圓（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">324.2B</span>）支付日｜現金大幅減少</li><li>2026-11-10｜第 3 季決算與 FY2026 指引：營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">525.0B</span>（區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">519.4</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">530.6</span>）、營業利益 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">139.1B</span>；2026 年第 3 季 IP 合計 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">72%</span>（公司說法）</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-25｜特別股利每股 415 日圓（¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">324.2B</span>）支付日｜現金大幅減少</li><li>2026-11-10｜第 3 季決算與 FY2026 指引：營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">525.0B</span>（區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">519.4</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">530.6</span>）、營業利益 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">139.1B</span>；2026 年第 3 季 MapleStory 系列 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">72%</span>、三大 IP 合計 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(7)\">24%</span>（公司說法）</li></ul>",
     "需要觀察的事項": "<ul><li>ARC Raiders 基期｜北美及歐洲 2026Q1 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">44.5B</span>→Q3 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\">13.3B</span>，一次性高基期｜2026 全年決算（約 2027-02）</li><li>三大 IP 集中｜占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(7)\">70%</span>，MapleStory 韓國與全球增長是多方論點｜FY2026 全年決算</li><li>中國與日本下滑｜中國 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">9M</span> 2026 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">77.1B</span>（上年同期 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)\">92.8B</span>）｜下一季決算</li><li>ARPPU 與注意力｜AI 生成內容侵蝕為 Assumed，量價無法拆分<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)\" aria-label=\"出處\">ⓘ</sup>｜公司說明 MAU 與付費率定義時</li><li>匯率｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(7)\">97%</span> 營收為外幣｜每季決算</li><li>資料缺口｜AI 成本、開發人員數、單一 IP 絕對營收、Q3 決算短信原檔未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>｜補取後更新</li></ul>",
     "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；模型資料檔</li><li>外部管理層與股東資料：官網抓取失敗，本檔不列連結。</li></ol>"
    },
@@ -15489,7 +15495,7 @@
     "fiscal_year_end": "12 月底",
     "asof": "2026-12-26"
    },
-   "oneliner": "位在電商與本地服務平台層：經營中國最大的外賣、即時零售（美團閃購）與到店酒旅平台，靠配送服務費、商家佣金與在線營銷（廣告）賺錢；爭點是 2025 年起阿里、京東的補貼戰退坡後利潤率能回到哪裡，AI 是第二個問題：第三方 AI 代理會不會繞過美團 App 代使用者下單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題；研究檔 (1)\" aria-label=\"出處\">ⓘ</sup>。",
+   "oneliner": "位在電商與本地服務平台層：經營中國最大的外賣與到店酒旅平台之一；即時零售（美團閃購）份額 2026 年第二季已被淘寶追平（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題；研究檔 (1)\">45.3%</span> 對 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題；研究檔 (1)\">45.7%</span>，易觀），靠配送服務費、商家佣金與在線營銷（廣告）賺錢；爭點是 2025 年起阿里、京東的補貼戰退坡後利潤率能回到哪裡，AI 是第二個問題：第三方 AI 代理會不會繞過美團 App 代使用者下單。",
    "sections": {
     "公司在做什麼": "<ul><li>外賣：使用者在美團 App 點餐，美團的騎手（多為外包或眾包）送達；美團向商家收佣金與營銷費，向使用者收配送費<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>美團閃購（即時零售）：超市、便利店、藥局商品 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">30</span> 分鐘左右送達，是阿里淘寶閃購與京東主攻的戰場。</li><li>到店酒旅：餐廳、休閒娛樂、飯店與旅遊的團購與預訂，與攜程、抖音競爭<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 同業\" aria-label=\"出處\">ⓘ</sup>。</li><li>新業務：小象超市（自營生鮮）、Keeta（海外外賣，含香港與中東）、快驢等，仍在虧損<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 與自動化：AI 商家經營工作台服務逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)，Interested-party\">200 萬</span>商家、消費者 AI 助手「小團」、無人機累計配送逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)，Interested-party\">100 萬</span>單；都沒有金額揭露。</li></ul>",
     "主要產品與營收占比": "<p>FY2025 合併營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型資料檔\">364,855M</span>。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>核心本地商業</td><td>外賣、美團閃購、到店酒旅</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；占比＝260,826÷364,855，換算\">71.5%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；占比＝260,826÷364,855，換算\">260,826M</span>）</td><td>FY2025</td></tr><tr><td>新業務</td><td>小象超市、Keeta 海外、快驢等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；換算\">28.5%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；換算\">104,029M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>IFRS 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">100%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">364,855M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>核心本地商業經營利潤率：FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：美團個股模型 v0.2 模型說明!A3\">20.9%</span> → FY2025 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：美團個股模型 v0.2 模型說明!A3\">2.6%</span>（補貼戰）→ 3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：美團個股模型 v0.2 模型說明!A3\">7.3%</span>。</li><li>3Q26 營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">115,556M</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">21.6%</span>；核心本地商業經營利潤 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">5,704M</span>，新業務虧損 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">1,312M</span>。</li><li>2026 年起公告另按收入類型分列（配送服務、商家服務、商品銷售、其他）；3Q26 配送服務 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">29,826M</span>、商家服務 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">46,353M</span>、商品銷售 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">31,131M</span>。</li></ul>",
@@ -16623,7 +16629,7 @@
    "oneliner": "位在企業軟體的「設計與生產力」層：以 Creative Cloud、Acrobat、Experience Cloud 等按席位（使用者）訂閱賣給創意與行銷專業人士及商務與消費者；爭點是 Firefly 等 AI 方案帶來的新營收，能否抵銷生成式工具直接取代創意席位與 AI 推論成本壓縮利益率<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(5)(8)\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
     "公司在做什麼": "<ul><li>創意與行銷專業人士（CMP）用的 Creative Cloud、Firefly、GenStudio、Experience Cloud（AEM、Analytics、Real-Time CDP）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>商務專業人士與消費者（BP&amp;C）用的 Acrobat（PDF 與文件工作流）、Express<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>Firefly 是 Adobe 的生成式 AI（文字生圖、影片），個人方案 Standard US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">9.99</span>／月含 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">2,000</span> 點，約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">400</span> 張圖像或 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">20</span> 支 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">5</span> 秒影片（公司官網）。</li><li>2026-04 收購 Semrush（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">1,874M</span>），另有 Topaz Labs（約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">340M</span>）待交割。</li><li>AI 為什麼影響它：AI-first ARR 超過 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">650M</span>（Q3 FY2026，年增逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">150%</span>，公司自訂指標），但訂閱成本含 AI 推論，Q3 訂閱成本年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">24%</span>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>CMP 訂閱</td><td>創意與行銷專業人士</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝16,303÷23,769，換算\">68.6%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝16,303÷23,769，換算\">16,303M</span>）</td><td>FY2025</td></tr><tr><td>BP&amp;C 訂閱</td><td>商務專業人士與消費者</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">27.3%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">6,495M</span>）</td><td>FY2025</td></tr><tr><td>其他訂閱</td><td>原 Publishing &amp; Advertising 訂閱</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">0.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">106M</span>）</td><td>FY2025</td></tr><tr><td>產品</td><td>非訂閱產品</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">1.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">325M</span>）</td><td>FY2025</td></tr><tr><td>服務與其他</td><td>專業服務等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">2.3%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">540M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>FY2026 起單一應報導分部</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">100%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">23,769M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">9M</span> FY2026 營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">19,776M</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">9M</span> FY2025 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">17,575M</span>）；Q3 FY2026 營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">6,760M</span>。</li><li>Total Adobe ARR US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">27.5B</span>（Q3 FY2026，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">11.2%</span>）；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">22.16B</span>。</li><li>GAAP 毛利率 Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">88.7%</span>（上年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">89.3%</span>）；non-GAAP 營業利益率 Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">44.0%</span>（上年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">46.3%</span>），近四季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">45.4%</span>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>CMP 訂閱</td><td>創意與行銷專業人士</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝16,303÷23,769，換算\">68.6%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝16,303÷23,769，換算\">16,303M</span>）</td><td>FY2025</td></tr><tr><td>BP&amp;C 訂閱</td><td>商務專業人士與消費者</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">27.3%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">6,495M</span>）</td><td>FY2025</td></tr><tr><td>其他訂閱</td><td>原 Publishing &amp; Advertising 訂閱</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">0.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">106M</span>）</td><td>FY2025</td></tr><tr><td>產品</td><td>非訂閱產品</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">1.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">325M</span>）</td><td>FY2025</td></tr><tr><td>服務與其他</td><td>專業服務等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">2.3%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">540M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>FY2026 起單一應報導分部</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">100%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">23,769M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>FY2026 營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1\">26,642M</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1\">12%</span>）；Q4 FY2026 營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1\">6,866M</span>。</li><li>Total Adobe ARR US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1\">28.1B</span>（Q4 FY2026，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1\">9.5%</span>）；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1\">23.36B</span>。</li><li>GAAP 毛利率 Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">88.7%</span>（上年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">89.3%</span>）；non-GAAP 營業利益率 Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">44.0%</span>（上年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">46.3%</span>），近四季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(6)\">45.4%</span>。</li></ul>",
     "市場定位與產業位置": "<ul><li>在本圖歸在「設計、文件與協作生產力」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>席位數與每席位年費 Adobe 不揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(9)\" aria-label=\"出處\">ⓘ</sup>。</li><li>規模經濟遞減：非 GAAP 增量營業利益率 FY2023→FY2025 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">47%</span>、9M26 對 9M25 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">36%</span>、Q3 對去年同期約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">26%</span>。</li><li>估值：P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Adobe個股模型 v0.4 In!E44、Val!B102\">3.06 倍</span>，同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Adobe個股模型 v0.4 In!E44、Val!B102\">4.35 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Adobe個股模型 v0.4 In!E44、Val!B102\">7</span> 家，2026-12-24）。</li><li>現金回報：9M26 回購 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">6.82B</span>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長（接任）</td><td>Anil Chakravarthy</td><td>2026-12-01</td><td>公司公告，第二來源轉述<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5a)\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行董事長（原執行長）</td><td>Shantanu Narayen</td><td>轉任執行董事長，2026-12-01 起</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5a)\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長（代理）</td><td>Steve Day</td><td>2026-06-15 起代理</td><td>原財務長 Dan Durn 2026-06-15 離職<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5a)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>定價策略：公司將 Creative Cloud 調價遞延以促進 AI 方案採用（法說會說法）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(8)\" aria-label=\"出處\">ⓘ</sup>。</li><li>資本配置：9M26 回購 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">6.82B</span>；現金與短期投資 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">5,639M</span>（Q3 FY2026）；2026 年併購 Semrush US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">1,874M</span>、Topaz Labs 約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">340M</span> 待交割。</li><li>領導層更換對 FY2027 以後成本率、定價與產品路線的影響，現有證據分不出來<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5a)\" aria-label=\"出處\">ⓘ</sup>。</li><li>股票薪酬占營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">8.0%</span>（近四季）。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Autodesk、Microsoft 365</td><td>設計與生產力套件</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Canva、Figma、DocuSign</td><td>設計與文件協作</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Intuit、Workday</td><td>軟體同業估值組</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (9)\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>生成式 AI 模型商</td><td>直接生成圖像與影片，繞過創意工具席位</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>空方論點：Q3 訂閱成本年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">24%</span>，託管與資料中心貢獻 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">22</span> 個百分點；生成式工具取代席位的風險公司不量化。</li></ul>",
@@ -16649,8 +16655,7 @@
      "本專案：研究檔 (3)；占比＝16,303÷23,769，換算",
      "本專案：研究檔 (3)；換算",
      "本專案：研究檔 (2)(3)",
-     "本專案：研究檔 (3)",
-     "本專案：研究檔 (4)(8)",
+     "外部新聞：公司 4Q FY26 財報新聞稿，SEC 8-K 附件 99.1",
      "本專案：研究檔 (5)(6)"
     ],
     "市場定位與產業位置": [
@@ -16711,11 +16716,11 @@
     "公司在做什麼": "<ul><li>雇主服務（Employer Services）：薪資處理、扣繳稅務、人資、福利、時間與出勤、退休計畫等，客戶從小企業到跨國企業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1；模型資料檔 分部營收，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>PEO 服務（共同雇用）：ADP 成為客戶員工的共同雇主，代辦薪資、福利與保險；營收以總額認列，含零毛利的福利代收付<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 同業節；模型資料檔，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶資金利息：薪資與稅款付出前，ADP 代管的客戶資金（FY2026 平均餘額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party（公司 KPI）\">404 億</span>美元）投資債券賺取利息。</li><li>規模：約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 整合待辦第 3 項，Verified（10-K FY2026）\">110 萬</span>家客戶、約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 整合待辦第 3 項，Verified（10-K FY2026）\">4,200 萬</span>名受薪者（FY2026）。</li><li>AI：ADP Assist 與代理等 AI 加購已推出，營收未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1；未找到清單\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<p>FY2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">21,947.4</span> 百萬美元。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>雇主服務核心</td><td>薪資、稅務、人資等服務費（不含客戶資金利息與 PEO）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；占比＝13,476.8÷21,947.4，換算\">61.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；占比＝13,476.8÷21,947.4，換算\">13,476.8</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>PEO（含福利代收付）</td><td>共同雇用；其中零毛利福利代收付 4,607.3</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；換算\">32.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；換算\">7,115.8</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>客戶資金利息</td><td>代管薪資資金的利息收入</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；換算\">6.2%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；換算\">1,354.8</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>合計</td><td>US GAAP 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">100%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">21,947.4</span> 百萬美元）</td><td>FY2026</td></tr></tbody></table></div><ul><li>官方兩個應報導分部：雇主服務 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">14,831.4</span>、PEO 服務 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">7,128.1</span> 百萬美元（FY2026；分部營收含客戶資金利息分配）。</li><li>調整後 EBIT <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party；利益率換算\">5,874.6</span> 百萬美元（FY2026，利益率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party；利益率換算\">26.8%</span>），公司口徑不排除股票薪酬。</li><li>客戶資金利息約占調整後 EBIT 四分之一；平均收益率 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1；模型資料檔，Interested-party\">2.9%</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1；模型資料檔，Interested-party\">3.4%</span> → Q1 FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1；模型資料檔，Interested-party\">3.6%</span>。</li></ul>",
     "市場定位與產業位置": "<ul><li>在本圖歸在「人資、薪酬與招聘平台」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>美國每客戶受薪人數（pays per control）年增 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party\">2%</span> → FY2025、FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party\">1%</span>，Q1 FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party\">2%</span>；這是 AI 減少白領人數時最直接受影響的 KPI。</li><li>PEO 平均共同雇用員工（WSE）FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party\">72.9 萬</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party\">76.2 萬</span> → Q1 FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Interested-party\">77.1 萬</span>。</li><li>股利連續調升 52 年<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：股利支付 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">2,626.3</span> 百萬美元；2026-11-11 每季股利由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1.70</span> 調升 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">12%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1.90 美元</span>。</li><li>2026-11-19 宣布收購 ZenBusiness（小企業設立與合規服務），金額未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1；未找到清單，Verified\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：股利支付 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">2,626.3</span> 百萬美元；2026-11-11 每季股利由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1.70</span> 調升 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">12%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1.90 美元</span>。</li><li>2026-11-19 完成收購 ZenBusiness（小企業設立與合規服務），金額未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1；未找到清單，Verified\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Paychex（PAYX）</td><td>中小企業薪資、人資外包與 PEO；含 Paycor</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">6.09 倍</span></td></tr><tr><td>Paycom（PAYC）</td><td>單一資料庫的薪資與人資 SaaS（中型企業）</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">4.96 倍</span></td></tr><tr><td>Workday（WDAY）</td><td>大型企業人資雲，按員工數訂閱；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">3.81 倍</span></td></tr><tr><td>Intuit（INTU）</td><td>QuickBooks Payroll，與 ADP 中小企業薪資直接競爭；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">3.42 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ADP個股模型 v0.2 In!E53、E57；模型說明 同業節，Derived\">4.39 倍</span>，ADP <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ADP個股模型 v0.2 In!E53、E57；模型說明 同業節，Derived\">5.63 倍</span>（2026-12-24 現價口徑；ADP 營收含 PEO 福利代收付，扣除後倍數更高）。</li><li>同業 P/S 中位由 2022–2025 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明「相對倍數怎麼讀」，Derived\">8</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明「相對倍數怎麼讀」，Derived\">10 倍</span>跌到 2025 年底以來 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明「相對倍數怎麼讀」，Derived\">4.0</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明「相對倍數怎麼讀」，Derived\">5.8 倍</span>，ADP 自身跌幅較小。</li><li>Paylocity、TriNet、Insperity、Dayforce 不在共用收盤檔，未列為同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 同業節\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查到集中度揭露；客戶約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 整合待辦第 3 項\">110 萬</span>家，分散。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>公司不列具名客戶<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 未找到清單\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補代理委託書主要股東表）。</li></ul>",
-    "近期重大事件": "<ul><li>2026-11-19｜宣布收購 ZenBusiness（金額未揭露）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1，Verified\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-11｜每季股利調升 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">12%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1.90 美元</span>（2027-01-01 起發放）</li><li>2026-10-28｜Q1 FY2027 財報：每客戶受薪人數 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">2%</span>、平均 WSE <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">77.1 萬</span>、客戶資金平均收益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">3.6%</span>；FY2027 營收指引約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">6%</span></li><li>2026-07-29｜FY2026 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">21,947.4</span> 百萬美元、客戶資金利息 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1,354.8</span> 百萬美元</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-19｜完成收購 ZenBusiness（金額未揭露）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1，Verified\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-11｜每季股利調升 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">12%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1.90 美元</span>（2027-01-01 起發放）</li><li>2026-10-28｜Q1 FY2027 財報：每客戶受薪人數 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">2%</span>、平均 WSE <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">77.1 萬</span>、客戶資金平均收益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">3.6%</span>；FY2027 營收指引約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型說明 結果，Verified／Interested-party\">6%</span></li><li>2026-07-29｜FY2026 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">21,947.4</span> 百萬美元、客戶資金利息 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔，Verified\">1,354.8</span> 百萬美元</li></ul>",
     "需要觀察的事項": "<ul><li>每客戶受薪人數｜AI 減少白領人數的最直接量；模型的白領比例與 AI 減少率都沒有直接證據<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 1\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>客戶資金再投資利率｜模型基準已假設降息（情境 B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 承重輸入 3\">4.25%</span>，低於現價日 10 年期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 承重輸入 3\">4.98%</span>）｜各季財報與利率變化</li><li>PEO 共同雇用員工與福利代收付｜代收付零毛利但年增高於總營收，影響 P/S 口徑<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 同業節\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>相對同業的 P/S 倍數｜現行相對值高於歷史最高，是唯一能翻評等的輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 承重輸入 1\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li><li>AI 加購營收與 ZenBusiness 收購金額｜目前皆未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 未找到清單\" aria-label=\"出處\">ⓘ</sup>｜公司揭露時</li></ul>",
     "來源": "<ol><li>本專案：模型資料檔；模型說明；模型資料檔；模型資料檔；產業地位資料</li></ol>"
    },
@@ -16872,7 +16877,7 @@
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Advertising（唯一應報導分部）</td><td>程式化廣告撮合與變現</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3 節\">100%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3 節\">5,480.7M</span>）</td><td>FY2025</td></tr><tr><td>其中：美國使用者</td><td>以使用者所在地分</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 2 節；相除換算\">51.6%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 2 節；相除換算\">2,827.2M</span>）</td><td>FY2025</td></tr><tr><td>其中：美國以外</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 2 節；相除換算\">48.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 2 節；相除換算\">2,653.5M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>產品線、AI 歸因營收、電商廣告營收、廣告主數量：本專案未建立（公司未揭露）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 9 節\" aria-label=\"出處\">ⓘ</sup>。</li><li>營收成長幾乎來自單價：2026 年前三季安裝量年增 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4 節\">7%</span>，單次安裝淨收入年增 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4 節\">68%</span>。</li><li>毛利率 2026 年前三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6、5 節\">88.7%</span>，GAAP 營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6、5 節\">78.0%</span>；資料中心成本占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6、5 節\">9.0%</span>。</li></ul>",
     "市場定位與產業位置": "<ul><li>在行動應用廣告科技中，AppLovin 同時握有買方需求與賣方版位，並以模型提高撮合價值；在本圖歸在「數位廣告」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>市場對它的定價遠高於同業：現行 P/S 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B98；模型資料檔\">22.0 倍</span>，同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B98；模型資料檔\">7.42 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B98；模型資料檔\">6</span> 家，2026-12-24）。</li><li>客戶集中：10-K 載明 2023–2025 年沒有任何單一客戶占營收或應收帳款 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 10-K FY2025 附註，2026-02-19\">10%</span> 以上。</li><li>平台依賴：營收有相當比例流經 Apple App Store、Google Play 與 Meta 上的應用，其中部分平台也是競爭者；本專案模型未將此風險量化<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 10-K FY2025 風險因素，2026-02-19；本專案：applovin/dist AppLovin個股模型 v0.4 模型說明!A36\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>共同創辦人、執行長（兼董事長）</td><td>Adam Foroughi</td><td>2011<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">45</span> 歲（2026-03-31）；持有 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">92.5%</span> 的 B 股、<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">61.6%</span> 表決權</td></tr><tr><td>財務長</td><td>Matthew Stumpf</td><td>2024-01-01</td><td>原財務規劃與分析副總；接替 Herald Chen<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 8-K，2023-11-03\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>技術長</td><td>Vasily Shikin</td><td>未確認</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A\">40</span> 歲（2026-03-31）</td></tr><tr><td>行政暨法務長</td><td>Victoria Valenzuela</td><td>未確認</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A\">52</span> 歲（2026-03-31）</td></tr><tr><td>董事、執行長顧問</td><td>Herald Chen</td><td>2024-01-01 起轉任顧問</td><td>前任財務長，仍在董事會<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 8-K，2023-11-03\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案記錄到：2026 年前三季自由現金流約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 8 節\">3,569</span>，買回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 8 節\">2,811</span>（US$M）；董事會 2026-10 增加買回授權。</li><li>治理結構：Foroughi 與 Chen 憑 B 股與表決協議掌握過半表決權，約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">66.9%</span>。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Meta、Google（Alphabet）</td><td>廣告網路、行動應用安裝廣告</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B96、B97\">7.81</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B96、B97\">7.64 倍</span>（2026-12-24）</td></tr><tr><td>Unity</td><td>應用變現與廣告技術</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B95\">10.79 倍</span>（2026-12-24）</td></tr><tr><td>The Trade Desk</td><td>程式化廣告需求端</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B93\">2.43 倍</span>（2026-12-24）</td></tr><tr><td>Pinterest、Reddit</td><td>平台自有廣告</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B92、B94\">2.53</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B92、B94\">7.20 倍</span>（2026-12-24）</td></tr></tbody></table></div><ul><li>同業名單取自本專案對 APP 的相對估值比較組；各家市占本專案未建立。</li><li>新的分流來源是 AI 聊天介面：ChatGPT 廣告年化營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節\">10 億</span>美元，並接安裝歸因，皆為二手報導。</li><li>平台方（蘋果、谷歌、Meta）同時是通路與對手，政策調整會直接影響廣告定位資料與歸因<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Meta、Google（Alphabet）</td><td>廣告網路、行動應用安裝廣告</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B96、B97\">7.81</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B96、B97\">7.64 倍</span>（2026-12-24）</td></tr><tr><td>Unity</td><td>應用變現與廣告技術</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B95\">10.79 倍</span>（2026-12-24）</td></tr><tr><td>The Trade Desk</td><td>程式化廣告需求端</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B93\">2.43 倍</span>（2026-12-24）</td></tr><tr><td>Pinterest、Reddit</td><td>平台自有廣告</td><td>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B92、B94\">2.53</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AppLovin個股模型 v0.4 Val!B92、B94\">7.20 倍</span>（2026-12-24）</td></tr></tbody></table></div><ul><li>同業名單取自本專案對 APP 的相對估值比較組；各家市占本專案未建立。</li><li>新的分流來源是 AI 聊天介面：ChatGPT 廣告年化營收 2026 年 8 月約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節\">10 億</span>美元，12 月公司說 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節\">30 億</span>但只用網購星期一一天推算，並接安裝歸因，皆為二手報導。</li><li>平台方（蘋果、谷歌、Meta）同時是通路與對手，政策調整會直接影響廣告定位資料與歸因<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報口徑：客戶為廣告主、使用聚合平台買量的廣告網路，以及使用聚合平台變現的應用發行商；2023、2024、2025 年皆無單一客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 10-K FY2025 附註，2026-02-19\">10%</span> 以上，2024、2025 年底也無占應收帳款 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 10-K FY2025 附註，2026-02-19\">10%</span> 以上者。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未找到</td><td>具名主要客戶</td><td>公司未具名揭露；查過 10-K FY2025 客戶說明與集中度附註<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 10-K FY2025，2026-02-19\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>BlackRock, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">7.67%</span></td></tr><tr><td>2</td><td>Vanguard Capital Management LLC</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">6.08%</span></td></tr><tr><td>3</td><td>FMR, LLC</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">4.64%</span></td></tr><tr><td>4</td><td>State Street Corporation</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">4.46%</span></td></tr><tr><td>5</td><td>Invesco Ltd.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">3.48%</span></td></tr><tr><td>6</td><td>Capital World Investors</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">2.91%</span></td></tr><tr><td>7</td><td>Geode Capital Management, LLC</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">2.50%</span></td></tr><tr><td>8</td><td>Vanguard Portfolio Management LLC</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">1.89%</span></td></tr><tr><td>9</td><td>Morgan Stanley</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">1.82%</span></td></tr><tr><td>10</td><td>Baillie Gifford &amp; Co</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 機構持股，2026-09-30\">1.69%</span></td></tr></tbody></table></div><ul><li>口徑：13F 機構持股（占流通股比），資料日 2026-09-30；僅機構，不含創辦人等內部人。Vanguard 在此分列兩個實體，合併口徑見下一條。</li><li>年度股東大會資料（2026-03-31）：Vanguard Group 持 A 股 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">8.2%</span>、BlackRock <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">7.0%</span>、Angel Pride Holdings Limited <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">5.6%</span>；Foroughi 持 B 股 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">92.5%</span>、占總表決權 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31\">61.6%</span>。</li></ul>",
     "近期重大事件": "<ul><li>2026-12-18｜註冊地由德拉瓦遷至內華達，太平洋時間 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">11</span>:<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">11</span> a.m. 生效；業務與管理層不變，Class A／B 股各以 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1</span>:<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1</span> 自動轉換｜8-K 載明部分股東權利因遷冊而改變</li><li>2026-12-16｜與 Criteo S.A.（CRTO）簽賣權協議，提出具約束力收購要約：每股 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">27.50</span> 全現金，股權價值約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">15 億</span>（扣除 Criteo 2026-09-30 現金與有價證券後約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">12 億</span>），以自有現金支應；須先完成法國員工代表會諮詢，再經監管審查與股東核准，預計 2027 年中完成｜可取得 Criteo 約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">17,000</span> 家成效型廣告主並拓展歐盟消費廣告</li><li>2026-11-04｜公布 2026Q3 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3、5 節；Recon!C12:D12\">2,184.815</span>（US$M），年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3、5 節；Recon!C12:D12\">55%</span>；2026Q4 指引營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3、5 節；Recon!C12:D12\">2,365</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3、5 節；Recon!C12:D12\">2,395</span>；管理層稱新模型進度不按固定節奏。同日董事會把買回授權增加 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：MarketScreener、PPC Land\">32 億</span>美元，總額 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：MarketScreener、PPC Land\">36 億</span>美元。</li><li>2026-10-29｜多數表決權股東書面同意，將公司註冊地由德拉瓦改為內華達，股票仍以 APP 在 Nasdaq 交易；資訊聲明為預備稿，生效日未定<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：SEC PRE 14C 資訊聲明\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-10-07｜股東衍生訴訟提出，接續 2026-09-16 的證券集體訴訟；指控稱管理層對模型改善速度與生成式廣告工具時程陳述不實，公司稱無理由並將抗辯；集體訴訟期間為 2026-02-12 至 2026-08-05<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 8 節；外部新聞：PPC Land、PR Newswire\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-08-05｜財務長在 Q2 電話會議說，SEC 已通知結束調查、無建議採取行動；本專案視為管理層口頭說法，未見主要文件確認<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 8、9 節；外部新聞：Stocktwits\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-08-06｜Q2 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3 節；外部新聞：Zacks／Nasdaq、PR Newswire\">1,923.686</span>（US$M）略低於市場預期，且新模型改善晚於預期，股價當日跌約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3 節；外部新聞：Zacks／Nasdaq、PR Newswire\">19.7%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3 節；外部新聞：Zacks／Nasdaq、PR Newswire\">335.67 美元</span>。</li></ul>",
@@ -17123,7 +17128,7 @@
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>HubSpot</td><td>中小企業 CRM 與行銷自動化</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔 position\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>NICE</td><td>客服中心軟體</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔 position\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Freshworks、Sansan</td><td>中小企業 CRM、日本名片與客戶資料</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔 position\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Zendesk（未上市）</td><td>客服工單；已改按成果計價</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔 position\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Sierra（未上市）</td><td>AI 原生客服代理，按成果計價，是 CRM 的潛在替代方</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔 position\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>SAP、ServiceNow、Google、Microsoft</td><td>同時推出企業代理平台</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"Interested-party：本專案 research_salesforce (8) 引 The Next Web\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>競爭從「誰的 CRM 功能多」轉向「誰的代理能直接把工作做完」。AI 原生新創與大型平台都在搶客服與銷售這兩個席位最多的場景<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>。</li><li>估值上，本專案以 ServiceNow、Adobe、Workday、Intuit、HubSpot、SAP 六家作為同業參照<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔 peers\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：沒有客戶占營收超過 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Salesforce FY2026 年報 Item 1，2026-03\">10%</span>（FY2026、FY2025、FY2024）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未找到</td><td>公司不揭露個別客戶營收；年報也沒有前幾大客戶名單</td><td>查過 FY2026 年報；未使用二手客戶清單<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Salesforce FY2026 年報，2026-03\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>Vanguard Group</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">9.73%</span></td></tr><tr><td>2</td><td>BlackRock</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">8.74%</span></td></tr><tr><td>3</td><td>State Street</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">5.43%</span></td></tr><tr><td>4</td><td>Capital International Investors</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">2.46%</span></td></tr><tr><td>5</td><td>Geode Capital Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">2.36%</span></td></tr><tr><td>6</td><td>Capital World Investors</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">2.13%</span></td></tr><tr><td>7</td><td>Morgan Stanley</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">2.06%</span></td></tr><tr><td>8</td><td>Norges Bank</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">1.30%</span></td></tr><tr><td>9</td><td>Northern Trust</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">1.14%</span></td></tr><tr><td>10</td><td>FMR（Fidelity）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，資料日 2025-12-31\">1.11%</span></td></tr></tbody></table></div><ul><li>口徑：機構持股彙整（該文未明載是否為 13F），資料日期 2025-12-31，是二手轉述；未取得 SEC 原檔<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：AOL Finance 引 Yahoo Finance，2025-12-31\" aria-label=\"出處\">ⓘ</sup>。</li><li>補充：執行長 Benioff 個人持股約 2.3%（同一來源，不在上表）。2026-03 起的 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">25B</span> 加速回購會降低流通股數，上表比例未反映。</li></ul>",
-    "近期重大事件": "<ul><li>2026-12-02｜3Q FY27 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">116 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">13%</span>，含 Informatica US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">4.7 億</span>）、cRPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">336 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">14%</span>）、non-GAAP 營益率 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">36.4%</span>、non-GAAP EPS US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">4.14</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">27%</span>）；FY27 營收指引中點上修 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7,500 萬</span>（固定匯率 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.75 億</span>）；US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">250 億</span>加速買回最終結算，累計 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.33 億</span>股、流通股減少 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">14%</span>｜有機訂閱成長與 AI 變現、大幅減資對 EPS 的影響</li><li>2026-09-15 至 09-17｜Dreamforce 年度大會：推出 Agentforce Coworker、可進 Slack 與 Claude 的 AI 同事功能，以及第一個 CRM 專用推理模型 Koa（建在 NVIDIA Nemotron 上，試行中）。重要性：公司把產品重心推向代理，是 AI 變現故事的主要舞台<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Salesforce 官方部落格，2026-09-28\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-09-10｜完成收購 Fin（原 Intercom），這是一家客服 AI 代理公司。重要性：直接補強客服代理，價格未公布<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Salesforce 投資人關係新聞稿\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-08-26｜Q2 FY27 財報：營收 US$11,345M，Agentforce ARR 逾 US$1.5B（自本季起口徑納入 Slackbot 與 Headless 360），cRPO US$33.5B；全年營收指引上調到 US$46.1–46.4B。重要性：有機成長扣掉併購後約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3c)(4)(5)\">6%</span>，AI 營收仍小。</li><li>2026-08-05｜8-K 公布高階主管調整：Milano 升營運長，Vignone 接營收長，Kumar 掌工程，Tallapragada 退居顧問。重要性：產品與銷售兩條線同時換人<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Salesforce Dictionary 轉述，二手；SalesforceBen 證實 Milano 升任\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "近期重大事件": "<ul><li>2026-12-02｜3Q FY27 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">116 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">13%</span>，含 Informatica US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">4.7 億</span>）、cRPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">336 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">14%</span>）、non-GAAP 營益率 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">36.4%</span>、non-GAAP EPS US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">4.14</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">27%</span>）；FY27 營收指引中點上修 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7,500 萬</span>（固定匯率 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.75 億</span>）；US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">250 億</span>加速買回最終結算，累計 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.33 億</span>股、流通股減少 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">14%</span>｜有機訂閱成長與 AI 變現、大幅減資對 EPS 的影響</li><li>2026-09-15 至 09-17｜Dreamforce 年度大會：推出 Agentforce Coworker、可進 Slack 與 Claude 的 AI 同事功能，以及第一個 CRM 專用推理模型 Koa（建在 NVIDIA Nemotron 上，試行中）。重要性：公司把產品重心推向代理，是 AI 變現故事的主要舞台<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Salesforce 官方部落格，2026-09-28\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-09-10｜完成收購 Fin（原 Intercom），這是一家客服 AI 代理公司。重要性：直接補強客服代理，宣布價約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Salesforce 投資人關係新聞稿\">36 億</span>美元。</li><li>2026-08-26｜Q2 FY27 財報：營收 US$11,345M，Agentforce ARR 逾 US$1.5B（自本季起口徑納入 Slackbot 與 Headless 360），cRPO US$33.5B；全年營收指引上調到 US$46.1–46.4B。重要性：有機成長扣掉併購後約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3c)(4)(5)\">6%</span>，AI 營收仍小。</li><li>2026-08-05｜8-K 公布高階主管調整：Milano 升營運長，Vignone 接營收長，Kumar 掌工程，Tallapragada 退居顧問。重要性：產品與銷售兩條線同時換人<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Salesforce Dictionary 轉述，二手；SalesforceBen 證實 Milano 升任\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "需要觀察的事項": "<ul><li>席位是否壓縮｜模型以席位替代率分三情境；基準情境下 AI 淨效果（代理營收增量減席位侵蝕減推論成本）到 FY2032 為負 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A3\">0.3</span> 十億美元（代理營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A3\">5.1</span> − 席位侵蝕 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A3\">4.3</span> − 推論成本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A3\">1.0</span>）｜公司口述席位仍成長，但無數字；下一個時點 Q4 FY27 財報（約 2027-02）。</li><li>cRPO 年增｜Q3 FY27 實績固定匯率年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A22\">15%</span>（高於 Q2 指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A22\">14%</span>，未觸發）；現行失效條件是 Q4 FY27 實績低於 Q3 新聞稿指引約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A22\">10%</span>｜Q4 FY27 財報（約 2027-02）。</li><li>AI 使用量指標｜Agentforce ARR（Q2 FY27 逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A22\">1.5</span> 十億美元）新聞稿已不再揭露，改看 Agentic Work Units（新口徑 Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A22\">72 億</span>次，與舊口徑不可比）與 cRPO｜Q4 FY27 財報。</li><li>每任務推論成本占單價｜基準為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Salesforce個股模型 v0.6 模型說明!A8、A22\">13%</span>，超過就會侵蝕毛利｜隨 Tokenomics 版本更新。</li><li>定價模式轉變｜高階版採用率僅約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">5%</span>，Agentforce 訂單約一半來自點數續購；不限量合約（AELA）費率未公開｜下一次法說。</li><li>併購整合與槓桿｜Informatica 已併入；Contentful 預計 Q3 FY27 交割；<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(6)\">$25B</span> 加速回購已於 Q3 FY27 最終結算（見近期重大事件）｜下一季財報，看股數與非流動債務。</li></ul>",
     "來源": "<ol><li>本專案：研究檔；模型說明；Salesforce個股模型 v0.6（模型說明 頁）；模型資料檔；模型資料檔</li><li><a href=\"https://www.salesforce.com/company/leadership/\" target=\"_blank\" rel=\"noopener\">Salesforce Leadership</a>（2026-11-23 讀取）</li><li><a href=\"https://investor.salesforce.com/news/news-details/2026/Salesforce-Completes-Acquisition-of-Fin/default.aspx\" target=\"_blank\" rel=\"noopener\">Salesforce Completes Acquisition of Fin</a>（2026-09-10）</li><li><a href=\"https://www.salesforce.com/blog/dreamforce-2026-announcements/\" target=\"_blank\" rel=\"noopener\">Dreamforce 2026 announcements</a>（2026-09-28）</li><li><a href=\"https://www.salesforce.com/dreamforce/\" target=\"_blank\" rel=\"noopener\">Dreamforce 2026 日期頁</a>（2026-09-15 至 09-17）</li><li><a href=\"https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx\" target=\"_blank\" rel=\"noopener\">Salesforce Announces Date of Third Quarter Fiscal 2027 Earnings Release and Webcast</a>（2026-12-02 公布財報）</li><li><a href=\"https://s205.q4cdn.com/626266368/files/doc_financials/2026/ar/Salesforce-FY26-Annual-Report_Bookmarked.pdf\" target=\"_blank\" rel=\"noopener\">Salesforce FY26 Annual Report</a>（2026-03）</li><li><a href=\"https://www.salesforceben.com/salesforce-promotes-long-term-executive-miguel-milano-to-coo/\" target=\"_blank\" rel=\"noopener\">Salesforce promotes long-term executive Miguel Milano to COO</a>（2026-08）</li><li><a href=\"https://salesforcedictionary.com/news/salesforce-news-august-7-2026-leadership-shuffle-engineering-chief\" target=\"_blank\" rel=\"noopener\">Salesforce news August 7 2026: leadership shuffle</a>（2026-08-07，二手）</li><li><a href=\"https://www.aol.com/finance/owns-salesforce-2026-look-largest-114900771.html\" target=\"_blank\" rel=\"noopener\">Who owns Salesforce in 2026?</a>（資料日 2025-12-31）</li><li><a href=\"https://www.salesforce.com/company/alexa-vignone-bio/\" target=\"_blank\" rel=\"noopener\">Alexa Vignone 簡介</a>（2026-11-23 讀取）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm\" target=\"_blank\" rel=\"noopener\">Salesforce Q3 FY27 Results（SEC 8-K Exhibit 99.1）</a>（2026-12-02）</li></ol>"
    },
@@ -17676,9 +17681,9 @@
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>SAP、Oracle（Fusion／NetSuite）、Xero</td><td>記錄系統與中小企業會計</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Money Forward、freee</td><td>日本雲端會計</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>通用模型與 AI 原生報稅工具</td><td>直接完成報稅、降低進入障礙</td><td>本專案未建立；TurboTax 與 Credit Karma 受影響比例為 Assumed<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(9)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>多方論點：Intuit Assist 以帳務資料為來源，代理可能加深而非繞過記錄系統；空方論點：通用模型直接報稅、代理繞過比價平台<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；客戶為中小企業、消費者與事務所，本專案研究包未記錄單一客戶占比<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (9)\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>本專案研究包未載<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：外部查詢未取得，2026-12-07\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶。查過：本專案研究包與 facts。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：官網抓取失敗，未取得 13F 或委託書持股表，2026-12-07\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：無資料，不推估。</li></ul>",
-    "近期重大事件": "<ul><li>2026-11-19｜Q1 FY2027 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">4,354M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">12.1%</span>）、營業利益 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">868M</span>；FY2027 指引營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">23,081</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">23,365M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">8</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">9%</span>），Credit Karma 指引下修為 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">3</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">7%</span></li><li>2026-08-01｜Mailchimp 獨立為第三分部；non-GAAP 起不再排除股票薪酬<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(6)\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07～<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">08</span>｜股東集體訴訟與衍生訴訟</li><li>2026-05｜重組計畫（總成本約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">315M</span>）</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-19｜Q1 FY2027 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">4,354M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">12.1%</span>）、營業利益 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">868M</span>；FY2027 指引營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">23,081</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">23,365M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">8</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">9%</span>），Credit Karma 指引下修為 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">3</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(7)\">7%</span></li><li>2026-11-19｜簽約把 Mailchimp 賣給 Bending Spoons，約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司新聞稿\">36.8 億</span>美元，尚未交割｜退出中小企業行銷，售價約為 2021 年買價的三成</li><li>2026-08-01｜Mailchimp 獨立為第三分部；non-GAAP 起不再排除股票薪酬<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(6)\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07～<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">08</span>｜股東集體訴訟與衍生訴訟</li><li>2026-05｜重組計畫（總成本約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">315M</span>）</li></ul>",
     "需要觀察的事項": "<ul><li>Credit Karma｜指引下修至 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(7)\">3</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(7)\">7%</span>，Q1 信用卡轉介營收 −US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(7)\">16M</span>｜Q2 FY2027 財報（2027-02 下旬）</li><li>TurboTax 件數與價格｜美國聯邦件數 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">2%</span>，成長靠 Live 組合與價格；通用模型影響比例為 Assumed｜2027 報稅季（Q3 FY2027）</li><li>Cost of service 率｜Q1 FY2027 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">1.6</span> 點，10-Q 稱與雲端及 AI 相關成本增加有關｜Q2 FY2027 財報</li><li>QuickBooks 動能與 ARPC｜QBO 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">18.9%</span>，ARPC +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">15%</span>｜Q2 FY2027 財報</li><li>代理取用費增量｜AI 營收、每任務價格皆未揭露，模型為 Assumed／Analogy<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\" aria-label=\"出處\">ⓘ</sup>｜公司揭露代理營收時</li><li>資料缺口｜FY2028 以後共識、績效型 RSU 分列、FY2023 營收未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (9)\" aria-label=\"出處\">ⓘ</sup>｜補取後更新</li></ul>",
-    "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；模型資料檔</li><li>外部管理層與股東資料：官網抓取失敗，本檔不列連結。</li></ol>"
+    "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；模型資料檔</li><li>外部管理層與股東資料：官網抓取失敗，本檔不列連結。</li><li><a href=\"https://finviz.com/news/425503/intuit-reports-first-quarter-results-and-enters-agreement-to-sell-mailchimp-to-bending-spoons\" target=\"_blank\" rel=\"noopener\">公司新聞稿</a></li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -17724,6 +17729,7 @@
     ],
     "近期重大事件": [
      "本專案：研究檔 (3)(4)(7)",
+     "外部新聞：公司新聞稿",
      "本專案：研究檔 (2)(6)",
      "本專案：研究檔 (8)",
      "本專案：研究檔 (4)"
@@ -17752,14 +17758,14 @@
    },
    "oneliner": "位在企業軟體的「資料平台與資料庫」層：以文件型資料庫按雲端消耗量計價（Atlas，約占營收四分之三）並輔以自管授權（Enterprise Advanced）；AI 的爭點是 AI 原生應用帶來的儲存與檢索用量能否放大消耗，同時公司處在執行長更替期<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(5)(7)(8)\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>提供文件型資料庫（NoSQL，資料以類似 JSON 的文件存放，不必預先固定表格欄位），讓開發者快速做應用<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)；括號說明為一般背景，外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>雲端託管服務 Atlas 按消耗量計價（運算、儲存、資料傳輸）；自管版 Enterprise Advanced（EA）按年授權訂閱<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-09-29 發表 MongoDB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">9.0</span> 與 Atlas Infinite；2025-02 收購 Voyage AI（嵌入模型，公允價值 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">160.9M</span>）；2026-11-17 公告收購 Firebolt（價格未揭露，未交割）。</li><li>AI 為什麼影響它：AI 原生客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">2,200</span> 家以上，占 Atlas 營收「低個位數百分比」，其 Atlas 營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">165%</span>；有 AI 用例的客戶約占 Atlas ARR 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">40%</span>（公司自揭，定義未公開）。</li></ul>",
+    "公司在做什麼": "<ul><li>提供文件型資料庫（NoSQL，資料以類似 JSON 的文件存放，不必預先固定表格欄位），讓開發者快速做應用<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)；括號說明為一般背景，外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>雲端託管服務 Atlas 按消耗量計價（運算、儲存、資料傳輸）；自管版 Enterprise Advanced（EA）按年授權訂閱<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-09-29 發表 MongoDB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">9.0</span> 與 Atlas Infinite；2025-02 收購 Voyage AI（嵌入模型，公允價值 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">160.9M</span>）；2026-11-16 完成收購 Firebolt（約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">1.64 億</span>美元，已扣取得的現金）。</li><li>AI 為什麼影響它：AI 原生客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">2,200</span> 家以上，占 Atlas 營收「低個位數百分比」，其 Atlas 營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">165%</span>；有 AI 用例的客戶約占 Atlas ARR 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">40%</span>（公司自揭，定義未公開）。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Atlas 相關</td><td>雲端託管資料庫，按消耗量計價</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)；占比＝1,807.866÷2,463.797，換算\">73.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)；占比＝1,807.866÷2,463.797，換算\">1,807.9M</span>）</td><td>FY2026（2025-02～2026-01）</td></tr><tr><td>EA 及其他</td><td>自管版年度授權</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)；換算\">23.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)；換算\">578.1M</span>）</td><td>FY2026</td></tr><tr><td>專業服務</td><td>顧問與訓練</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)；換算\">3.2%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)；換算\">77.8M</span>）</td><td>FY2026</td></tr><tr><td>合計</td><td>單一營運與應報導分部</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3.1)\">100%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3.1)\">2,463.8M</span>）</td><td>FY2026</td></tr></tbody></table></div><ul><li>Atlas 占營收比例逐年上升：FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)\">66%</span>、FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)\">70%</span>、FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.1)\">73%</span>（公司揭露，約）。</li><li>最近季度 FY2027 Q2（至 2026-07-31）營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(4)(8)\">771.8M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(4)(8)\">30%</span>；Atlas US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(4)(8)\">565.9M</span>；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(4)(8)\">1,519.2M</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(4)(8)\">91%</span>）。</li><li>非 GAAP 毛利率 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">74.4%</span>（FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">77.1%</span>）；GAAP 營業利益率 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">5.6%</span>；SBC 及相關費用約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">23.3%</span>。</li></ul>",
     "市場定位與產業位置": "<ul><li>在本圖歸在「資料平台、資料庫與可觀測性」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">70,600</span> 家以上（Atlas <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">69,300</span> 家以上），年化營收逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">100K</span> 的客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">2,999</span> 家。</li><li>公司目標（Investor Day 2026-09-29，約三年）：營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">20%</span> 以上、Atlas 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(8)\">20%</span> 以上，先前為高十位數與中二十位數（公司目標，Interested-party）。</li><li>估值：現價 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：MongoDB個股模型 v0.3 Val!B72、B73、B75、B76、B77\">7.74 倍</span>，同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：MongoDB個股模型 v0.3 Val!B72、B73、B75、B76、B77\">16.6 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：MongoDB個股模型 v0.3 Val!B72、B73、B75、B76、B77\">5</span> 家，區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：MongoDB個股模型 v0.3 Val!B72、B73、B75、B76、B77\">4.4</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：MongoDB個股模型 v0.3 Val!B72、B73、B75、B76、B77\">52.0 倍</span>極寬，2026-12-24）。</li><li>淨營收留存率（NRR）公司未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>臨時總裁兼執行長</td><td>Dev Ittycheria</td><td>2026-09-28</td><td>董事會 2026-09-26 任命，薪酬沿用 2025-10-29 的顧問協議；永久繼任人選未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)；8-K Item 5.02，accession 0001628280-26-063657\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>前執行長</td><td>Chirantan Desai</td><td>辭任，2026-09-28 生效</td><td>8-K 稱非因與公司在營運、政策或實務上的分歧<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Mike Berry</td><td>未確認</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：庫藏股授權 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\">1,000M</span>，2026-07-31 剩餘 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\">399.7M</span>（上半年買回 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\">200M</span>，均價 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\">300.10</span>）；現金與投資 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\">2,410M</span>、無借款。</li><li>訴訟：Baxter v. MongoDB 證券集體訴訟，2026-05-01 駁回動議部分獲准，重審動議待決<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Snowflake、Datadog、Palantir</td><td>資料平台與可觀測性（同次產業）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Databricks、Oracle</td><td>資料與資料庫平台</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>超大規模雲端的託管資料庫</td><td>雲端內建資料庫</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：一般產業背景\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：MongoDB個股模型 v0.3 Val!B76、B77\">16.6 倍</span>遠高於 MDB 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：MongoDB個股模型 v0.3 Val!B76、B77\">7.7 倍</span>，但區間寬，僅作參考。</li><li>賣方評論稱「GenAI 用例仍未起飛」並認為新中期目標「有點令人失望」（媒體摘要，日期未確認；Interested-party）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案研究包未記錄單一客戶占比；客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">70,600</span> 家以上，AI 原生客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">2,200</span> 家以上。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>本輪未查 10-K 客戶集中度章節<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶與單一客戶占比。查過：本專案研究包。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，未取得 13F 或委託書持股表，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：無資料，不推估。</li></ul>",
-    "近期重大事件": "<ul><li>2026-12-01｜3Q FY27 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7.817 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">24%</span>；Atlas 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">29%</span>、EA 及其他年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">10%</span>）、non-GAAP 毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">75%</span>、non-GAAP 營業利益 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.61 億</span>、non-GAAP EPS US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.68</span>、RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">15.394 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">55%</span>）、自由現金流 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.69 億</span>；上調 FY27 財測｜Atlas 動能與 RPO 擴張</li><li>2026-11-17｜公告收購 Firebolt（價格未揭露，未交割，不入模型）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\" aria-label=\"出處\">ⓘ</sup></li><li>2026-09-29｜Investor Day：發布 MongoDB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">9.0</span> 與 Atlas Infinite；中期營收與 Atlas 年增目標調為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">20%</span> 以上，非 GAAP 營業利益率每年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">100</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">200 bps</span></li><li>2026-09-28｜執行長 Chirantan Desai 辭任，Dev Ittycheria 任臨時總裁兼執行長；公司同日重申 Q3 與全年指引；股價當日跌約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)；8-K Item 5.02 accession 0001628280-26-063657\">15%</span>（媒體摘要）</li><li>2026-09-01｜FY2027 Q2 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">771.8M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">30%</span>）；FY2027 指引營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">2.99</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">3.03B</span>、非 GAAP 營業利益 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">616.3</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">636.3M</span></li></ul>",
+    "近期重大事件": "<ul><li>2026-12-01｜3Q FY27 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7.817 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">24%</span>；Atlas 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">29%</span>、EA 及其他年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">10%</span>）、non-GAAP 毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">75%</span>、non-GAAP 營業利益 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.61 億</span>、non-GAAP EPS US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.68</span>、RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">15.394 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">55%</span>）、自由現金流 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1.69 億</span>；上調 FY27 財測｜Atlas 動能與 RPO 擴張</li><li>2026-11-16｜完成收購 Firebolt，約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">1.64 億</span>美元（已扣取得的現金；模型已從現金扣除）</li><li>2026-09-29｜Investor Day：發布 MongoDB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">9.0</span> 與 Atlas Infinite；中期營收與 Atlas 年增目標調為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">20%</span> 以上，非 GAAP 營業利益率每年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">100</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">200 bps</span></li><li>2026-09-28｜執行長 Chirantan Desai 辭任，Dev Ittycheria 任臨時總裁兼執行長；公司同日重申 Q3 與全年指引；股價當日跌約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)；8-K Item 5.02 accession 0001628280-26-063657\">15%</span>（媒體摘要）</li><li>2026-09-01｜FY2027 Q2 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">771.8M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">30%</span>）；FY2027 指引營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">2.99</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">3.03B</span>、非 GAAP 營業利益 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">616.3</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(7)\">636.3M</span></li></ul>",
     "需要觀察的事項": "<ul><li>執行長繼任｜永久人選未定，Investor Day 目標由新任執行長承接的可信度未定<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\" aria-label=\"出處\">ⓘ</sup>｜董事會公告</li><li>AI 用例變現｜AI 原生客戶占 Atlas 營收僅低個位數百分比，AI 營收金額與專屬毛利率未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(9)\" aria-label=\"出處\">ⓘ</sup>｜Investor Day 後續揭露</li><li>Atlas 消耗成長｜FY2027 Q2 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(6)(7)\">30%</span>；Q3 指引營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(6)(7)\">756</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(6)(7)\">761M</span>，非 GAAP 營業利益率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3.2)(6)(7)\">20%</span>（H1 受 EA 授權時點墊高）｜FY2027 Q3 財報（約 2026-12-01，公司公告未載日期）</li><li>毛利率走勢｜非 GAAP 毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">77.1%</span>→<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">75.6%</span>→<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">74.4%</span>（FY2024–FY2026）｜FY2027 Q3 財報</li><li>推論代理成本｜Tokenomics 無嵌入與重排序任務價格，模型以推理聊天市場價作上界代理（Assumed）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\" aria-label=\"出處\">ⓘ</sup>｜Tokenomics 新版登錄時</li><li>SBC 與 GAAP 損益｜SBC 約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(6)\">23%</span>，GAAP 營業利益率仍為負；FY2027 起公司目標 GAAP 獲利｜FY2027 Q3 財報</li></ul>",
     "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；模型資料檔</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm\" target=\"_blank\" rel=\"noopener\">MongoDB Form 10-K FY2026</a>（2026-03）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1441816/000162828026059830/mdb-20260731.htm\" target=\"_blank\" rel=\"noopener\">MongoDB Form 10-Q（2026-07-31）</a>（2026-09）</li><li><a href=\"https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial\" target=\"_blank\" rel=\"noopener\">MongoDB FY2027 Q2 財報新聞稿</a>（2026-09-01）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1441816/000162828026063850/publishablecopy-mongodbi.htm\" target=\"_blank\" rel=\"noopener\">MongoDB Investor Day 簡報（8-K）</a>（2026-09-29）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm\" target=\"_blank\" rel=\"noopener\">MongoDB Q3 FY27 Results（SEC 8-K Exhibit 99.1）</a>（2026-12-01）</li></ol>"
    },
@@ -18001,15 +18007,15 @@
    },
    "oneliner": "位在企業軟體的「工作流與 ITSM（IT 服務管理）」層：以 Now Platform 按席位加用量收年費訂閱，賣給企業做 IT、員工與客戶流程自動化；爭點是 AI 代理取代人頭席位的侵蝕，與 Now Assist、代理用量計價的增量，誰大，同時併購使訂閱毛利率下降<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(5)(8)\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>提供 Now Platform：企業用它把 IT 服務台、人資與客服等跨部門流程做成工作流（ITSM、ITOM〔IT 營運管理〕、員工與客戶工作流、資安與風險）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 加值：Now Assist（Pro Plus 等方案，訂閱加價）、assist pack 與代理用量，超出訂閱額度的部分按用量計價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\" aria-label=\"出處\">ⓘ</sup>。</li><li>2025-12 以來已交割 Moveworks、Veza、Armis 三筆併購；債務由併購增至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">7,600M</span>，現金由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">10,055M</span> 降至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">6,961M</span>。</li><li>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)\">8,700</span> 家客戶，訂閱續約率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)\">98%</span>（FY2025）。</li><li>AI 為什麼影響它：公司稱 agentic 用量年增逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">13 倍</span>（2026 年初至今）、AI 年淨新增合約價值目標 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1.7B</span>（由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1B</span> 調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1.5B</span> 再調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1.7B</span>）；AI 營收與每任務價格未揭露。</li></ul>",
+    "公司在做什麼": "<ul><li>提供 Now Platform：企業用它把 IT 服務台、人資與客服等跨部門流程做成工作流（ITSM、ITOM〔IT 營運管理〕、員工與客戶工作流、資安與風險）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 加值：Now Assist（Pro Plus 等方案，訂閱加價）、assist pack 與代理用量，超出訂閱額度的部分按用量計價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\" aria-label=\"出處\">ⓘ</sup>。</li><li>2025-12 以來已交割 Moveworks、Veza、Armis 三筆併購；債務由併購增至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">7,600M</span>，現金由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">10,055M</span> 降至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(8)\">6,961M</span>。</li><li>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)\">8,700</span> 家客戶，訂閱續約率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)\">98%</span>（FY2025）。</li><li>AI 為什麼影響它：公司稱 agentic 用量年增逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">13 倍</span>（2026 年初至今）、AI 合約價值年底累計目標 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1.7B</span>（由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1B</span> 調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1.5B</span> 再調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)(5)\">1.7B</span>）；AI 營收與每任務價格未揭露。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>訂閱</td><td>Now Platform 與各工作流產品年度訂閱（含 AI 方案）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝12,883÷13,278，換算\">97.0%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝12,883÷13,278，換算\">12,883M</span>）</td><td>FY2025</td></tr><tr><td>專業服務與其他</td><td>導入與顧問</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">3.0%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">395M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>單一應報導分部</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">100%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">13,278M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>最近季度 Q3 2026 營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">4,106M</span>（Q4'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">25</span> US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">3,568M</span>）。</li><li>cRPO（未來 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">12</span> 個月合約營收）US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">13,650M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">20.5%</span>；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">29,700M</span>（2026-09-30）。</li><li>訂閱毛利率 Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">74%</span>（去年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">80%</span>），原因是併購攤銷、第三方雲端成本與資料中心折舊；內嵌 AI 推論成本占比未揭露。</li><li>non-GAAP 營業利益率 FY2023 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">27.7%</span>→FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">31.2%</span>；FY2026 指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">31.5%</span>、自由現金流率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">36%</span>；SBC 占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">14.7%</span>。</li></ul>",
     "市場定位與產業位置": "<ul><li>在本圖歸在「工作流、ITSM 與流程自動化（含 RPA）」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>大客戶：ACV 逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">5M</span> 的客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">680</span> 家（Q4'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">25</span> 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">603</span>）。</li><li>計價混合：席位加用量；席位數與淨營收留存率未找到，續約率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">98%</span> 是唯一間接證據。</li><li>模型 AI 淨效果：情境 B 下按人頭計價的席位侵蝕大於按任務計價增量（模型 Thesis 頁，Derived）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>。</li><li>股價 2026-10-28 財報後約下跌 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">17%</span>，倍數壓縮。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長兼執行長</td><td>Bill McDermott</td><td>2019-11</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總裁兼財務長</td><td>Gina Mastantuono</td><td>未確認</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本結構：2025-12-17 實施 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 開頭；(6)\">5</span> 對 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 開頭；(6)\">1</span> 股票分割，研究包每股數字已重編；FY2025 營運現金流 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 開頭；(6)\">5,444M</span>、購置不動產與設備 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 開頭；(6)\">868M</span>。</li><li>併購為主軸：Moveworks、Veza、Armis 三筆已交割<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)\" aria-label=\"出處\">ⓘ</sup>。</li><li>股票薪酬占營收由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">17.9%</span>（FY2023）降至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">14.7%</span>（FY2025）。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>UiPath、monday.com、Appian、Asana</td><td>流程自動化與工作管理</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Salesforce、Workday</td><td>企業工作流與代理平台</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型資料檔\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>HubSpot Customer Agent（類比）</td><td>按解決任務計價的 AI 代理</td><td>每任務 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">0.50</span> 為模型類比量級（區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">0.25</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">1.00</span>）</td></tr><tr><td>模型商與雲端大廠</td><td>直接以 AI 代理自動化 IT 與員工流程</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>席位被代理取代的證據公司未量化<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)\">8,700</span> 家客戶（10-K FY2025），ACV 逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)\">5M</span> 者 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)\">680</span> 家。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>本輪未查 10-K 客戶集中度<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶。查過：本專案研究包與 facts。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，未取得 13F 或委託書持股表，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：無資料，不推估。</li></ul>",
-    "近期重大事件": "<ul><li>2026-10-28｜Q3 2026 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">4,106M</span>，cRPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">13,650M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">20.5%</span>）、RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">29,700M</span>、ACV 逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">5M</span> 客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">680</span> 家；FY2026 non-GAAP 營業利益率指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">31.5%</span>；財報後股價約下跌 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">17%</span></li><li>2026｜AI 年淨新增合約價值目標由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">1.5B</span> 調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">1.7B</span>（公司目標）</li></ul>",
-    "需要觀察的事項": "<ul><li>席位侵蝕與任務計價增量｜模型情境 B 下侵蝕大於增量，兩者差距是承重輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(8)\" aria-label=\"出處\">ⓘ</sup>｜公司揭露席位數、淨營收留存率或 AI 營收時</li><li>訂閱毛利率｜Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">74%</span>（去年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">80%</span>），併購攤銷與 AI 推論成本拆分分不出來｜Q4 2026 財報（約 2027-01）</li><li>AI 年淨新增合約價值｜目標 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">1.7B</span> 為目標而非實績｜Q4 2026 財報</li><li>併購與債務｜債務 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">7,600M</span>、現金 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">6,961M</span>；Armis 與 Moveworks 的貢獻未拆分｜Q4 2026 財報</li><li>倍數壓縮｜財報後股價約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\">17%</span>，FY2026、FY2027 共識（Q3 後）未找到｜共識更新後</li><li>AI 用量營收起算｜模型以 FY2026 AI 用量營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">250M</span>（區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">100</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">600</span>）作 Assumed｜公司揭露 AI 營收時</li></ul>",
+    "近期重大事件": "<ul><li>2026-10-28｜Q3 2026 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">4,106M</span>，cRPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">13,650M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">20.5%</span>）、RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">29,700M</span>、ACV 逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">5M</span> 客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">680</span> 家；FY2026 non-GAAP 營業利益率指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">31.5%</span>；財報後股價約下跌 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(8)\">17%</span></li><li>2026｜AI 合約價值年底累計目標由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">1.5B</span> 調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">1.7B</span>（公司目標）</li></ul>",
+    "需要觀察的事項": "<ul><li>席位侵蝕與任務計價增量｜模型情境 B 下侵蝕大於增量，兩者差距是承重輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(8)\" aria-label=\"出處\">ⓘ</sup>｜公司揭露席位數、淨營收留存率或 AI 營收時</li><li>訂閱毛利率｜Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">74%</span>（去年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">80%</span>），併購攤銷與 AI 推論成本拆分分不出來｜Q4 2026 財報（約 2027-01）</li><li>AI 合約價值｜目標 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">1.7B</span> 為目標而非實績｜Q4 2026 財報</li><li>併購與債務｜債務 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">7,600M</span>、現金 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">6,961M</span>；Armis 與 Moveworks 的貢獻未拆分｜Q4 2026 財報</li><li>倍數壓縮｜財報後股價約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (7)(8)\">17%</span>，FY2026、FY2027 共識（Q3 後）未找到｜共識更新後</li><li>AI 用量營收起算｜模型以 FY2026 AI 用量營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">250M</span>（區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">100</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">600</span>）作 Assumed｜公司揭露 AI 營收時</li></ul>",
     "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；模型資料檔</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm\" target=\"_blank\" rel=\"noopener\">ServiceNow Q3 2026 財報（8-K）</a>（2026-10-28）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm\" target=\"_blank\" rel=\"noopener\">ServiceNow Form 10-K FY2025</a>（2026-02）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm\" target=\"_blank\" rel=\"noopener\">ServiceNow Form 10-Q（2026-09-30）</a>（2026-10）</li></ol>"
    },
    "notes": {
@@ -18754,15 +18760,15 @@
    "oneliner": "資料層的雲端平台：把企業資料集中放在它的資料倉儲上，依實際用掉的運算、儲存與傳輸量計價；AI 功能掛在同一個計價單位上，爭點是 AI 帶來的新用量，能否大於推論成本對毛利的侵蝕，以及模型直接讀資料對核心消耗的替代<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 1 節、第 8 節；模型說明 命題\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
     "公司在做什麼": "<ul><li>出租雲端資料平台（資料倉儲：把各部門的資料集中存放、用 SQL 查詢分析的系統）。客戶不買席位，用多少付多少<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 1 節\" aria-label=\"出處\">ⓘ</sup>。</li><li>平台跑在 AWS、Azure、GCP 等第三方雲端上，自己不蓋資料中心；第三方雲端費用占產品營業成本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.1 節\">71%</span>（FY2026）。</li><li>AI 產品包括 Cortex（在資料旁直接呼叫大型語言模型）、CoCo（Cortex Code，寫程式的 AI 助手）、CoWork，以及 Snowflake Intelligence。計價改用獨立的「AI Credit」，與一般運算點數分開<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-02 收購 Observe（可觀測性：蒐集與分析系統運作紀錄的工具），2026-06 收購 Natoma（讓 AI 代理安全連到各種系統的 MCP 平台）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節\" aria-label=\"出處\">ⓘ</sup>。</li><li>對讀者的一般說明：資料倉儲是 AI 代理取得企業資料的來源，代理多跑一次查詢，就多一筆消耗<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>產品營收 Product</td><td>客戶使用平台的運算、儲存、資料傳輸，依消耗量認列；AI 功能營收也在此，不另列</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；占比＝4,472.317÷4,683.946，換算\">95.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；占比＝4,472.317÷4,683.946，換算\">4,472.3M</span>）</td><td>FY2026</td></tr><tr><td>專業服務及其他</td><td>導入、顧問與訓練服務</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；換算\">4.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；換算\">211.6M</span>）</td><td>FY2026</td></tr><tr><td>合計</td><td>單一營運與應報導分部</td><td>US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 2 節、第 3.1 節\">4,683.9M</span></td><td>FY2026</td></tr></tbody></table></div><ul><li>地區別（FY2026）：美國 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">75.2%</span>、EMEA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">16.3%</span>、亞太及日本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">5.8%</span>、其他美洲 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">2.7%</span>。</li><li>產品營收年增：FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">29.2%</span>；FY2027 Q2 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">37%</span>，連續三季加速（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">30%</span>→<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">34%</span>→<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">37%</span>）。</li><li>AI 營收只在 FY2026 Q3 揭露過一次：年化 run-rate 約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節、第 9 節\">100M</span>，口徑未公開；之後未再給金額，AI 占營收比例與 AI 毛利率本專案未建立。</li><li>毛利率（GAAP）：FY2026 產品 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">71.8%</span>、合併 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">67.2%</span>；FY2027 Q2 產品 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">70.9%</span>（去年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">72.3%</span>）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>在本圖歸在「資料平台、資料庫與可觀測性」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。全球資料倉儲市占：本專案未建立。</li><li>規模與黏著度（Q2 FY27）：淨營收留存率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">126%</span>；過去 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">12</span> 個月產品營收逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">1M</span> 的客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">828</span> 家，占產品營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">68%</span>；Forbes Global 2000 客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">829</span> 家；容量合約客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">97%</span>。</li><li>訂單能見度：RPO（已簽約但尚未認列的營收）US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">9,004.3M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">30%</span>，低於 Q4 FY26 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">42%</span>。</li><li>對上游依賴：與 AWS 的最低消費承諾累計 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.3 節\">60 億</span>，至 2031-03；10-Q 點名 Anthropic、OpenAI 對價格與條款有議價力，並造成 AI 產品毛利壓縮。</li><li>定價權：有，但 AI 部分較弱。管理層稱 AI 工作負載貢獻毛利較低，FY2027 非 GAAP 產品毛利率指引由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節；模型說明\">75.0%</span> 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節；模型說明\">74.0%</span>，Q3 FY27 再下修到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節；模型說明\">73.5%</span>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>產品營收 Product</td><td>客戶使用平台的運算、儲存、資料傳輸，依消耗量認列；AI 功能營收也在此，不另列</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；占比＝4,472.317÷4,683.946，換算\">95.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；占比＝4,472.317÷4,683.946，換算\">4,472.3M</span>）</td><td>FY2026</td></tr><tr><td>專業服務及其他</td><td>導入、顧問與訓練服務</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；換算\">4.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 節；換算\">211.6M</span>）</td><td>FY2026</td></tr><tr><td>合計</td><td>單一營運與應報導分部</td><td>US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 2 節、第 3.1 節\">4,683.9M</span></td><td>FY2026</td></tr></tbody></table></div><ul><li>地區別（FY2026）：美國 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">75.2%</span>、EMEA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">16.3%</span>、亞太及日本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">5.8%</span>、其他美洲 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.3 節；占比由金額換算\">2.7%</span>。</li><li>產品營收年增：FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">29.2%</span>；FY2027 Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">45%</span>，連續四季加速（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">30%</span>→<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">34%</span>→<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">37%</span>→<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.1 至 3.2 節\">45%</span>）。</li><li>AI 營收只在 FY2026 Q3 揭露過一次：年化 run-rate 約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節、第 9 節\">100M</span>，口徑未公開；之後未再給金額，AI 占營收比例與 AI 毛利率本專案未建立。</li><li>毛利率（GAAP）：FY2026 產品 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">71.8%</span>、合併 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">67.2%</span>；FY2027 Q2 產品 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">70.9%</span>（去年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">72.3%</span>）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在本圖歸在「資料平台、資料庫與可觀測性」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。全球資料倉儲市占：本專案未建立。</li><li>規模與黏著度（Q3 FY27）：淨營收留存率 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：第三季逐字稿\">129%</span>；過去 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：第三季逐字稿\">12</span> 個月產品營收逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：第三季逐字稿\">1M</span> 的客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：第三季逐字稿\">906</span> 家；剩餘履約義務 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：第三季逐字稿\">96 億</span>。前一季（Q2）：淨營收留存率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">126%</span>；過去 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">12</span> 個月產品營收逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">1M</span> 的客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">828</span> 家，占產品營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">68%</span>；Forbes Global 2000 客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">829</span> 家；容量合約客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">97%</span>。</li><li>訂單能見度：RPO（已簽約但尚未認列的營收）US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">9,004.3M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">30%</span>，低於 Q4 FY26 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">42%</span>。</li><li>對上游依賴：與 AWS 的最低消費承諾累計 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.3 節\">60 億</span>，至 2031-03；10-Q 點名 Anthropic、OpenAI 對價格與條款有議價力，並造成 AI 產品毛利壓縮。</li><li>定價權：有，但 AI 部分較弱。管理層稱 AI 工作負載貢獻毛利較低，FY2027 非 GAAP 產品毛利率指引由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節；模型說明\">75.0%</span> 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節；模型說明\">74.0%</span>，Q3 FY27 再下修到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 5 節；模型說明\">73.5%</span>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長</td><td>Sridhar Ramaswamy</td><td>2024-02</td><td>原 Neeva 執行長，2023 年隨 Neeva 被收購加入；曾任職 Google 廣告與工程部門<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Snowflake 2026 Annual Report and Proxy Statement\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Brian Robins</td><td>2025-09</td><td>接替 Michael Scarpelli；曾任 GitLab 財務長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Snowflake 2026 Annual Report and Proxy Statement\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>董事長</td><td>Frank Slootman</td><td>董事長 2019-12；2019-04 至 2024-02 任執行長</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Snowflake 2026 Annual Report and Proxy Statement\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、董事</td><td>Benoit Dageville</td><td>董事自 2011</td><td>MarketScreener 列為董事<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：MarketScreener，2026-09 快照\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案記錄到：不配息（期間股利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">0</span>）；可轉債本金合計 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">6,338</span> 百萬美元（舊票據組 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">2,038</span>，轉換價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">157.50 美元</span>；2029-B 組 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">2,300</span>，轉換價約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">500.38 美元</span>；2031 組 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">2,000</span>，約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 In!E13、E14、E17、E18、E21、E22、E117\">483.98 美元</span>），均附 capped call，模型以本金計債務。</li><li>股票薪酬偏重：占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節\">34.1%</span>（FY2026），FY2027 Q2 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節\">27.4%</span>。</li><li>管理層稱 AI 降低對人力成長的依賴：今年上半年新增員工 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">334</span> 人（含 Observe <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">173</span> 人），去年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節、第 8 節\">935</span> 人。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Databricks</td><td>資料與 AI 平台，爭取 AI 工作負載</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 8 節空方論述提及\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>AWS、Azure、GCP 自家資料服務</td><td>資料倉儲；同時也是 Snowflake 的底層雲端</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>MongoDB、Datadog、Elastic 等</td><td>資料庫與可觀測性（Snowflake 收購 Observe 後與 Datadog 重疊）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 Val!A87:A93 同業清單\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>空方論點是 AI 代理可能繞過資料倉儲、Databricks 追趕 AI 工作負載；多方論點是代理工作負載直接變成消耗，不必重新談約<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 8 節\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案模型把「核心消耗被模型直讀資料或開放格式（如 Iceberg）替代」列為要建模的風險<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A25\" aria-label=\"出處\">ⓘ</sup>。</li><li>同業現價 P/S 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 Val!B95、B96、B98\">16.6 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 Val!B95、B96、B98\">7</span> 家），Snowflake 自身 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 Val!B95、B96、B98\">17.8 倍</span>（高於中位數約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 Val!B95、B96、B98\">7%</span>）。</li></ul>",
     "主要客戶": "<ul><li>客戶集中度：10-K FY2026 是否有「單一客戶占營收 10% 以上」的揭露：未找到（查過 10-K FY2026 前 76 萬字元的業務、MD&amp;A、附註 7 至 12，未見相關句）。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：SEC 10-K FY2026，2026-03\" aria-label=\"出處\">ⓘ</sup></li><li>本專案記錄的分散度指標：總客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">14,554</span>（CEO 口述）；逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">1M</span> 客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.2 節\">828</span> 家。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名主要客戶</td><td>未找到</td><td>公司財報不具名；本次查過 10-K 與 2026 年報前段<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Snowflake 10-K FY2026、2026 Annual Report，2026-03\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>Anthropic、OpenAI 是 Snowflake 的供應商（採購模型），不是營收來源：CFO 稱 Anthropic 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 4.3 節\">2 億</span>美元為買方。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>The Vanguard Group</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期未載（頁面更新約 2025-12）\">8.46%</span></td></tr><tr><td>2</td><td>BlackRock</td><td>6.86%</td></tr><tr><td>3</td><td>FMR LLC</td><td>3.06%</td></tr><tr><td>4</td><td>Jennison Associates</td><td>2.68%</td></tr><tr><td>5</td><td>State Street Global Advisors</td><td>2.09%</td></tr><tr><td>6</td><td>JP Morgan Asset Management</td><td>1.95%</td></tr><tr><td>7</td><td>TIAA-CREF</td><td>1.52%</td></tr><tr><td>8</td><td>Morgan Stanley Investment Management</td><td>1.46%</td></tr><tr><td>9</td><td>Geode Capital Management</td><td>1.35%</td></tr><tr><td>10</td><td>Benoit Dageville（共同創辦人）</td><td>1.35%</td></tr></tbody></table></div><ul><li>口徑：資料庫彙整的機構與內部人持股，頁面未標明資料日期，已偏舊；2026 年委託書的受益所有權表本次未能取得，故不是最新申報值<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 持股頁，2026-11 讀取\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "近期重大事件": "<ul><li>2026-12-02｜3Q FY27 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">17.4 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">43%</span>）、產品營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">16.8 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">45%</span>，連續四季加速）、NRR <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">129%</span>、RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">95.7 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">21%</span>），CoWork 逾 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">8,500</span> 個客戶帳戶；4Q 產品營收指引 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">17.19</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">17.24 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">40</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">41%</span>），FY27 產品營收指引由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">60.70 億</span>上調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">62.32 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">39%</span>）｜AI 資料層消費加速</li><li>2026-12-02｜任命 2017 年起任職的 Brad Floering 為財務長（12-01 生效），接替因個人因素離職的 Brian Robins｜內部晉升，財務紀律延續<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-03｜Expedition 2026 大會發表 CoCo Cloud Agents 與 CoCo Automations：AI 代理自動處理資料管線的例行修復，工程師審核後上線｜是 AI 功能擴大變現的產品路線<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Snowflake 新聞稿\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-02｜公司宣布 FY2027 Q3 財報定於 2026-12-02 美股收盤後｜研究包寫發布日未找到，此為新資訊<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Snowflake 新聞稿\" aria-label=\"出處\">ⓘ</sup></li><li>2026-09-03｜FY2027 Q2 財報（2026-09-02 發布）：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">1,546.8M</span>、產品營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">37%</span>，FY2027 產品營收指引上修到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">6.07B</span>，非 GAAP 產品毛利率指引由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">75.0%</span> 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">74.0%</span>；股價盤中一度大漲逾兩成｜成長加速，但 AI 稀釋毛利</li></ul>",
+    "近期重大事件": "<ul><li>2026-12-02｜3Q FY27 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">17.4 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">43%</span>）、產品營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">16.8 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">45%</span>，連續四季加速）、NRR <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">129%</span>、RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">95.7 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">21%</span>），CoWork 逾 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">8,500</span> 個客戶帳戶；4Q 產品營收指引 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">17.19</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">17.24 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">40</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">41%</span>），FY27 產品營收指引由 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">60.70 億</span>上調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">62.32 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">39%</span>）；另承諾約五年內採購數十億美元的 Azure（法說會）｜AI 資料層消費加速</li><li>2026-12-02｜任命 2017 年起任職的 Brad Floering 為財務長（12-01 生效），接替因個人因素離職的 Brian Robins｜內部晉升，財務紀律延續<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-03｜Expedition 2026 大會發表 CoCo Cloud Agents 與 CoCo Automations：AI 代理自動處理資料管線的例行修復，工程師審核後上線｜是 AI 功能擴大變現的產品路線<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Snowflake 新聞稿\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-02｜公司宣布 FY2027 Q3 財報定於 2026-12-02 美股收盤後｜研究包寫發布日未找到，此為新資訊<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Snowflake 新聞稿\" aria-label=\"出處\">ⓘ</sup></li><li>2026-09-03｜FY2027 Q2 財報（2026-09-02 發布）：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">1,546.8M</span>、產品營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">37%</span>，FY2027 產品營收指引上修到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">6.07B</span>，非 GAAP 產品毛利率指引由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">75.0%</span> 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03\">74.0%</span>；股價盤中一度大漲逾兩成｜成長加速，但 AI 稀釋毛利</li></ul>",
     "需要觀察的事項": "<ul><li>FY2028 產品營收年增｜模型為約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A11、A22\">35%</span>，低於約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A11、A22\">33%</span> 會讓評等往放空走；FY2028 核心消耗年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A11、A22\">27%</span> 是假設，非公司數據｜Q4 FY27 財報（2027-02 下旬，公司屆時給 FY2028 指引）</li><li>產品毛利率與推論成本｜Q3 FY27 非 GAAP 產品毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A8、A22\">72.6%</span>（已跌破原 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A8、A22\">74%</span> 門檻，模型改用公司下修後的指引），再低於此值為失效條件；模型情境 B 由 FY2027 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A8、A22\">73.5%</span> 變為 FY2032 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A8、A22\">69.0%</span>｜Q4 FY27 財報</li><li>淨營收留存率與 RPO｜留存率 Q3 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A22\">129%</span>，跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A22\">120%</span> 為失效；RPO 年增 Q3 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A22\">21%</span>（已低於 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A22\">25%</span>），但 RPO 不是模型的營收輸入｜同上</li><li>AI 功能的消耗占比｜AI 營收公司未單列，核心與 AI 為模型拆分；情境 B FY2032 AI 淨效果 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A3、A4、A15\">28 億</span>美元（AI 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A3、A4、A15\">56</span> − 核心侵蝕 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A3、A4、A15\">11</span> − 推論成本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A3、A4、A15\">16 億</span>美元），AI 營收占產品營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Snowflake個股模型 v0.5 模型說明!A3、A4、A15\">31%</span>｜公司揭露 AI credit 占比時</li><li>股票薪酬與稀釋｜FY2027 Q2 SBC 為 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 第 6 節；模型說明 合理性關卡診斷\">423.6M</span>；模型 DCF 不加回 SBC，估值對此敏感｜下一季財報</li><li>AI Credit 計價切換的實際生效日｜各來源日期互相矛盾（2026-04、2026-07、2026-11-12 版價目表），影響 AI 營收認列口徑<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 第 9 節\" aria-label=\"出處\">ⓘ</sup>｜待公司說明</li></ul>",
-    "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；Snowflake個股模型 v0.5（模型說明、In、Val）；模型資料檔</li><li><a href=\"https://s26.q4cdn.com/463892824/files/doc_financials/2025/ar/Snowflake-2026-Annual-Report-and-Proxy-Statement.pdf\" target=\"_blank\" rel=\"noopener\">Snowflake 2026 Annual Report and Proxy Statement</a>（2026）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm\" target=\"_blank\" rel=\"noopener\">Snowflake 10-K FY2026</a>（2026-03）</li><li><a href=\"https://www.marketscreener.com/quote/stock/SNOWFLAKE-INC-112440376/company-governance/\" target=\"_blank\" rel=\"noopener\">MarketScreener：Snowflake company governance</a>（2026-09 快照）</li><li><a href=\"https://simplywall.st/stocks/us/software/nyse-snow/snowflake/ownership\" target=\"_blank\" rel=\"noopener\">Simply Wall St：Snowflake ownership</a>（資料日期未載）</li><li><a href=\"https://www.snowflake.com/en/news/press-releases/fy27-q3-earnings-date-announcement/\" target=\"_blank\" rel=\"noopener\">Snowflake to Announce Financial Results for the Third Quarter of Fiscal 2027 on December 2, 2026</a>（2026-11-02）</li><li><a href=\"https://www.snowflake.com/en/news/press-releases/expedition-2026-autonomous-data-engineering/\" target=\"_blank\" rel=\"noopener\">Snowflake Expedition 2026：autonomous data engineering</a>（2026-11-03）</li><li><a href=\"https://www.fool.com/investing/2026/09/03/why-snowflake-stock-rocketed-higher-today/\" target=\"_blank\" rel=\"noopener\">Why Snowflake Stock Rocketed Higher Today</a>（2026-09-03）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm\" target=\"_blank\" rel=\"noopener\">Snowflake Q3 FY27 Results（SEC 8-K Exhibit 99.1）</a>（2026-12-02）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/exhibit991-prfinal.htm\" target=\"_blank\" rel=\"noopener\">Snowflake CFO appointment（SEC 8-K Exhibit 99.1）</a>（2026-12-02）</li></ol>"
+    "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；Snowflake個股模型 v0.5（模型說明、In、Val）；模型資料檔</li><li><a href=\"https://s26.q4cdn.com/463892824/files/doc_financials/2025/ar/Snowflake-2026-Annual-Report-and-Proxy-Statement.pdf\" target=\"_blank\" rel=\"noopener\">Snowflake 2026 Annual Report and Proxy Statement</a>（2026）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm\" target=\"_blank\" rel=\"noopener\">Snowflake 10-K FY2026</a>（2026-03）</li><li><a href=\"https://www.marketscreener.com/quote/stock/SNOWFLAKE-INC-112440376/company-governance/\" target=\"_blank\" rel=\"noopener\">MarketScreener：Snowflake company governance</a>（2026-09 快照）</li><li><a href=\"https://simplywall.st/stocks/us/software/nyse-snow/snowflake/ownership\" target=\"_blank\" rel=\"noopener\">Simply Wall St：Snowflake ownership</a>（資料日期未載）</li><li><a href=\"https://www.snowflake.com/en/news/press-releases/fy27-q3-earnings-date-announcement/\" target=\"_blank\" rel=\"noopener\">Snowflake to Announce Financial Results for the Third Quarter of Fiscal 2027 on December 2, 2026</a>（2026-11-02）</li><li><a href=\"https://www.snowflake.com/en/news/press-releases/expedition-2026-autonomous-data-engineering/\" target=\"_blank\" rel=\"noopener\">Snowflake Expedition 2026：autonomous data engineering</a>（2026-11-03）</li><li><a href=\"https://www.fool.com/investing/2026/09/03/why-snowflake-stock-rocketed-higher-today/\" target=\"_blank\" rel=\"noopener\">Why Snowflake Stock Rocketed Higher Today</a>（2026-09-03）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm\" target=\"_blank\" rel=\"noopener\">Snowflake Q3 FY27 Results（SEC 8-K Exhibit 99.1）</a>（2026-12-02）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/exhibit991-prfinal.htm\" target=\"_blank\" rel=\"noopener\">Snowflake CFO appointment（SEC 8-K Exhibit 99.1）</a>（2026-12-02）</li><li><a href=\"https://stockanalysis.com/stocks/snow/transcripts/743003-q3-2027/\" target=\"_blank\" rel=\"noopener\">第三季逐字稿</a></li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -18787,6 +18793,7 @@
     ],
     "市場定位與產業位置": [
      "本專案：產業地位資料",
+     "外部・未經本專案檢核：第三季逐字稿",
      "本專案：研究檔 第 4.2 節",
      "本專案：研究檔 第 4.3 節",
      "本專案：研究檔 第 5 節；模型說明"
@@ -19186,7 +19193,7 @@
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Concentrix（CNXC）</td><td>客服中心與客戶體驗外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">0.18 倍</span></td></tr><tr><td>TTEC（TTEC）</td><td>客服中心外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">0.09 倍</span></td></tr><tr><td>Genpact（G）</td><td>數位營運與後台流程外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">1.36 倍</span></td></tr><tr><td>ExlService（EXLS）</td><td>數據分析與流程外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">2.93 倍</span></td></tr><tr><td>Teleperformance 自身</td><td>—</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">0.37 倍</span></td></tr></tbody></table></div><ul><li>同業另有 Concentrix、Firstsource、Transcosmos 等；市占本專案未建立。</li><li>同業 P/S 分成兩群：純客服中心（CNXC、TTEC）遠低於數位營運與分析（G、EXLS），市場對「被 AI 直接替代」的業務給了更低的倍數<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 同業選擇\" aria-label=\"出處\">ⓘ</sup>。</li><li>另一股競爭力量是客戶自己導入 AI 客服代理，或由 AI 平台商直接承接，跳過外包商<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露：前十大客戶占 FY2025 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">31%</span>。</li><li>具名客戶：本專案未建立；公司未在本專案查閱的新聞稿中列出個別客戶占比<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：TP FY2025 年度業績新聞稿，2026-02-26\" aria-label=\"出處\">ⓘ</sup>。</li><li>未找到：個別客戶名稱與占營收比例（查過年度業績新聞稿、2026 上半年報告；未揭露）。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>Moulay Elalamy</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">15.32%</span></td></tr><tr><td>2</td><td>Fidelity International</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">10.32%</span></td></tr><tr><td>3</td><td>Pzena Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">9.46%</span></td></tr><tr><td>4</td><td>BlackRock</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">8.27%</span></td></tr><tr><td>5</td><td>Norges Bank Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">5.12%</span></td></tr><tr><td>6</td><td>Morgan Stanley</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">5.02%</span></td></tr><tr><td>7</td><td>Goldman Sachs Group</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">4.47%</span></td></tr><tr><td>8</td><td>Bertelsmann</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">3.96%</span></td></tr><tr><td>9</td><td>Saham Group</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">3.96%</span></td></tr><tr><td>10</td><td>State Street Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">3.46%</span></td></tr></tbody></table></div><ul><li>口徑：持股資料庫彙整（非公司年報）；頁面未標個別資料基準日。Moulay Elalamy 與 Saham Group 可能有部分重疊（Saham 為其集團，Majorel 交易對價的一部分為 TP 股票），本檔未核對；另一資料庫（MarketScreener）未標日期的清單差異很大。未取得公司年報（URD）股東結構表，官方口徑未找到。</li></ul>",
-    "近期重大事件": "<ul><li>2026-12-07｜TP ICAP Midcap 維持「持有」、目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">62</span> 歐元（11-06 由 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">65</span> 下調），論點是 AI 讓可計費工時下降、公司在「自己為自己的通縮買單」；估計信任與安全營收由 2024 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">10.6 億</span>降到 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">5.7 億</span>歐元｜賣方對侵蝕速度的看法</li><li>2026-11-05｜第三季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">2,532</span> 百萬歐元、同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">1.2%</span>（扣除信任與安全 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">2.0%</span>）；全年指引下修為同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">1.5%</span>～−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">2.5%</span>，2028 目標將於 2027 上半年更新；公告後股價大跌近兩成｜指引一年內下修</li><li>2026-09-24｜Benoit Gabelle 由代理財務長轉正｜新管理團隊成形<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：TP 公告\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-30｜2026 上半年業績：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">4,883</span> 百萬歐元（同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">1.7%</span>）、經常性 EBITA 率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">13.6%</span>、淨自由現金流 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">243</span> 百萬歐元｜營收轉負但利益率守住</li></ul>",
+    "近期重大事件": "<ul><li>2026-12-07｜TP ICAP Midcap 維持「持有」、目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">62</span> 歐元（11-06 由 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">65</span> 下調），論點是 AI 讓可計費工時下降、公司在「自己為自己的通縮買單」；估計信任與安全營收由 2024 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">10.6 億</span>降到 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">5.7 億</span>歐元｜賣方對侵蝕速度的看法</li><li>2026-11-05｜第三季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">2,532</span> 百萬歐元、同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">1.2%</span>（扣除信任與安全 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">2.0%</span>）；全年指引下修為同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">1.5%</span>～−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">2.5%</span>，2028 目標將於 2027 上半年更新；隔天股價跌約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)；外部新聞：Option Finance\">16%</span>｜指引一年內下修</li><li>2026-09-24｜Benoit Gabelle 由代理財務長轉正｜新管理團隊成形<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：TP 公告\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-30｜2026 上半年業績：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">4,883</span> 百萬歐元（同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">1.7%</span>）、經常性 EBITA 率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">13.6%</span>、淨自由現金流 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)、(6)\">243</span> 百萬歐元｜營收轉負但利益率守住</li></ul>",
     "需要觀察的事項": "<ul><li>經常性 EBITA 率｜模型最承重的假設是被替代工時的成本能一起消失（成本彈性基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 合理性關卡；Teleperformance個股模型 v0.2 In 頁 cs、模型說明!A22\">0.85</span>，區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 合理性關卡；Teleperformance個股模型 v0.2 In 頁 cs、模型說明!A22\">0.65</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 合理性關卡；Teleperformance個股模型 v0.2 In 頁 cs、模型說明!A22\">1.0</span>；2026 年利益率持平含效率計畫節省，與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 合理性關卡；Teleperformance個股模型 v0.2 In 頁 cs、模型說明!A22\">0.67</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 合理性關卡；Teleperformance個股模型 v0.2 In 頁 cs、模型說明!A22\">0.95</span> 都相容）；跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 合理性關卡；Teleperformance個股模型 v0.2 In 頁 cs、模型說明!A22\">13%</span> 代表成本留在公司，模型需重估｜2027-02-25 年度業績</li><li>Core 扣除信任與安全的同口徑成長｜轉負代表 AI 侵蝕擴散到一般客服量；2026 第三季 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明!A22\">2.9%</span>｜同上</li><li>2027 指引與 2028 目標｜同口徑是否回正、2028 目標（同口徑 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">4%</span>～+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">6%</span>、EBITA 率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">15.5%</span>）下修幅度｜2027 上半年</li><li>Specialized 口譯量｜機器口譯替代 LanguageLine 的速度，前九月同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔；模型資料檔\">3.6%</span>｜每季營收公告</li><li>AI 淨效果情境｜基準情境 FY2032 淨效果 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Teleperformance個股模型 v0.2 模型說明!A3、A10\">2.0</span> 十億歐元（新服務 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Teleperformance個股模型 v0.2 模型說明!A3、A10\">0.6</span>、定價侵蝕 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Teleperformance個股模型 v0.2 模型說明!A3、A10\">2.5</span>、推論成本 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Teleperformance個股模型 v0.2 模型說明!A3、A10\">0.07</span>）；樂觀／保守為 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Teleperformance個股模型 v0.2 模型說明!A3、A10\">0.1</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Teleperformance個股模型 v0.2 模型說明!A3、A10\">5.7</span>｜每半年更新</li><li>槓桿｜淨債務含租賃約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">40 億</span>歐元，高於股權市值｜2026 年度業績</li></ul>",
     "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；Teleperformance個股模型 v0.2（模型說明）；模型資料檔；模型資料檔</li><li><a href=\"https://news.bloomberglaw.com/artificial-intelligence/teleperformance-replaces-ceos-with-mckinsey-ai-consultant-2\" target=\"_blank\" rel=\"noopener\">Teleperformance Replaces CEOs With McKinsey AI Consultant（Bloomberg Law）</a>（2026-02-27）</li><li><a href=\"https://www.abcbourse.com/marches/tp-teleperformance-charge-jorge-amar-de-relancer-le-groupe-grace-a-l-ia_690374\" target=\"_blank\" rel=\"noopener\">TP : Teleperformance charge Jorge Amar de relancer le groupe grâce à l'IA（ABC Bourse）</a>（2026-02）</li><li><a href=\"https://www.businesswire.com/news/home/20260521438821/en/TP-Combined-Shareholders-Meeting-of-May-21-2026\" target=\"_blank\" rel=\"noopener\">TP Combined Shareholders Meeting of May 21 2026（Business Wire）</a>（2026-05-21）</li><li><a href=\"https://webdisclosure.com/article/teleperformance-epa-rcf-benoit-gabelle-appointed-as-tps-group-chief-financial-officer-TaF3K77mPsD\" target=\"_blank\" rel=\"noopener\">Benoit Gabelle appointed as TP's Group Chief Financial Officer（Webdisclosure）</a>（2026-09-24）</li><li><a href=\"https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-07-teleperformance-finance-sa-propre-deflation-selon-tp-icap-midcap.html\" target=\"_blank\" rel=\"noopener\">Teleperformance finance sa propre déflation selon TP ICAP Midcap（Option Finance）</a>（2026-12-07）</li><li><a href=\"https://www.morningstar.com/news/business-wire/20261105230586/tp-q3-2026-revenue\" target=\"_blank\" rel=\"noopener\">TP: Q3 2026 Revenue（Morningstar／Business Wire）</a>（2026-11-05）</li><li><a href=\"https://simplywall.st/stocks/fr/commercial-services/epa-tep/teleperformance-shares/ownership\" target=\"_blank\" rel=\"noopener\">Teleperformance 持股（Simply Wall St）</a>（2026-12-18）</li></ol>"
    },
@@ -19693,7 +19700,7 @@
       "cell": "L!D25"
      },
      "2030": {
-      "value": 0.386553752684349,
+      "value": 0.38655375268435,
       "cell": "L!H25"
      },
      "2032": {
@@ -20015,7 +20022,7 @@
     },
     "sens2030": {
      "lo": {
-      "value": 0.0514139400181925,
+      "value": 0.0514139400181926,
       "cell": "Sens!L46",
       "input": "U_w32",
       "label": "代理工作負載乘數 — 2032"
@@ -20091,7 +20098,7 @@
     },
     "infr": {
      "2026": {
-      "value": 0.00273869781612278,
+      "value": 0.00273869781612279,
       "cell": "P!D32"
      },
      "2030": {
@@ -20295,7 +20302,7 @@
       "cell": "次產業!H22"
      },
      "2032": {
-      "value": 0.892895002135474,
+      "value": 0.892895002135475,
       "cell": "次產業!J22"
      }
     },
@@ -20447,7 +20454,7 @@
       "cell": "次產業!H41"
      },
      "2032": {
-      "value": 285.177901555384,
+      "value": 285.177901555385,
       "cell": "次產業!J41"
      }
     },
@@ -20575,7 +20582,7 @@
       "cell": "次產業!D56"
      },
      "2030": {
-      "value": 14.6055362444444,
+      "value": 14.6055362444445,
       "cell": "次產業!H56"
      },
      "2032": {
@@ -20644,7 +20651,7 @@
   "totals": {
    "incr": {
     "2026": 35.49022073902772,
-    "2030": 221.5045219470982,
+    "2030": 221.5045219470983,
     "2032": 358.1443240241648
    },
    "eros": {

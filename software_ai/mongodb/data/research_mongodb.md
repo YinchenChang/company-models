@@ -59,7 +59,7 @@ MongoDB 提供文件型資料庫：雲端託管服務 Atlas 依消耗量計價�
 | 有 AI 用例之客戶 | 約 40% 的 Atlas ARR | 同上 | 同上 | Interested-party |
 | AI 營收金額、AI 專屬毛利率 | 未找到（未揭露） | | | |
 | 產品 | MongoDB 9.0 與 Atlas Infinite（2026-09-29 發布）；Voyage AI 嵌入模型（2025-02-17 收購，公允價值 160.9M 美元） | | Investor Day；10-K | Verified／Interested-party |
-| 收購 | Firebolt（2026-11-17 公告；價格未揭露；未交割；不入模型） | | 8-K 2026-11-17 | Verified |
+| 收購 | Firebolt（2026-11-17 公告；已於 2026-11-16 交割，淨付現約 164M 美元，模型已從現金扣除） | | 8-K 2026-11-17 | Verified |
 | 推論成本 | MongoDB 主要提供儲存與檢索，嵌入與重排序呼叫量未揭露；Tokenomics 無嵌入／重排序任務價格，本模型以任務 2「推理聊天」市場價作上界代理 | | Tokenomics v22.0 | Assumed |
 
 ## 6. 毛利率、營業利益率、員工、SBC
