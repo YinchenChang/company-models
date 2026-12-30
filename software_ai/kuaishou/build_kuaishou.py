@@ -725,7 +725,7 @@ for s in "ABC":
     for j in range(3, 10):
         c = CL[j]; p = CL[j - 1]
         put(DC, f"{c}{rows['oi']}", f"=PL!{c}{R['ebit']}", None, None, "#,##0.0")
-        put(DC, f"{c}{rows['nopat']}", f"=({c}{rows['oi']}-{LINT})*(1-{I('tax')})", None, None, "#,##0.0")
+        put(DC, f"{c}{rows['nopat']}", f"=({c}{rows['oi']}-{LINT})-MAX(0,{c}{rows['oi']}-{LINT})*{I('tax')}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['da']}", f"=PL!{c}{R['da']}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['cx']}", f"=PL!{c}{R['capex']}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['wc']}", f"=(PL!{c}{R['rev']}-PL!{p}{R['rev']})*{I('wc_k')}", None, None, "#,##0.0")

@@ -205,7 +205,7 @@ def write_detail(ws, r0, paths, years, frac0, conv_from=None, title=None, fmt="#
         row("drev", "營收增量", lambda y: f"={col[y]}{D['rev']}-{prev(y)}")
         row("ebit", "營業利益 EBIT", lambda y: p["ebit"][y] if str(p["ebit"][y]).startswith("=") else "=" + p["ebit"][y], nt=p.get("ebit_note", ""))
         row("tax", "稅率", lambda y: p["tax"][y] if str(p["tax"][y]).startswith("=") else "=" + p["tax"][y], "0.0%")
-        row("nopat", "NOPAT＝EBIT ×（1 − 稅率）", lambda y: f"={col[y]}{D['ebit']}*(1-{col[y]}{D['tax']})", nt="股權報酬視為費用、不加回")
+        row("nopat", "NOPAT＝EBIT ×（1 − 稅率）", lambda y: f"={col[y]}{D['ebit']}-MAX(0,{col[y]}{D['ebit']})*{col[y]}{D['tax']}", nt="股權報酬視為費用、不加回")   # 虧損年不認列稅盾（個股DCF標準規格 v1.1；2026-12-30 起）
         cv = lambda a, b: (lambda y: f"={a}+({b}-{a})*{min(k_(y), nconv)}/{nconv}" if k_(y) > 0 else f"={a}")
         # v2 (1)：模型自己的逐年金額列（da／cx）；給到的年度＝金額 ÷ 營收，之後由最後一個給定年度的比例線性收斂到穩態
         def given(key):

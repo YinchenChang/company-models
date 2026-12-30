@@ -825,7 +825,7 @@ def vsmc_block(bl, pre, s_, title, tax="tax", eq="vda_eq", le="vda_life", bd="vd
     dep = lambda y: "vsmc_tot*fx*(" + "+".join(f"{sh[v]}*(({eq}/{le})*({y - v}<{le})+({bd}/{lb})*({y - v}<{lb}))" for v in (2027, 2028, 2029) if v <= y) + ")"
     row("dep", "建廠折舊（三批進廠瀑布）", lambda y: "=" + dep(y), nt="各批＝總投資 × 匯率 × 產能增量占比；設備與廠房各自年限屆滿後停止")
     row("ebit", "VSMC 營業利益（現金毛利 − 建廠折舊）", lambda y: f"={L('cgp', y)}-{L('dep', y)}")
-    row("nopat", "NOPAT＝EBIT ×（1 − 稅率）", lambda y: f"={L('ebit', y)}*(1-{tax})")
+    row("nopat", "NOPAT＝EBIT ×（1 − 稅率）", lambda y: f"={L('ebit', y)}-MAX(0,{L('ebit', y)})*{tax}")
     row("cx", "− 資本支出", lambda y: f"=vsmc_rem*vsmc_sp{y - 2000}" if y <= 2029 else f"=vsmc_mcx*{L('rev', y)}", nt="FY2027–29 建廠剩餘支出；FY2030 起維持性")
     row("dwc", "− 營運資金增加", lambda y: f"=fc_wc*({L('rev', y)}-" + (f"{pre}D{bl['vrev']})" if y == 2027 else f"{L('rev', y - 1)})"))
     row("fcff", "VSMC FCFF", lambda y: f"={L('nopat', y)}+{L('dep', y)}-{L('cx', y)}-{L('dwc', y)}")

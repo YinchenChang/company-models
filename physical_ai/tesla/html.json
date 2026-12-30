@@ -1086,14 +1086,14 @@
        "series": 1
       },
       {
-       "label": "@Sens!A7",
-       "value": "@Sens!D7",
-       "series": 0
-      },
-      {
        "label": "@Sens!A12",
        "value": "@Sens!D12",
        "series": 1
+      },
+      {
+       "label": "@Sens!A7",
+       "value": "@Sens!D7",
+       "series": 0
       },
       {
        "label": "@Sens!A24",
