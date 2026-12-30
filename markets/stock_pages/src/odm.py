@@ -12,7 +12,7 @@ def _gapdn(m):
 
 
 def _why_quanta(m):
-    t = "AI 伺服器已占營收近七成，現價仍" + ("低於保守情境的現金流價值" if m.px < m.dcfS[2] else m.pos()[0]) + "。"
+    t = "AI 伺服器已占營收六成多，現價仍" + ("低於保守情境的現金流價值" if m.px < m.dcfS[2] else m.pos()[0]) + "。"
     if m.dn_b:
         x = _gapdn(m)
         vol = any(a.startswith("量：") and r_ == m.dn_b[0] for a, v, r_ in m.flips)

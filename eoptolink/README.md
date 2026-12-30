@@ -29,7 +29,7 @@
 - **`fc_nonop`：** 2026 年前三季財務費用 7.97 億元（匯兌損失）已含在 FY2026 費用裡並帶到 FY2027 起，DCF 要加回；前版用 FY2025 的淨收益再扣一次。
 - **`phi`：**（FY2026 營業費用扣匯兌損失）÷（FY2025 費用扣匯兌收益）− 1，除以營收年增。
 - **美國限制（未定案）：** 可插拔份額再乘 0.95／0.61／0.59，只進保守情境。範圍、生效日、泰國產能是否豁免都未定，係數沒有實證（https://certifiedstrategic.com/insights/us-chinese-optical-transceiver-ban-australia-ai-data-centres ；9 月定案的規則沒有點名光模組，https://www.scmp.com/tech/big-tech/article/3367219/chinese-optical-transceiver-makers-dodge-us-ban-now-fcc-updates-rules ）。
-- **出口管制法案：** 國會 12-21 通過、等總統簽署；報導列出的內容是 AI 晶片、晶片設備與執法，沒有提到光模組，不計入模型（https://rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature ）。
+- **出口管制法案：** 國會 12-21 通過，預計 2027-01-01 成為法律；報導列出的內容是 AI 晶片、晶片設備與執法，沒有提到光模組，不計入模型（https://rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature ）。
 
 **兩種估值方法不一致（Val 0.9 節）**
 

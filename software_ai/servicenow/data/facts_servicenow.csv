@@ -264,7 +264,7 @@ In：核心訂閱營收中按席位計價的占比（seat_sh）,0.65,%,見項目
 In：情境 A：每年被 AI 代理取代的席位占比（repl_A）,0.008,%,見項目,席位被取代率 × 席位占比 ＝ 核心訂閱營收年侵蝕,情境設定：取代慢,2026-11-28,Assumed,
 In：情境 B：每年被 AI 代理取代的席位占比（repl_B）,0.02,%,見項目,公司說法『AI 讓軟體更有價值』為 Interested-party，不作依據,情境設定：基準；證據只有間接（續約率 98%，Verified；客戶席位數與淨留存率未揭露，未找到）,2026-11-28,Assumed,
 In：情境 C：每年被 AI 代理取代的席位占比（repl_C）,0.04,%,見項目,,情境設定：取代快,2026-11-28,Assumed,
-In：FY2026 AI 用量計價營收（Assist pack／代理用量，超出訂閱服務額度部分）（ai_rev_26）,250.0,US$M,見項目,用量計價營收金額未揭露（未找到）；區間下緣／上緣為本專案設定，非公司數字；區間 100.0～600.0,10-K FY2025 Item 1：部分 AI 與資料方案含超出服務額度的用量計價（Verified，無金額）；公司稱 2026 年 AI net new ACV 目標 17 億美元（原 10 億；Interested-party，定義含席位加價與用量，非用量營收）；9M26 起『agentic AI 用量年增逾 13 倍』（Interested-party，基期未載）,2026-11-28,Assumed,
+In：FY2026 AI 用量計價營收（Assist pack／代理用量，超出訂閱服務額度部分）（ai_rev_26）,250.0,US$M,見項目,用量計價營收金額未揭露（未找到）；區間下緣／上緣為本專案設定，非公司數字；區間 100.0～600.0,10-K FY2025 Item 1：部分 AI 與資料方案含超出服務額度的用量計價（Verified，無金額）；公司稱 2026 年底 AI 累計 ACV 目標 17 億美元（原 10 億；Interested-party，定義含席位加價與用量，非用量營收）；9M26 起『agentic AI 用量年增逾 13 倍』（Interested-party，基期未載）,2026-11-28,Assumed,
 In：每計價任務單價（Assist／代理任務；FY2026）（price_0）,0.5,US$,見項目,承重 Assumed 之一；CEO 稱用量可使每使用者營收提高『5 倍』（Interested-party，無基期）；區間 0.25～1.0,公司未揭露 Assist pack 單價與每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy，不同公司、不同任務定義）,2026-11-28,Assumed,
 In：情境 A：FY2027 計價任務數年增（之後線性減速）（tg_A）,0.9,%,見項目,,情境設定：放量；『agentic 用量年增逾 13 倍』（Interested-party，2026 年初至今）為上界參照,2026-11-28,Assumed,
 In：情境 B：FY2027 計價任務數年增（tg_B）,0.6,%,見項目,,情境設定：基準,2026-11-28,Assumed,
@@ -331,7 +331,7 @@ In：共識資料日（c_date）,2026-11-28,日期,見項目,只作對照，不�
 cRPO,13650,US$M,2026-09-30,年增 20.5%（固定匯率）；Q4 指引年增 18.5%,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）｜KPI,2026-11-28,Interested-party,公司自訂指標／非 GAAP 口徑或管理層說法，傾向呈現成長與獲利改善；定義可變更
 RPO,29700,US$M,2026-09-30,剩餘履約義務合計,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3）｜附註,2026-11-28,Verified,
 年約定價值逾 500 萬美元客戶數,680,戶,2026-09-30,公司揭露,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）｜KPI,2026-11-28,Interested-party,公司自訂指標／非 GAAP 口徑或管理層說法，傾向呈現成長與獲利改善；定義可變更
-AI（Now Assist 等）年淨新增 ACV 目標,1700,US$M,FY2026,目標由 10 億調至 15 億（5 月）再調至 17 億；公司目標，非實績,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）｜管理層說明,2026-11-28,Interested-party,公司自訂指標／非 GAAP 口徑或管理層說法，傾向呈現成長與獲利改善；定義可變更
+AI（Now Assist 等）年底累計 ACV 目標,1700,US$M,FY2026,目標由 10 億調至 15 億（5 月）再調至 17 億；公司目標，非實績,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）｜管理層說明,2026-11-28,Interested-party,公司自訂指標／非 GAAP 口徑或管理層說法，傾向呈現成長與獲利改善；定義可變更
 全職員工,29187,人,FY2025 年底,10-K,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm（10-K FY2025）｜Item 1,2026-11-28,Verified,
 股票分割,5 對 1,文字,2025-12-17 生效,FY2025 年報與 2026 年報表均已依分割重編；本模型全部每股數字為分割後,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3）｜附註,2026-11-28,Verified,
 併購：Moveworks（已交割）,2407,US$M,2025-12-15 交割,已入 2026 報表與模型,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3）｜企業合併附註,2026-11-28,Verified,

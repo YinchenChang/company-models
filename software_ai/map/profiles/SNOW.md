@@ -28,13 +28,13 @@ asof: 2026-12-26
 | 合計 | 單一營運與應報導分部 | US$4,683.9M | FY2026 | [本專案：research_snowflake.md 第 2 節、第 3.1 節] |
 
 - 地區別（FY2026）：美國 75.2%、EMEA 16.3%、亞太及日本 5.8%、其他美洲 2.7% [本專案：research_snowflake.md 第 3.3 節；占比由金額換算]。
-- 產品營收年增：FY2026 29.2%；FY2027 Q2 37%，連續三季加速（30%→34%→37%） [本專案：research_snowflake.md 第 3.1 至 3.2 節]。
+- 產品營收年增：FY2026 29.2%；FY2027 Q3 45%，連續四季加速（30%→34%→37%→45%） [本專案：research_snowflake.md 第 3.1 至 3.2 節]。
 - AI 營收只在 FY2026 Q3 揭露過一次：年化 run-rate 約 US$100M，口徑未公開；之後未再給金額，AI 占營收比例與 AI 毛利率本專案未建立 [本專案：research_snowflake.md 第 5 節、第 9 節]。
 - 毛利率（GAAP）：FY2026 產品 71.8%、合併 67.2%；FY2027 Q2 產品 70.9%（去年同期 72.3%） [本專案：research_snowflake.md 第 6 節、第 8 節]。
 
 ## 市場定位與產業位置
 - 在本圖歸在「資料平台、資料庫與可觀測性」次產業 [本專案：產業地位資料]。全球資料倉儲市占：本專案未建立。
-- 規模與黏著度（Q2 FY27）：淨營收留存率 126%；過去 12 個月產品營收逾 US$1M 的客戶 828 家，占產品營收 68%；Forbes Global 2000 客戶 829 家；容量合約客戶占營收 97% [本專案：research_snowflake.md 第 4.2 節]。
+- 規模與黏著度（Q3 FY27）：淨營收留存率 129%；過去 12 個月產品營收逾 US$1M 的客戶 906 家；剩餘履約義務 US$96 億 [外部・未經本專案檢核：第三季逐字稿]。前一季（Q2）：淨營收留存率 126%；過去 12 個月產品營收逾 US$1M 的客戶 828 家，占產品營收 68%；Forbes Global 2000 客戶 829 家；容量合約客戶占營收 97% [本專案：research_snowflake.md 第 4.2 節]。
 - 訂單能見度：RPO（已簽約但尚未認列的營收）US$9,004.3M，年增 30%，低於 Q4 FY26 的 42% [本專案：research_snowflake.md 第 4.2 節]。
 - 對上游依賴：與 AWS 的最低消費承諾累計 US$60 億，至 2031-03；10-Q 點名 Anthropic、OpenAI 對價格與條款有議價力，並造成 AI 產品毛利壓縮 [本專案：research_snowflake.md 第 4.3 節]。
 - 定價權：有，但 AI 部分較弱。管理層稱 AI 工作負載貢獻毛利較低，FY2027 非 GAAP 產品毛利率指引由 75.0% 降到 74.0%，Q3 FY27 再下修到 73.5% [本專案：research_snowflake.md 第 5 節；snowflake/README.md]。
@@ -89,7 +89,7 @@ asof: 2026-12-26
 - 口徑：資料庫彙整的機構與內部人持股，頁面未標明資料日期，已偏舊；2026 年委託書的受益所有權表本次未能取得，故不是最新申報值 [外部・未經本專案檢核：Simply Wall St 持股頁，2026-11 讀取]。
 
 ## 近期重大事件
-- 2026-12-02｜3Q FY27 財報：營收 US$17.4 億（年增 43%）、產品營收 US$16.8 億（年增 45%，連續四季加速）、NRR 129%、RPO US$95.7 億（年增 21%），CoWork 逾 8,500 個客戶帳戶；4Q 產品營收指引 US$17.19–17.24 億（年增 40–41%），FY27 產品營收指引由 US$60.70 億上調至 US$62.32 億（年增 39%）｜AI 資料層消費加速 [外部新聞：公司公告（SEC 8-K）]
+- 2026-12-02｜3Q FY27 財報：營收 US$17.4 億（年增 43%）、產品營收 US$16.8 億（年增 45%，連續四季加速）、NRR 129%、RPO US$95.7 億（年增 21%），CoWork 逾 8,500 個客戶帳戶；4Q 產品營收指引 US$17.19–17.24 億（年增 40–41%），FY27 產品營收指引由 US$60.70 億上調至 US$62.32 億（年增 39%）；另承諾約五年內採購數十億美元的 Azure（法說會）｜AI 資料層消費加速 [外部新聞：公司公告（SEC 8-K）]
 - 2026-12-02｜任命 2017 年起任職的 Brad Floering 為財務長（12-01 生效），接替因個人因素離職的 Brian Robins｜內部晉升，財務紀律延續 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-03｜Expedition 2026 大會發表 CoCo Cloud Agents 與 CoCo Automations：AI 代理自動處理資料管線的例行修復，工程師審核後上線｜是 AI 功能擴大變現的產品路線 [外部新聞：Snowflake 新聞稿]
 - 2026-11-02｜公司宣布 FY2027 Q3 財報定於 2026-12-02 美股收盤後｜研究包寫發布日未找到，此為新資訊 [外部新聞：Snowflake 新聞稿]
@@ -114,3 +114,4 @@ asof: 2026-12-26
 8. [Why Snowflake Stock Rocketed Higher Today](https://www.fool.com/investing/2026/09/03/why-snowflake-stock-rocketed-higher-today/)（2026-09-03）
 9. [Snowflake Q3 FY27 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm)（2026-12-02）
 10. [Snowflake CFO appointment（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/exhibit991-prfinal.htm)（2026-12-02）
+11. [第三季逐字稿](https://stockanalysis.com/stocks/snow/transcripts/743003-q3-2027/)

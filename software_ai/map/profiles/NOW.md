@@ -18,7 +18,7 @@ asof: 2026-11-30
 - AI 加值：Now Assist（Pro Plus 等方案，訂閱加價）、assist pack 與代理用量，超出訂閱額度的部分按用量計價 [本專案：data/research_servicenow.md (5)]。
 - 2025-12 以來已交割 Moveworks、Veza、Armis 三筆併購；債務由併購增至 US$7,600M，現金由 US$10,055M 降至 US$6,961M [本專案：data/research_servicenow.md (1)(8)]。
 - 約 8,700 家客戶，訂閱續約率 98%（FY2025）[本專案：data/research_servicenow.md (1)(4)]。
-- AI 為什麼影響它：公司稱 agentic 用量年增逾 13 倍（2026 年初至今）、AI 年淨新增合約價值目標 US$1.7B（由 US$1B 調至 US$1.5B 再調至 US$1.7B）；AI 營收與每任務價格未揭露 [本專案：data/research_servicenow.md (4)(5)]。
+- AI 為什麼影響它：公司稱 agentic 用量年增逾 13 倍（2026 年初至今）、AI 合約價值年底累計目標 US$1.7B（由 US$1B 調至 US$1.5B 再調至 US$1.7B）；AI 營收與每任務價格未揭露 [本專案：data/research_servicenow.md (4)(5)]。
 
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
@@ -76,12 +76,12 @@ asof: 2026-11-30
 
 ## 近期重大事件
 - 2026-10-28｜Q3 2026 財報：營收 US$4,106M，cRPO US$13,650M（+20.5%）、RPO US$29,700M、ACV 逾 US$5M 客戶 680 家；FY2026 non-GAAP 營業利益率指引 31.5%；財報後股價約下跌 17% [本專案：data/research_servicenow.md (3)(4)(8)]
-- 2026｜AI 年淨新增合約價值目標由 US$1.5B 調至 US$1.7B（公司目標）[本專案：data/research_servicenow.md (4)]
+- 2026｜AI 合約價值年底累計目標由 US$1.5B 調至 US$1.7B（公司目標）[本專案：data/research_servicenow.md (4)]
 
 ## 需要觀察的事項
 - 席位侵蝕與任務計價增量｜模型情境 B 下侵蝕大於增量，兩者差距是承重輸入 [本專案：data/research_servicenow.md (5)(8)]｜公司揭露席位數、淨營收留存率或 AI 營收時
 - 訂閱毛利率｜Q3 74%（去年同期 80%），併購攤銷與 AI 推論成本拆分分不出來 [本專案：data/research_servicenow.md (5)]｜Q4 2026 財報（約 2027-01）
-- AI 年淨新增合約價值｜目標 US$1.7B 為目標而非實績 [本專案：data/research_servicenow.md (4)]｜Q4 2026 財報
+- AI 合約價值｜目標 US$1.7B 為目標而非實績 [本專案：data/research_servicenow.md (4)]｜Q4 2026 財報
 - 併購與債務｜債務 US$7,600M、現金 US$6,961M；Armis 與 Moveworks 的貢獻未拆分 [本專案：data/research_servicenow.md (8)]｜Q4 2026 財報
 - 倍數壓縮｜財報後股價約 −17%，FY2026、FY2027 共識（Q3 後）未找到 [本專案：data/research_servicenow.md (7)(8)]｜共識更新後
 - AI 用量營收起算｜模型以 FY2026 AI 用量營收 US$250M（區間 100–600）作 Assumed [本專案：data/research_servicenow.md (5)]｜公司揭露 AI 營收時

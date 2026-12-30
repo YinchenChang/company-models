@@ -17,14 +17,14 @@
   "page": "Lam Research",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 143.918919014827,
+  "value": 136.854979197241,
   "source": "Val!B128"
  },
  {
   "page": "Lam Research",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.196208228967038,
+  "value": -0.23566055903813,
   "source": "Val!B131"
  },
  {
@@ -38,21 +38,21 @@
   "page": "Lam Research",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 96.9817387835735,
+  "value": 92.5157073687707,
   "source": "Val!B114"
  },
  {
   "page": "Lam Research",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 190.856099246081,
+  "value": 181.194251025712,
   "source": "Val!B158"
  },
  {
   "page": "Lam Research",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 202.973707989746,
+  "value": 192.698421179058,
   "source": "Val!B124"
  },
  {
@@ -101,14 +101,14 @@
   "page": "Lam Research",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 132.465598668719,
+  "value": 125.133487709405,
   "source": "Val!B111"
  },
  {
   "page": "Lam Research",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 91.4123997821494,
+  "value": 86.8796035281322,
   "source": "Val!C111"
  },
  {
@@ -150,35 +150,35 @@
   "page": "Lam Research",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 10.5763211606076,
+  "value": 10.0409083014571,
   "source": "Val!B123"
  },
  {
   "page": "Lam Research",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 136.83449913617,
+  "value": 130.174775949261,
   "source": "Coord!C11"
  },
  {
   "page": "Lam Research",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0492250770583356,
+  "value": -0.0488122776910611,
   "source": "Coord!D11"
  },
  {
   "page": "Lam Research",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.235774940834992,
+  "value": -0.272969708080589,
   "source": "Coord!C14"
  },
  {
   "page": "Lam Research",
   "fig": "對帳",
   "label": "另一側讀數投資建議",
-  "value": "中立",
+  "value": "放空",
   "source": "Coord!C15"
  },
  {
@@ -227,21 +227,21 @@
   "page": "Lam Research",
   "fig": "表1",
   "label": "系統營收（情境 B） FY2027",
-  "value": 24.4976043032489,
+  "value": 23.637322138628,
   "source": "PL!E16"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "系統營收（情境 B） FY2028",
-  "value": 25.6080718385176,
+  "value": 23.8667229534984,
   "source": "PL!F16"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "系統營收（情境 B） FY2029",
-  "value": 25.7875647218495,
+  "value": 24.0340103207637,
   "source": "PL!G16"
  },
  {
@@ -262,21 +262,21 @@
   "page": "Lam Research",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 34.9655091532489,
+  "value": 34.105226988628,
   "source": "PL!E15"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 36.9275305095176,
+  "value": 35.1861816244984,
   "source": "PL!F15"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 37.7861909131095,
+  "value": 36.0326365120237,
   "source": "PL!G15"
  },
  {
@@ -297,21 +297,21 @@
   "page": "Lam Research",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 9.54740632257507,
+  "value": 9.24757663297881,
   "source": "PL!E22"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 10.3897955803839,
+  "value": 9.77100066801884,
   "source": "PL!F22"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 10.8588844274329,
+  "value": 10.2247920690975,
   "source": "PL!G22"
  },
  {
@@ -332,21 +332,21 @@
   "page": "Lam Research",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.526049444849428,
+  "value": 0.52474785248132,
   "source": "PL!E18"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.528901976280768,
+  "value": 0.526378158052629,
   "source": "PL!F18"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.530102984250865,
+  "value": 0.527620196974165,
   "source": "PL!G18"
  },
  {
@@ -367,182 +367,196 @@
   "page": "Lam Research",
   "fig": "表1",
   "label": "系統 ÷ 營收 FY2027（基準）",
-  "value": 0.7006219813896989,
+  "value": 0.6930703656219499,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "系統 ÷ 營收 FY2028（基準）",
-  "value": 0.6934683008905089,
+  "value": 0.6782981798991561,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "系統 ÷ 營收 FY2029（基準）",
-  "value": 0.6824600230583917,
+  "value": 0.6670067096739871,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "系統營收 FY2028 ÷ FY2026 − 1（基準）",
-  "value": 0.720338079511911,
+  "value": 0.603355090105101,
   "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "現價 ÷ FY2027 每股盈餘（基準）",
-  "value": 18.753784740116487,
+  "value": 19.361829602089472,
   "source": "本頁計算：In!E124 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Lam Research",
   "fig": "表1",
   "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
-  "value": 0.8037839549277606,
+  "value": 0.6963542826421596,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "營運單項：晶圓前段設備市場 ＋15%（相對基準）",
-  "value": 0.12481553549461,
+  "value": 0.122951272338254,
   "source": "Sens!C635"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "營運單項：晶圓前段設備市場 ＋15% 的目標價",
-  "value": 161.88223595946803,
+  "value": 153.68147301536706,
   "source": "本頁計算：Val!B128 ×（1 ＋ Sens!C635）"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
-  "label": "營運單項：中國管制法案三情境全面執行（相對基準）",
-  "value": -0.0979298139456495,
+  "label": "營運單項：都不折損（相對基準）",
+  "value": 0.0690164500508392,
   "source": "Sens!C638"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
-  "label": "營運單項：中國管制法案三情境全面執行 的目標價",
-  "value": 129.824966052446,
+  "label": "營運單項：都不折損 的目標價",
+  "value": 146.300224033216,
   "source": "本頁計算：Val!B128 ×（1 ＋ Sens!C638）"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "營運單項：晶圓前段設備市場 −15%（相對基準）",
-  "value": -0.123585705668576,
+  "value": -0.121760266677334,
   "source": "Sens!B635"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "營運單項：晶圓前段設備市場 −15% 的目標價",
-  "value": 126.13259784932097,
+  "value": 120.19148043406393,
   "source": "本頁計算：Val!B128 ×（1 ＋ Sens!B635）"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
+  "label": "營運單項：出口管制法案：三情境都折損四成（相對基準）",
+  "value": -0.0513683403119959,
+  "source": "Sens!B638"
+ },
+ {
+  "page": "Lam Research",
+  "fig": "圖1",
+  "label": "營運單項：出口管制法案：三情境都折損四成 的目標價",
+  "value": 129.824966052446,
+  "source": "本頁計算：Val!B128 ×（1 ＋ Sens!B638）"
+ },
+ {
+  "page": "Lam Research",
+  "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 148.073213184297,
+  "value": 140.799327770425,
   "source": "Sens!C586"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 140.395114343227,
+  "value": 133.509213054782,
   "source": "Sens!E586"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 149.97772338665976,
+  "value": 142.60706427391435,
   "source": "本頁計算：In!E170 × Val!B114 ＋（1 − 權重）× Val!B124"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.19620822896703893,
+  "value": -0.23566055903813088,
   "source": "本頁計算：目標價 ÷ In!E124 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.2357749408349913,
+  "value": -0.2729697080805913,
   "source": "本頁計算：目標價 ÷ In!E124 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "營運單項：晶圓前段設備市場 ＋15% 上檔",
-  "value": -0.09588252863939895,
+  "value": -0.1416840522735593,
   "source": "本頁計算：目標價 ÷ In!E124 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
-  "label": "營運單項：中國管制法案三情境全面執行 上檔",
-  "value": -0.27492340755534084,
+  "label": "營運單項：都不折損 上檔",
+  "value": -0.18290856418909973,
   "source": "本頁計算：目標價 ÷ In!E124 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "營運單項：晶圓前段設備市場 −15% 上檔",
-  "value": -0.29554540220074177,
+  "value": -0.32872673320165247,
+  "source": "本頁計算：目標價 ÷ In!E124 − 1"
+ },
+ {
+  "page": "Lam Research",
+  "fig": "圖1",
+  "label": "營運單項：出口管制法案：三情境都折損四成 上檔",
+  "value": -0.27492340755534084,
   "source": "本頁計算：目標價 ÷ In!E124 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.17300636300856698,
+  "value": -0.2136312459574491,
   "source": "本頁計算：目標價 ÷ In!E124 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.21588879089140822,
-  "source": "本頁計算：目標價 ÷ In!E124 − 1"
- },
- {
-  "page": "Lam Research",
-  "fig": "圖1",
-  "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.1623696125452745,
+  "value": -0.2543467700763903,
   "source": "本頁計算：目標價 ÷ In!E124 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 2.5294103269528896,
+  "value": 2.659968984214634,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Lam Research",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 143.955621525119,
+  "value": 135.721603173102,
   "source": "Val!B105"
  },
  {
   "page": "Lam Research",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 98.1321028943527,
+  "value": 93.0226663951047,
   "source": "Val!C105"
  },
  {
@@ -556,14 +570,14 @@
   "page": "Lam Research",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.597535340899783,
+  "value": 0.596440887340168,
   "source": "Val!B112"
  },
  {
   "page": "Lam Research",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.536211300980938,
+  "value": 0.535588911717531,
   "source": "Val!C112"
  },
  {
@@ -577,14 +591,14 @@
   "page": "Lam Research",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.2601753898394573,
+  "value": -0.30112546432403575,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.4894588201590291,
+  "value": -0.5147746323794689,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
@@ -598,7 +612,7 @@
   "page": "Lam Research",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.45835388350385287,
+  "value": -0.4832968119594463,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -612,7 +626,7 @@
   "page": "Lam Research",
   "fig": "表3",
   "label": "同業前瞻本益比 118",
-  "value": 14.74986559566293,
+  "value": 14.7498655956629,
   "source": "Val!C118"
  },
  {
@@ -626,7 +640,7 @@
   "page": "Lam Research",
   "fig": "表3",
   "label": "同業前瞻本益比 119",
-  "value": 21.65183963081013,
+  "value": 21.6518396308101,
   "source": "Val!C119"
  },
  {
@@ -640,7 +654,7 @@
   "page": "Lam Research",
   "fig": "表3",
   "label": "同業前瞻本益比 120",
-  "value": 22.39236545924926,
+  "value": 22.3923654592493,
   "source": "Val!C120"
  },
  {
@@ -654,7 +668,7 @@
   "page": "Lam Research",
   "fig": "表3",
   "label": "同業前瞻本益比 121",
-  "value": 16.73082763268745,
+  "value": 16.7308276326875,
   "source": "Val!C121"
  },
  {
@@ -696,259 +710,259 @@
   "page": "Lam Research",
   "fig": "圖3",
   "label": "晶圓前段設備市場 −15%／＋15% 低案",
-  "value": -0.123585705668576,
+  "value": -0.121760266677334,
   "source": "Sens!B635"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "晶圓前段設備市場 −15%／＋15% 高案",
-  "value": 0.12481553549461,
+  "value": 0.122951272338254,
   "source": "Sens!C635"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "份額漂移每年 −2%／＋2% 低案",
-  "value": -0.0372220248762367,
+  "value": -0.0366354718900507,
   "source": "Sens!B636"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "份額漂移每年 −2%／＋2% 高案",
-  "value": 0.0385799215485489,
+  "value": 0.0379663961201109,
   "source": "Sens!C636"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "上半年占日曆年比例 45%／55% 低案",
-  "value": -0.00315238927379147,
+  "value": -0.00318561755246516,
   "source": "Sens!B637"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "上半年占日曆年比例 45%／55% 高案",
-  "value": 0.00316302649745515,
+  "value": 0.00319613168634225,
   "source": "Sens!C637"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
-  "label": "中國管制法案完全沒有執行／中國管制法案三情境全面執行 低案",
-  "value": 0.0165461569242586,
+  "label": "出口管制法案：三情境都折損四成／都不折損 低案",
+  "value": -0.0513683403119959,
   "source": "Sens!B638"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
-  "label": "中國管制法案完全沒有執行／中國管制法案三情境全面執行 高案",
-  "value": -0.0979298139456495,
+  "label": "出口管制法案：三情境都折損四成／都不折損 高案",
+  "value": 0.0690164500508392,
   "source": "Sens!C638"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
-  "label": "中國管制法案：保守情境折損 60%／20% 低案",
-  "value": -0.00821831352086633,
+  "label": "出口管制法案：樂觀與基準折損三成／不折損 低案",
+  "value": -0.0257159273872216,
   "source": "Sens!B639"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
-  "label": "中國管制法案：保守情境折損 60%／20% 高案",
-  "value": 0.00825540858637641,
+  "label": "出口管制法案：樂觀與基準折損三成／不折損 高案",
+  "value": 0.0516162426754321,
   "source": "Sens!C639"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "CSBG CY2027 年增 10%／20% 低案",
-  "value": -0.0164719382018202,
+  "value": -0.0172534632575619,
   "source": "Sens!B640"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "CSBG CY2027 年增 10%／20% 高案",
-  "value": 0.0164938142975035,
+  "value": 0.0172774094509429,
   "source": "Sens!C640"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "CSBG CY2028–29 年增 −4／＋4 個百分點 低案",
-  "value": -0.0181965855932894,
+  "value": -0.0190472647121526,
   "source": "Sens!B641"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "CSBG CY2028–29 年增 −4／＋4 個百分點 高案",
-  "value": 0.0187472948788201,
+  "value": 0.0196291747639619,
   "source": "Sens!C641"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "營業費用變動比例 15%／50% 低案",
-  "value": 0.0277324906059906,
+  "value": 0.0260825030277669,
   "source": "Sens!B642"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "營業費用變動比例 15%／50% 高案",
-  "value": -0.0184522642015565,
+  "value": -0.0173544180991179,
   "source": "Sens!C642"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "稅率 13%／19% 低案",
-  "value": 0.0396057220871342,
+  "value": 0.0395203107058164,
   "source": "Sens!B643"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "稅率 13%／19% 高案",
-  "value": -0.028297452886006,
+  "value": -0.0282363674362159,
   "source": "Sens!C643"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "業外收益每年 0／0.2 十億美元 低案",
-  "value": -0.00376760604852877,
+  "value": -0.0039626688389276,
   "source": "Sens!B644"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "業外收益每年 0／0.2 十億美元 高案",
-  "value": 0.00376760604853588,
+  "value": 0.00396266883892782,
   "source": "Sens!C644"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "庫藏股每年 0%／3% 低案",
-  "value": -0.0148164166063831,
+  "value": -0.0147921804815474,
   "source": "Sens!B645"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "庫藏股每年 0%／3% 高案",
-  "value": 0.0154299457374691,
+  "value": 0.0154047011846061,
   "source": "Sens!C645"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "情境權重 低案",
-  "value": -0.317230423727616,
+  "value": -0.281988423587339,
   "source": "Sens!B646"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "情境權重 高案",
-  "value": 0.239590483911338,
+  "value": 0.227925737280474,
   "source": "Sens!C646"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0288655181536035,
+  "value": 0.0288213742482777,
   "source": "Sens!B647"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0244846521619404,
+  "value": -0.0244475295095924,
   "source": "Sens!C647"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0400494079363116,
+  "value": 0.0399644478037124,
   "source": "Sens!B648"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0312395672770339,
+  "value": -0.0311688161484739,
   "source": "Sens!C648"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0401407556209081,
+  "value": 0.0400556074725067,
   "source": "Sens!B649"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0312951207898023,
+  "value": -0.0312242393646301,
   "source": "Sens!C649"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00174550389280403,
+  "value": -0.00174272896019845,
   "source": "Sens!B650"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.00174550389280448,
+  "value": 0.00174272896019834,
   "source": "Sens!C650"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0162522780029779,
+  "value": 0.0162264407783594,
   "source": "Sens!C651"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00487545780511334,
+  "value": 0.00493199575452818,
   "source": "Sens!B652"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00487545780511334,
+  "value": -0.00493199575452841,
   "source": "Sens!C652"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00379524460556535,
+  "value": 0.00357139645629601,
   "source": "Sens!B653"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00331081793618671,
+  "value": -0.00311554186188701,
   "source": "Sens!C653"
  },
  {
@@ -962,119 +976,119 @@
   "page": "Lam Research",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0330640425001467,
+  "value": 0.0327913417063597,
   "source": "Sens!C655"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": 0.130454510227159,
+  "value": 0.129594910140805,
   "source": "Sens!B656"
  },
  {
   "page": "Lam Research",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": -0.130454510227159,
+  "value": -0.129594910140805,
   "source": "Sens!C656"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "份額漂移 −2%／年／+2%／年 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0270231334769963,
+  "value": -0.0266699194924753,
   "source": "Sens!H5"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "份額漂移 −2%／年／+2%／年 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0274607738405177,
+  "value": 0.0271009194468299,
   "source": "Sens!H6"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
-  "label": "出口管制：中國系統營收 −20%（CY2027 起）／−40%（CY2027 起） 前者 FY2028 每股盈餘相對基準",
-  "value": -0.060247240741869,
+  "label": "出口管制：中國系統營收不折損 FY2028 每股盈餘相對基準",
+  "value": 0.0641096715581129,
   "source": "Sens!H7"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
-  "label": "出口管制：中國系統營收 −20%（CY2027 起）／−40%（CY2027 起） 後者 FY2028 每股盈餘相對基準",
-  "value": -0.120192313584075,
+  "label": "出口管制：中國系統營收 −40%（CY2027 起） FY2028 每股盈餘相對基準",
+  "value": -0.0637881317736467,
   "source": "Sens!H8"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "上半年占比 45%／55% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.00801225346499423,
+  "value": -0.00805411298726322,
   "source": "Sens!H9"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "上半年占比 45%／55% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.00801731558926977,
+  "value": 0.00805921402182075,
   "source": "Sens!H10"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "CSBG CY2027 +10%／+20% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0156471960039839,
+  "value": -0.0165685316606896,
   "source": "Sens!H11"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "CSBG CY2027 +10%／+20% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0156665142736983,
+  "value": 0.0165901336333147,
   "source": "Sens!H12"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "CSBG CY2028–29 +8%／+16% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.00679267953021478,
+  "value": -0.00719278742069396,
   "source": "Sens!H13"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "CSBG CY2028–29 +8%／+16% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.00679631753205334,
+  "value": 0.00719685547869631,
   "source": "Sens!H14"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "營業費用變動比例 低（15%）／高（50%） 前者 FY2028 每股盈餘相對基準",
-  "value": 0.0318253732331311,
+  "value": 0.0300071174367822,
   "source": "Sens!H15"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "營業費用變動比例 低（15%）／高（50%） 後者 FY2028 每股盈餘相對基準",
-  "value": -0.0211755303032236,
+  "value": -0.0199657242018918,
   "source": "Sens!H16"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "稅率 13%／19% 前者 FY2028 每股盈餘相對基準",
-  "value": 0.0419161676646704,
+  "value": 0.0419161676646707,
   "source": "Sens!H17"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "稅率 13%／19% 後者 FY2028 每股盈餘相對基準",
-  "value": -0.0299401197604789,
+  "value": -0.0299401197604788,
   "source": "Sens!H18"
  },
  {
@@ -1095,77 +1109,77 @@
   "page": "Lam Research",
   "fig": "圖4",
   "label": "業外收益 0／0.2 前者 FY2028 每股盈餘相對基準",
-  "value": -0.00581981422937128,
+  "value": -0.00619292060814525,
   "source": "Sens!H21"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "業外收益 0／0.2 後者 FY2028 每股盈餘相對基準",
-  "value": 0.00581981422937083,
+  "value": 0.00619292060814503,
   "source": "Sens!H22"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "設備市場情境 B FY2028 每股盈餘相對基準",
-  "value": -0.106248155860987,
+  "value": -0.105592604694385,
   "source": "Sens!H23"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "設備市場情境 C FY2028 每股盈餘相對基準",
-  "value": -0.316712931221035,
+  "value": -0.27290762166171,
   "source": "Sens!H24"
  },
  {
   "page": "Lam Research",
   "fig": "圖4",
   "label": "Wattonomics 錨定（情境 B 為底） FY2028 每股盈餘相對基準",
-  "value": -0.00695114816971898,
+  "value": -0.00685576014918032,
   "source": "Sens!H25"
  },
  {
   "page": "Lam Research",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.062740185937927,
+  "value": 0.0594823069453423,
   "source": "RevDCF!B87"
  },
  {
   "page": "Lam Research",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.734368662500949,
+  "value": 0.768407521374927,
   "source": "RevDCF!B32"
  },
  {
   "page": "Lam Research",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.367406847573722,
+  "value": 0.363895406304358,
   "source": "RevDCF!B31"
  },
  {
   "page": "Lam Research",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 2.03863236176043,
+  "value": 2.15418907170354,
   "source": "RevDCF!B39"
  },
  {
   "page": "Lam Research",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 1.99578560530089,
+  "value": 2.10481393591039,
   "source": "RevDCF!B12"
  },
  {
   "page": "Lam Research",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": 6.17603745922679e-10,
+  "value": -5.98248561800574e-10,
   "source": "RevDCF!B90"
  },
  {
@@ -1186,21 +1200,21 @@
   "page": "Lam Research",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 9.80845979228087,
+  "value": 9.49026297300575,
   "source": "PL!E12"
  },
  {
   "page": "Lam Research",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 11.6249221173835,
+  "value": 10.924552635972,
   "source": "PL!F12"
  },
  {
   "page": "Lam Research",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 13.2978299240924,
+  "value": 12.5130099005713,
   "source": "PL!G12"
  },
  {
@@ -1221,21 +1235,21 @@
   "page": "Lam Research",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 9.54740632257507,
+  "value": 9.24757663297881,
   "source": "PL!E22"
  },
  {
   "page": "Lam Research",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 10.3897955803839,
+  "value": 9.77100066801884,
   "source": "PL!F22"
  },
  {
   "page": "Lam Research",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 10.8588844274329,
+  "value": 10.2247920690975,
   "source": "PL!G22"
  },
  {
@@ -1284,21 +1298,21 @@
   "page": "Lam Research",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2027 增",
-  "value": 0.6575358198915051,
+  "value": 0.6054820543365989,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2028 增",
-  "value": 0.08823226218171754,
+  "value": 0.05660121087003378,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Lam Research",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2029 增",
-  "value": 0.045148996765118854,
+  "value": 0.046442674245632976,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1319,21 +1333,21 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收（情境 A） FY2027",
-  "value": 35.7128149357702,
+  "value": 34.8017159779378,
   "source": "PL!E5"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收（情境 A） FY2028",
-  "value": 40.3794979668975,
+  "value": 38.4258344168045,
   "source": "PL!F5"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收（情境 A） FY2029",
-  "value": 44.4600511519514,
+  "value": 42.3239670626734,
   "source": "PL!G5"
  },
  {
@@ -1396,35 +1410,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 34.9655091532489,
+  "value": 34.105226988628,
   "source": "PL!F141"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 36.9275305095176,
+  "value": 35.1861816244984,
   "source": "PL!G141"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 37.7861909131095,
+  "value": 36.0326365120237,
   "source": "PL!H141"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 38.8757577748803,
+  "value": 37.0909500612944,
   "source": "PL!I141"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收 FY2031",
-  "value": 40.2137652210025,
+  "value": 38.3774676858377,
   "source": "PL!J141"
  },
  {
@@ -1452,35 +1466,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 16.5719224743047,
+  "value": 16.2085823679575,
   "source": "PL!F143"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 17.3964866438654,
+  "value": 16.6649441520897,
   "source": "PL!G143"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 17.7556183465972,
+  "value": 17.0210897380513,
   "source": "PL!H143"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 18.2676025634025,
+  "value": 17.5210156839953,
   "source": "PL!I143"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業成本 FY2031",
-  "value": 18.8963282693854,
+  "value": 18.1287406260664,
   "source": "PL!J143"
  },
  {
@@ -1508,35 +1522,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 18.3935866789442,
+  "value": 17.8966446206705,
   "source": "PL!F144"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 19.5310438656522,
+  "value": 18.5212374724087,
   "source": "PL!G144"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 20.0305725665123,
+  "value": 19.0115467739725,
   "source": "PL!H144"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 20.6081552114778,
+  "value": 19.5699343772991,
   "source": "PL!I144"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利 FY2031",
-  "value": 21.3174369516171,
+  "value": 20.2487270597713,
   "source": "PL!J144"
  },
  {
@@ -1564,35 +1578,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.526049444849428,
+  "value": 0.52474785248132,
   "source": "PL!F145"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.528901976280768,
+  "value": 0.526378158052629,
   "source": "PL!G145"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.530102984250865,
+  "value": 0.527620196974165,
   "source": "PL!H145"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.530102984250865,
+  "value": 0.527620196974165,
   "source": "PL!I145"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.530102984250865,
+  "value": 0.527620196974165,
   "source": "PL!J145"
  },
  {
@@ -1620,35 +1634,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 4.16676018530757,
+  "value": 4.11974220016453,
   "source": "PL!F146"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 4.27399278267291,
+  "value": 4.17882085028632,
   "source": "PL!G146"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 4.32092213185544,
+  "value": 4.22508311743847,
   "source": "PL!H146"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 5.31112037419957,
+  "value": 5.14234415359408,
   "source": "PL!I146"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業費用 FY2031",
-  "value": 6.38885317461416,
+  "value": 6.14095687798133,
   "source": "PL!J146"
  },
  {
@@ -1676,35 +1690,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 14.2268264936366,
+  "value": 13.7769024205059,
   "source": "PL!F147"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 15.2570510829793,
+  "value": 14.3424166221224,
   "source": "PL!G147"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 15.7096504346568,
+  "value": 14.786463656534,
   "source": "PL!H147"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 15.2970348372782,
+  "value": 14.427590223705,
   "source": "PL!I147"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 14.9285837770029,
+  "value": 14.10777018179,
   "source": "PL!J147"
  },
  {
@@ -1732,35 +1746,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.406881719676451,
+  "value": 0.403952814185922,
   "source": "PL!F148"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.413161965408085,
+  "value": 0.407615034083053,
   "source": "PL!G148"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.415751099939701,
+  "value": 0.410363078804958,
   "source": "PL!H148"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.39348518750064,
+  "value": 0.388978718524675,
   "source": "PL!I148"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.371230689167254,
+  "value": 0.367605551707523,
   "source": "PL!J148"
  },
  {
@@ -1844,35 +1858,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 14.3268264936366,
+  "value": 13.8769024205059,
   "source": "PL!F150"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 15.3570510829793,
+  "value": 14.4424166221224,
   "source": "PL!G150"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 15.8096504346568,
+  "value": 14.886463656534,
   "source": "PL!H150"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 15.3970348372782,
+  "value": 14.527590223705,
   "source": "PL!I150"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅前利益 FY2031",
-  "value": 15.0285837770029,
+  "value": 14.20777018179,
   "source": "PL!J150"
  },
  {
@@ -1900,35 +1914,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 2.36392637145004,
+  "value": 2.28968889938348,
   "source": "PL!F151"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 2.53391342869159,
+  "value": 2.38299874265019,
   "source": "PL!G151"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 2.60859232171838,
+  "value": 2.45626650332811,
   "source": "PL!H151"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 2.54051074815091,
+  "value": 2.39705238691133,
   "source": "PL!I151"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "所得稅 FY2031",
-  "value": 2.47971632320548,
+  "value": 2.34428207999535,
   "source": "PL!J151"
  },
  {
@@ -1956,35 +1970,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 11.9629001221866,
+  "value": 11.5872135211225,
   "source": "PL!F152"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 12.8231376542877,
+  "value": 12.0594178794722,
   "source": "PL!G152"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 13.2010581129384,
+  "value": 12.4301971532059,
   "source": "PL!H152"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 12.8565240891273,
+  "value": 12.1305378367937,
   "source": "PL!I152"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 12.5488674537974,
+  "value": 11.8634881017947,
   "source": "PL!J152"
  },
  {
@@ -2012,35 +2026,35 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2027",
-  "value": 9.54740632257507,
+  "value": 9.24757663297881,
   "source": "PL!F155"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2028",
-  "value": 10.3897955803839,
+  "value": 9.77100066801884,
   "source": "PL!G155"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2029",
-  "value": 10.8588844274329,
+  "value": 10.2247920690975,
   "source": "PL!H155"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2030",
-  "value": 10.5754787251115,
+  "value": 9.97829926096917,
   "source": "PL!I155"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2031",
-  "value": 10.3224075078046,
+  "value": 9.75863033868113,
   "source": "PL!J155"
  },
  {
@@ -2061,21 +2075,21 @@
   "page": "Lam Research",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 34.9655091532489,
+  "value": 34.105226988628,
   "source": "PL!E15"
  },
  {
   "page": "Lam Research",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 36.9275305095176,
+  "value": 35.1861816244984,
   "source": "PL!F15"
  },
  {
   "page": "Lam Research",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 37.7861909131095,
+  "value": 36.0326365120237,
   "source": "PL!G15"
  },
  {
@@ -2096,21 +2110,21 @@
   "page": "Lam Research",
   "fig": "圖6",
   "label": "系統營收（情境 B） FY2027",
-  "value": 24.4976043032489,
+  "value": 23.637322138628,
   "source": "PL!E16"
  },
  {
   "page": "Lam Research",
   "fig": "圖6",
   "label": "系統營收（情境 B） FY2028",
-  "value": 25.6080718385176,
+  "value": 23.8667229534984,
   "source": "PL!F16"
  },
  {
   "page": "Lam Research",
   "fig": "圖6",
   "label": "系統營收（情境 B） FY2029",
-  "value": 25.7875647218495,
+  "value": 24.0340103207637,
   "source": "PL!G16"
  },
  {
@@ -2152,7 +2166,7 @@
   "page": "Lam Research",
   "fig": "圖6",
   "label": "系統 營收變動 FY2026→FY2028（基準）",
-  "value": 10.722583838517599,
+  "value": 8.981234953498399,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
@@ -2166,21 +2180,21 @@
   "page": "Lam Research",
   "fig": "圖6",
   "label": "營收變動 FY2026→FY2028（基準）",
-  "value": 13.6948405095176,
+  "value": 11.953491624498401,
   "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
  },
  {
   "page": "Lam Research",
   "fig": "圖6",
   "label": "系統 占營收（2028，基準）",
-  "value": 0.6934683008905089,
+  "value": 0.6782981798991561,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Lam Research",
   "fig": "圖6",
   "label": "客戶支援（CSBG） 占營收（2028，基準）",
-  "value": 0.306531699109491,
+  "value": 0.32170182010084375,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
@@ -2201,21 +2215,21 @@
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收（情境 A） FY2027",
-  "value": 35.7128149357702,
+  "value": 34.8017159779378,
   "source": "PL!E5"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收（情境 A） FY2028",
-  "value": 40.3794979668975,
+  "value": 38.4258344168045,
   "source": "PL!F5"
  },
  {
   "page": "Lam Research",
   "fig": "表5",
   "label": "營收（情境 A） FY2029",
-  "value": 44.4600511519514,
+  "value": 42.3239670626734,
   "source": "PL!G5"
  },
  {
@@ -2271,21 +2285,21 @@
   "page": "Lam Research",
   "fig": "圖 8",
   "label": "系統營收（情境 A） FY2027",
-  "value": 25.2449100857702,
+  "value": 24.3338111279378,
   "source": "PL!E6"
  },
  {
   "page": "Lam Research",
   "fig": "圖 8",
   "label": "系統營收（情境 A） FY2028",
-  "value": 28.7303463248975,
+  "value": 26.7766827748045,
   "source": "PL!F6"
  },
  {
   "page": "Lam Research",
   "fig": "圖 8",
   "label": "系統營收（情境 A） FY2029",
-  "value": 31.4130013129114,
+  "value": 29.2769172236334,
   "source": "PL!G6"
  },
  {
@@ -2306,21 +2320,21 @@
   "page": "Lam Research",
   "fig": "圖 8",
   "label": "系統營收（情境 B） FY2027",
-  "value": 24.4976043032489,
+  "value": 23.637322138628,
   "source": "PL!E16"
  },
  {
   "page": "Lam Research",
   "fig": "圖 8",
   "label": "系統營收（情境 B） FY2028",
-  "value": 25.6080718385176,
+  "value": 23.8667229534984,
   "source": "PL!F16"
  },
  {
   "page": "Lam Research",
   "fig": "圖 8",
   "label": "系統營收（情境 B） FY2029",
-  "value": 25.7875647218495,
+  "value": 24.0340103207637,
   "source": "PL!G16"
  },
  {
@@ -2376,21 +2390,21 @@
   "page": "Lam Research",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2027",
-  "value": 0.52715437286345,
+  "value": 0.525804114741277,
   "source": "PL!E8"
  },
  {
   "page": "Lam Research",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2028",
-  "value": 0.533571174420129,
+  "value": 0.530980046439293,
   "source": "PL!F8"
  },
  {
   "page": "Lam Research",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2029",
-  "value": 0.538601100689155,
+  "value": 0.536028502155011,
   "source": "PL!G8"
  },
  {
@@ -2411,21 +2425,21 @@
   "page": "Lam Research",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.526049444849428,
+  "value": 0.52474785248132,
   "source": "PL!E18"
  },
  {
   "page": "Lam Research",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.528901976280768,
+  "value": 0.526378158052629,
   "source": "PL!F18"
  },
  {
   "page": "Lam Research",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.530102984250865,
+  "value": 0.527620196974165,
   "source": "PL!G18"
  },
  {
@@ -2481,7 +2495,7 @@
   "page": "Lam Research",
   "fig": "圖8",
   "label": "情境 C 設定",
-  "value": "情境 C：設備市場 2027 +23%、2028 −13%、2029 +0%（markets/equipment C）；另加出口管制中國系統營收 −40%（CY2027 起）",
+  "value": "情境 C：設備市場 2027 +23%、2028 −13%、2029 +0%（markets/equipment C）；另加出口管制中國系統營收 −40%（CY2027 起；情境 A、B 為 −20%）",
   "source": "PL!A88"
  },
  {
@@ -2516,21 +2530,21 @@
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "系統營收（情境 B） FY2027",
-  "value": 24.4976043032489,
+  "value": 23.637322138628,
   "source": "PL!E16"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "系統營收（情境 B） FY2028",
-  "value": 25.6080718385176,
+  "value": 23.8667229534984,
   "source": "PL!F16"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "系統營收（情境 B） FY2029",
-  "value": 25.7875647218495,
+  "value": 24.0340103207637,
   "source": "PL!G16"
  },
  {
@@ -2551,21 +2565,21 @@
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "EPS（稀釋）（情境 B） FY2027",
-  "value": 9.54740632257507,
+  "value": 9.24757663297881,
   "source": "PL!E22"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "EPS（稀釋）（情境 B） FY2028",
-  "value": 10.3897955803839,
+  "value": 9.77100066801884,
   "source": "PL!F22"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "EPS（稀釋）（情境 B） FY2029",
-  "value": 10.8588844274329,
+  "value": 10.2247920690975,
   "source": "PL!G22"
  },
  {
@@ -2586,34 +2600,34 @@
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "EPS（稀釋）（情境 B） FY2027",
-  "value": 9.54740632257507,
+  "value": 9.24757663297881,
   "source": "PL!E22"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "EPS（稀釋）（情境 B） FY2028",
-  "value": 10.3897955803839,
+  "value": 9.77100066801884,
   "source": "PL!F22"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "EPS（稀釋）（情境 B） FY2029",
-  "value": 10.8588844274329,
+  "value": 10.2247920690975,
   "source": "PL!G22"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
   "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
-  "value": 18.753784740116487,
+  "value": 19.361829602089472,
   "source": "本頁計算：In!E124 ÷ PL 摘要 EPS"
  },
  {
   "page": "Lam Research",
   "fig": "重點觀察",
-  "label": "中國管制法案完全沒有執行／中國管制法案三情境全面執行（高案）的目標價",
+  "label": "出口管制法案：三情境都折損四成／都不折損（低案）的目標價",
   "value": 129.824966052446,
   "source": "本頁計算：Val!B128 ×（1＋Sens 該列）"
  },
@@ -2621,14 +2635,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉科磊 目標價",
-  "value": 129.668280692352,
+  "value": 123.325761385082,
   "source": "Val!D187"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉科磊 相對現價",
-  "value": -0.27579850030859,
+  "value": -0.311221673729422,
   "source": "Val!E187"
  },
  {
@@ -2641,8 +2655,15 @@
  {
   "page": "Lam Research",
   "fig": "重點觀察",
-  "label": "中國管制法案完全沒有執行／中國管制法案三情境全面執行（高案）的目標價",
+  "label": "出口管制法案：三情境都折損四成／都不折損（低案）的目標價",
   "value": 129.824966052446,
+  "source": "本頁計算：Val!B128 ×（1＋Sens 該列）"
+ },
+ {
+  "page": "Lam Research",
+  "fig": "重點觀察",
+  "label": "出口管制法案：三情境都折損四成／都不折損（高案）的目標價",
+  "value": 146.300224033216,
   "source": "本頁計算：Val!B128 ×（1＋Sens 該列）"
  },
  {
@@ -2712,14 +2733,14 @@
   "page": "Lam Research",
   "fig": "表2b",
   "label": "基準：十年中位數 目標價",
-  "value": 143.918919014827,
+  "value": 136.854979197241,
   "source": "Val!C173"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "基準：十年中位數 相對現價",
-  "value": -0.196208228967038,
+  "value": -0.23566055903813,
   "source": "Val!D173"
  },
  {
@@ -2733,14 +2754,14 @@
   "page": "Lam Research",
   "fig": "表2b",
   "label": "近三年平均 目標價",
-  "value": 145.486548896483,
+  "value": 138.343249802237,
   "source": "Val!C174"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "近三年平均 相對現價",
-  "value": -0.187452965881924,
+  "value": -0.227348520054274,
   "source": "Val!D174"
  },
  {
@@ -2754,14 +2775,14 @@
   "page": "Lam Research",
   "fig": "表2b",
   "label": "最近一年 目標價",
-  "value": 153.29006888696,
+  "value": 145.751726479818,
   "source": "Val!C175"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "最近一年 相對現價",
-  "value": -0.143870056863612,
+  "value": -0.185971940587914,
   "source": "Val!D175"
  },
  {
@@ -2775,35 +2796,35 @@
   "page": "Lam Research",
   "fig": "表2b",
   "label": "現況：現價倍數 ÷ 同業中位數 目標價",
-  "value": 135.309826513504,
+  "value": 128.68171109656,
   "source": "Val!C176"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "現況：現價倍數 ÷ 同業中位數 相對現價",
-  "value": -0.244290286253144,
+  "value": -0.281308523091395,
   "source": "Val!D176"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "現況：現價倍數 ÷ 同業中位數 評等",
-  "value": "中立",
+  "value": "放空",
   "source": "Val!E176"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "不做相對倍數調整 目標價",
-  "value": 149.97772338666,
+  "value": 142.607064273915,
   "source": "Val!C177"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "不做相對倍數調整 相對現價",
-  "value": -0.162369612545275,
+  "value": -0.203534979701092,
   "source": "Val!D177"
  },
  {
@@ -2817,14 +2838,14 @@
   "page": "Lam Research",
   "fig": "表2b",
   "label": "只看 DCF 目標價",
-  "value": 96.9817387835735,
+  "value": 92.5157073687707,
   "source": "Val!C178"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "只看 DCF 相對現價",
-  "value": -0.458353883503853,
+  "value": -0.483296811959447,
   "source": "Val!D178"
  },
  {
@@ -2838,14 +2859,14 @@
   "page": "Lam Research",
   "fig": "表2b",
   "label": "只看同業比較（乘係數） 目標價",
-  "value": 190.856099246081,
+  "value": 181.194251025712,
   "source": "Val!C179"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "只看同業比較（乘係數） 相對現價",
-  "value": 0.0659374255697773,
+  "value": 0.0119756938831863,
   "source": "Val!D179"
  },
  {
@@ -2859,14 +2880,14 @@
   "page": "Lam Research",
   "fig": "表2b",
   "label": "只看同業比較（不乘係數） 目標價",
-  "value": 202.973707989746,
+  "value": 192.698421179058,
   "source": "Val!C180"
  },
  {
   "page": "Lam Research",
   "fig": "表2b",
   "label": "只看同業比較（不乘係數） 相對現價",
-  "value": 0.133614658413302,
+  "value": 0.0762268525572623,
   "source": "Val!D180"
  },
  {
@@ -2894,14 +2915,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "基準名單 目標價",
-  "value": 143.918919014827,
+  "value": 136.854979197241,
   "source": "Val!D185"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "基準名單 相對現價",
-  "value": -0.196208228967038,
+  "value": -0.23566055903813,
   "source": "Val!E185"
  },
  {
@@ -2929,14 +2950,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉應用材料 目標價",
-  "value": 153.544864909032,
+  "value": 145.993623776084,
   "source": "Val!D186"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉應用材料 相對現價",
-  "value": -0.142447012921683,
+  "value": -0.184620936442629,
   "source": "Val!E186"
  },
  {
@@ -2964,14 +2985,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉科磊 目標價",
-  "value": 129.668280692352,
+  "value": 123.325761385082,
   "source": "Val!D187"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉科磊 相對現價",
-  "value": -0.27579850030859,
+  "value": -0.311221673729422,
   "source": "Val!E187"
  },
  {
@@ -2999,14 +3020,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉ASML 目標價",
-  "value": 133.802715486245,
+  "value": 127.250895655631,
   "source": "Val!D188"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉ASML 相對現價",
-  "value": -0.252707549598617,
+  "value": -0.289299673144203,
   "source": "Val!E188"
  },
  {
@@ -3034,14 +3055,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉東京威力科創 目標價",
-  "value": 158.895354501461,
+  "value": 151.073251611667,
   "source": "Val!D189"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "拿掉東京威力科創 相對現價",
-  "value": -0.112564357223379,
+  "value": -0.156251052329404,
   "source": "Val!E189"
  },
  {
@@ -3069,14 +3090,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "加入ASM International 目標價",
-  "value": 153.544864909032,
+  "value": 145.993623776084,
   "source": "Val!D190"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "加入ASM International 相對現價",
-  "value": -0.142447012921683,
+  "value": -0.184620936442629,
   "source": "Val!E190"
  },
  {
@@ -3104,14 +3125,14 @@
   "page": "Lam Research",
   "fig": "表2c",
   "label": "加入Lasertec 目標價",
-  "value": 153.544864909032,
+  "value": 145.993623776084,
   "source": "Val!D191"
  },
  {
   "page": "Lam Research",
   "fig": "表2c",
   "label": "加入Lasertec 相對現價",
-  "value": -0.142447012921683,
+  "value": -0.184620936442629,
   "source": "Val!E191"
  },
  {
@@ -3125,7 +3146,7 @@
   "page": "Lam Research",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.45835388350385287,
+  "value": -0.4832968119594463,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

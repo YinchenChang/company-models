@@ -2,36 +2,36 @@
  {
   "page": "Rainbow Robotics",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-23）",
-  "value": 525000.0,
-  "source": "Yahoo Finance 日線 277810.KQ（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-24 抓取）"
+  "label": "最新收盤（2026-12-24）",
+  "value": 536000.0,
+  "source": "Yahoo Finance 日線 277810.KQ（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-25 抓取）"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 25827.0882920248,
+  "value": 26460.7948194978,
   "source": "Val!B11"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 18086.6176272921,
+  "value": 18086.5999609134,
   "source": "Val!B12"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 33567.5589567576,
+  "value": 34834.9896780823,
   "source": "Val!B13"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 525000.0,
+  "value": 536000.0,
   "source": "In!E59"
  },
  {
@@ -59,35 +59,35 @@
   "page": "Rainbow Robotics",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 56186.5041021947,
+  "value": 57345.6151208278,
   "source": "Val!B9"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 19913.7524245772,
+  "value": 20474.2499428402,
   "source": "Val!C9"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 7294.34421675038,
+  "value": 7549.06427148328,
   "source": "Val!D9"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 52563.6590749836,
+  "value": 52563.6095336963,
   "source": "Val!B4"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 9891.40571709232,
+  "value": 9891.39515497873,
   "source": "Val!C4"
  },
  {
@@ -100,29 +100,29 @@
  {
   "page": "Rainbow Robotics",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
-  "value": 59809.3491294057,
+  "label": "同業比較 樂觀（A）",
+  "value": 62127.6207079592,
   "source": "Val!B7"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
-  "value": 29936.099132062,
+  "label": "同業比較 基準（B）",
+  "value": 31057.1047307016,
   "source": "Val!C7"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
-  "value": 14588.6884335008,
+  "label": "同業比較 保守（C）",
+  "value": 15098.1285429666,
   "source": "Val!D7"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.950805546110429,
+  "value": -0.9506328454860116,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -710,469 +710,469 @@
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：移動型人形每台營收（RB-Y1；百萬韓元／台）（敏感度低）",
-  "value": 21166.1189657834,
+  "value": 21710.960051157,
   "source": "Sens!E8"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：移動型人形每台營收（RB-Y1；百萬韓元／台）（敏感度低）",
-  "value": -0.1804682461119967,
+  "value": -0.179504614307385,
   "source": "Sens!F8"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：移動型人形每台營收（RB-Y1；百萬韓元／台）（敏感度高）",
-  "value": 30482.6863173353,
+  "value": 31205.2582873641,
   "source": "Sens!E9"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：移動型人形每台營收（RB-Y1；百萬韓元／台）（敏感度高）",
-  "value": 0.1802602745098492,
+  "value": 0.1793016234104319,
   "source": "Sens!F9"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：尾端：三星相關需求落空時，移動型人形與其他機器人營收自 FY2027 起的扣減比例（基準 0）（敏感",
-  "value": 17082.4252680089,
+  "value": 17524.6111348222,
   "source": "Sens!E10"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：尾端：三星相關需求落空時，移動型人形與其他機器人營收自 FY2027 起的扣減比例（基準 0）（敏感",
-  "value": -0.3385849355196645,
+  "value": -0.3377141066862783,
   "source": "Sens!F10"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：移動型人形營收 2026 第 4 季（敏感度低）",
-  "value": 25784.0183537333,
+  "value": 26417.7248945249,
   "source": "Sens!E11"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：移動型人形營收 2026 第 4 季（敏感度低）",
-  "value": -0.001667626555673318,
+  "value": -0.001627688256029436,
   "source": "Sens!F11"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：移動型人形營收 2026 第 4 季（敏感度高）",
-  "value": 25894.3850706054,
+  "value": 26528.0915772681,
   "source": "Sens!E12"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：移動型人形營收 2026 第 4 季（敏感度高）",
-  "value": 0.002605666493244563,
+  "value": 0.002543262900051246,
   "source": "Sens!F12"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：Rainbow 移動型人形占全球人形出貨（台數）FY2027（敏感度低）",
-  "value": 23844.7851705129,
+  "value": 24424.627903628,
   "source": "Sens!E13"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：Rainbow 移動型人形占全球人形出貨（台數）FY2027（敏感度低）",
-  "value": -0.07675286889091637,
+  "value": -0.07695033084831748,
   "source": "Sens!F13"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：Rainbow 移動型人形占全球人形出貨（台數）FY2027（敏感度高）",
-  "value": 29754.6860199977,
+  "value": 30496.120138301,
   "source": "Sens!E14"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：Rainbow 移動型人形占全球人形出貨（台數）FY2027（敏感度高）",
-  "value": 0.1520728036998933,
+  "value": 0.1525020448678944,
   "source": "Sens!F14"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：占比每年變化（FY2028 起）（敏感度低）",
-  "value": 22862.651386425,
+  "value": 23460.4504059759,
   "source": "Sens!E15"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：占比每年變化（FY2028 起）（敏感度低）",
-  "value": -0.1147801437034307,
+  "value": -0.1133882951736235,
   "source": "Sens!F15"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：占比每年變化（FY2028 起）（敏感度高）",
-  "value": 30266.4694274162,
+  "value": 30954.0372174921,
   "source": "Sens!E16"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：占比每年變化（FY2028 起）（敏感度高）",
-  "value": 0.171888564641731,
+  "value": 0.1698075370995062,
   "source": "Sens!F16"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：協作機器人營收 2026 第 4 季（敏感度低）",
-  "value": 25685.1351373747,
+  "value": 26314.975479656,
   "source": "Sens!E17"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：協作機器人營收 2026 第 4 季（敏感度低）",
-  "value": -0.005496289517620045,
+  "value": -0.005510769454829534,
   "source": "Sens!F17"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：協作機器人營收 2026 第 4 季（敏感度高）",
-  "value": 25992.7003057834,
+  "value": 26630.9173826466,
   "source": "Sens!E18"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：協作機器人營收 2026 第 4 季（敏感度高）",
-  "value": 0.006412337770562493,
+  "value": 0.006429231030635529,
   "source": "Sens!F18"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：協作機器人份額與價格年變化（FY2027 起）（敏感度低）",
-  "value": 25658.4081199782,
+  "value": 26287.4300216295,
   "source": "Sens!E19"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：協作機器人份額與價格年變化（FY2027 起）（敏感度低）",
-  "value": -0.006531133906360065,
+  "value": -0.006551760786133176,
   "source": "Sens!F19"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：協作機器人份額與價格年變化（FY2027 起）（敏感度高）",
-  "value": 26057.4136800954,
+  "value": 26696.9034967109,
   "source": "Sens!E20"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：協作機器人份額與價格年變化（FY2027 起）（敏感度高）",
-  "value": 0.008917977337062899,
+  "value": 0.008922962398662415,
   "source": "Sens!F20"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：其他機器人營收 2026 第 4 季（敏感度低）",
-  "value": 25420.1489894676,
+  "value": 26043.0335907684,
   "source": "Sens!E21"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：其他機器人營收 2026 第 4 季（敏感度低）",
-  "value": -0.01575629811444357,
+  "value": -0.01578793197933626,
   "source": "Sens!F21"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：其他機器人營收 2026 第 4 季（敏感度高）",
-  "value": 26152.6397340707,
+  "value": 26795.0038024814,
   "source": "Sens!E22"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：其他機器人營收 2026 第 4 季（敏感度高）",
-  "value": 0.01260503849156036,
+  "value": 0.01263034558347176,
   "source": "Sens!F22"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：其他機器人營收年增 FY2027（敏感度低）",
-  "value": 25281.7675139315,
+  "value": 25898.0986183276,
   "source": "Sens!E23"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：其他機器人營收年增 FY2027（敏感度低）",
-  "value": -0.02111429565452372,
+  "value": -0.02126527963383684,
   "source": "Sens!F23"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：其他機器人營收年增 FY2027（敏感度高）",
-  "value": 26372.4090701182,
+  "value": 27023.4910206681,
   "source": "Sens!E24"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：其他機器人營收年增 FY2027（敏感度高）",
-  "value": 0.0211142956545276,
+  "value": 0.02126527963384062,
   "source": "Sens!F24"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：其他機器人營收年增 FY2028 起（敏感度低）",
-  "value": 25236.6913242215,
+  "value": 25858.6696620347,
   "source": "Sens!E25"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：其他機器人營收年增 FY2028 起（敏感度低）",
-  "value": -0.02285960233409701,
+  "value": -0.0227553692763387,
   "source": "Sens!F25"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：其他機器人營收年增 FY2028 起（敏感度高）",
-  "value": 26600.1986335176,
+  "value": 27245.6331590014,
   "source": "Sens!E26"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：其他機器人營收年增 FY2028 起（敏感度高）",
-  "value": 0.02993408830106215,
+  "value": 0.02966042195094176,
   "source": "Sens!F26"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：其他（零組件、服務等）營收 2026 第 4 季（敏感度低）",
-  "value": 25764.6261689329,
+  "value": 26396.5651096947,
   "source": "Sens!E27"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：其他（零組件、服務等）營收 2026 第 4 季（敏感度低）",
-  "value": -0.00241847328609579,
+  "value": -0.002427353760204309,
   "source": "Sens!F27"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：其他（零組件、服務等）營收 2026 第 4 季（敏感度高）",
-  "value": 25889.5504151168,
+  "value": 26525.024529301,
   "source": "Sens!E28"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：其他（零組件、服務等）營收 2026 第 4 季（敏感度高）",
-  "value": 0.002418473286099676,
+  "value": 0.002427353760207973,
   "source": "Sens!F28"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：其他營收年增 FY2027 起（敏感度低）",
-  "value": 25769.812843938,
+  "value": 26401.8250960808,
   "source": "Sens!E29"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收年增 FY2027 起（敏感度低）",
-  "value": -0.002217650222091971,
+  "value": -0.002228569618534237,
   "source": "Sens!F29"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：其他營收年增 FY2027 起（敏感度高）",
-  "value": 25890.354607887,
+  "value": 26525.8380550814,
   "source": "Sens!E30"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收年增 FY2027 起（敏感度高）",
-  "value": 0.002449610856123163,
+  "value": 0.002458098331032499,
   "source": "Sens!F30"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：合併毛利率 FY2026（敏感度低）",
-  "value": 25660.4740020365,
+  "value": 26294.1805371898,
   "source": "Sens!E31"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：合併毛利率 FY2026（敏感度低）",
-  "value": -0.006451144941481912,
+  "value": -0.006296646924045857,
   "source": "Sens!F31"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：合併毛利率 FY2026（敏感度高）",
-  "value": 25993.7025820132,
+  "value": 26627.4091018059,
   "source": "Sens!E32"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：合併毛利率 FY2026（敏感度高）",
-  "value": 0.006451144941485687,
+  "value": 0.00629664692404952,
   "source": "Sens!F32"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）（敏",
-  "value": 23626.8970317268,
+  "value": 24260.6051377189,
   "source": "Sens!E33"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）（敏",
-  "value": -0.08518928790658153,
+  "value": -0.08314903980728794,
   "source": "Sens!F33"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）（敏",
-  "value": 27745.9744624852,
+  "value": 28379.6796093755,
   "source": "Sens!E34"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）（敏",
-  "value": 0.07429742558525021,
+  "value": 0.07251803292256942,
   "source": "Sens!F34"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：營業費用 FY2026（敏感度低）",
-  "value": 26225.6248175291,
+  "value": 26859.331161378,
   "source": "Sens!E35"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用 FY2026（敏感度低）",
-  "value": 0.01543095067465905,
+  "value": 0.01506138967475512,
   "source": "Sens!F35"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：營業費用 FY2026（敏感度高）",
-  "value": 25428.0079604815,
+  "value": 26061.7146716323,
   "source": "Sens!E36"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用 FY2026（敏感度高）",
-  "value": -0.01545200632107391,
+  "value": -0.01508194105988969,
   "source": "Sens!F36"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：固定營業費用年增 FY2027 起（敏感度低）",
-  "value": 26721.3476037747,
+  "value": 27355.0535102845,
   "source": "Sens!E37"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：固定營業費用年增 FY2027 起（敏感度低）",
-  "value": 0.03462485982308894,
+  "value": 0.03379560957586047,
   "source": "Sens!F37"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B：固定營業費用年增 FY2027 起（敏感度高）",
-  "value": 24766.1376348983,
+  "value": 25399.8449094993,
   "source": "Sens!E38"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：固定營業費用年增 FY2027 起（敏感度高）",
-  "value": -0.04107898827503964,
+  "value": -0.04009516408088898,
   "source": "Sens!F38"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：變動營業費用 ÷ 營收增量（FY2027 起）（敏感度低）",
-  "value": 28747.7666463739,
+  "value": 29381.4710442884,
   "source": "Sens!E39"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：變動營業費用 ÷ 營收增量（FY2027 起）（敏感度低）",
-  "value": 0.1130858547167697,
+  "value": 0.1103774941272164,
   "source": "Sens!F39"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：變動營業費用 ÷ 營收增量（FY2027 起）（敏感度高）",
-  "value": 19977.3581306114,
+  "value": 20611.0689180298,
   "source": "Sens!E40"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：變動營業費用 ÷ 營收增量（FY2027 起）（敏感度高）",
-  "value": -0.226495921463193,
+  "value": -0.2210714357362235,
   "source": "Sens!F40"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：業外淨額 FY2027 起（敏感度低）",
-  "value": 25827.0882920248,
+  "value": 26460.7948194978,
   "source": "Sens!E41"
  },
  {
@@ -1186,7 +1186,7 @@
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：業外淨額 FY2027 起（敏感度高）",
-  "value": 25827.0882920248,
+  "value": 26460.7948194978,
   "source": "Sens!E42"
  },
  {
@@ -1200,609 +1200,609 @@
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：有效稅率（只對正的稅前利益；虧損不認列稅盾）（敏感度低）",
-  "value": 26220.875095974,
+  "value": 26854.5814741549,
   "source": "Sens!E43"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（只對正的稅前利益；虧損不認列稅盾）（敏感度低）",
-  "value": 0.01524704602766991,
+  "value": 0.01488189063644207,
   "source": "Sens!F43"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：有效稅率（只對正的稅前利益；虧損不認列稅盾）（敏感度高）",
-  "value": 25433.3010464904,
+  "value": 26067.007732318,
   "source": "Sens!E44"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（只對正的稅前利益；虧損不認列稅盾）（敏感度高）",
-  "value": -0.01524706312542401,
+  "value": -0.01488190698223613,
   "source": "Sens!F44"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（FY2027 起）（敏感度低）",
-  "value": 25521.7325795329,
+  "value": 26155.4391787098,
   "source": "Sens!E45"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（FY2027 起）（敏感度低）",
-  "value": -0.01182307928169313,
+  "value": -0.01153992700789919,
   "source": "Sens!F45"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（FY2027 起）（敏感度高）",
-  "value": 26437.7997170088,
+  "value": 27071.5061010739,
   "source": "Sens!E46"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（FY2027 起）（敏感度高）",
-  "value": 0.02364615856339403,
+  "value": 0.02307985401580193,
   "source": "Sens!F46"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026（敏感度低）",
-  "value": 25899.4064426815,
+  "value": 26533.1129701545,
   "source": "Sens!E47"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026（敏感度低）",
-  "value": 0.00280008918694219,
+  "value": 0.002733030173508233,
   "source": "Sens!F47"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026（敏感度高）",
-  "value": 25730.6640911493,
+  "value": 26364.3706186223,
   "source": "Sens!E48"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026（敏感度高）",
-  "value": -0.003733452249252367,
+  "value": -0.003644040231340795,
   "source": "Sens!F48"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（FY2027 起）（敏感度低）",
-  "value": 26743.1554295007,
+  "value": 27376.861741862,
   "source": "Sens!E49"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（FY2027 起）（敏感度低）",
-  "value": 0.03546923784508738,
+  "value": 0.034619781023705,
   "source": "Sens!F49"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（FY2027 起）（敏感度高）",
-  "value": 24605.665442057,
+  "value": 25239.3722563457,
   "source": "Sens!E50"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（FY2027 起）（敏感度高）",
-  "value": -0.04729231712678061,
+  "value": -0.0461597080316003,
   "source": "Sens!F50"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：營運資金增加 ÷ 營收增量（敏感度低）",
-  "value": 27472.1656362979,
+  "value": 28105.8718108285,
   "source": "Sens!E51"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（敏感度低）",
-  "value": 0.06369581137727742,
+  "value": 0.06217035438854279,
   "source": "Sens!F51"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：營運資金增加 ÷ 營收增量（敏感度高）",
-  "value": 24182.0109477518,
+  "value": 24815.7178281672,
   "source": "Sens!E52"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（敏感度高）",
-  "value": -0.06369581137727343,
+  "value": -0.06217035438853935,
   "source": "Sens!F52"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（敏感度低）",
-  "value": 28012.5698361839,
+  "value": 28646.2755721117,
   "source": "Sens!E53"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（敏感度低）",
-  "value": 0.08461974185583898,
+  "value": 0.08259316349044488,
   "source": "Sens!F53"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（敏感度高）",
-  "value": 24184.5100174302,
+  "value": 24818.2173454429,
   "source": "Sens!E54"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（敏感度高）",
-  "value": -0.06359904980468967,
+  "value": -0.06207589323222285,
   "source": "Sens!F54"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：韓國國家風險溢酬（敏感度低）",
-  "value": 26213.977899115,
+  "value": 26847.6842650486,
   "source": "Sens!E55"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：韓國國家風險溢酬（敏感度低）",
-  "value": 0.01497999320386678,
+  "value": 0.01462123296711093,
   "source": "Sens!F55"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：韓國國家風險溢酬（敏感度高）",
-  "value": 25286.3698190106,
+  "value": 25920.076588888,
   "source": "Sens!E56"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：韓國國家風險溢酬（敏感度高）",
-  "value": -0.02093609883159653,
+  "value": -0.02043469345113436,
   "source": "Sens!F56"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整：0.67 × 原始 ＋ 0.33）（敏感度低）",
-  "value": 29960.5777988205,
+  "value": 30594.2830567282,
   "source": "Sens!E57"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整：0.67 × 原始 ＋ 0.33）（敏感度低）",
-  "value": 0.1600447352043199,
+  "value": 0.1562117942951817,
   "source": "Sens!F57"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整：0.67 × 原始 ＋ 0.33）（敏感度高）",
-  "value": 23971.4244400471,
+  "value": 24605.1318866194,
   "source": "Sens!E58"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整：0.67 × 原始 ＋ 0.33）（敏感度高）",
-  "value": -0.0718495182653135,
+  "value": -0.07012876769336662,
   "source": "Sens!F58"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（敏感度低）",
-  "value": 25732.5505127107,
+  "value": 26366.2571282214,
   "source": "Sens!E59"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（敏感度低）",
-  "value": -0.003660411822082654,
+  "value": -0.003572745713849024,
   "source": "Sens!F59"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（敏感度高）",
-  "value": 25921.626071339,
+  "value": 26555.3325107743,
   "source": "Sens!E60"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（敏感度高）",
-  "value": 0.003660411822086429,
+  "value": 0.003572745713852798,
   "source": "Sens!F60"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（敏感度高）",
-  "value": 26520.9287890501,
+  "value": 27154.6339239966,
   "source": "Sens!E61"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（敏感度高）",
-  "value": 0.02686483622079661,
+  "value": 0.02622140072631307,
   "source": "Sens!F61"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：終值替代法開關（0＝標準法；1＝終值改用 FCFF(FY2032) ×(1＋g) ÷ (WACC −",
-  "value": 17608.1148774506,
+  "value": 18241.8292638743,
   "source": "Sens!E62"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法開關（0＝標準法；1＝終值改用 FCFF(FY2032) ×(1＋g) ÷ (WACC −",
-  "value": -0.318230739820259,
+  "value": -0.3106091714813988,
   "source": "Sens!F62"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（只用於 Sens ±1pt）（敏感度低）",
-  "value": 27110.3247337096,
+  "value": 27744.0295529787,
   "source": "Sens!E63"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（只用於 Sens ±1pt）（敏感度低）",
-  "value": 0.04968567990225403,
+  "value": 0.04849569872086157,
   "source": "Sens!F63"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（只用於 Sens ±1pt）（敏感度高）",
-  "value": 24746.854681298,
+  "value": 25380.5625717088,
   "source": "Sens!E64"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（只用於 Sens ±1pt）（敏感度高）",
-  "value": -0.04182560567852978,
+  "value": -0.0408238775576395,
   "source": "Sens!F64"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為同業 EV／營收法）（敏感度低）",
-  "value": 28923.276557918,
+  "value": 29810.4727629316,
   "source": "Sens!E65"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為同業 EV／營收法）（敏感度低）",
-  "value": 0.1198814295628237,
+  "value": 0.1265902240005869,
   "source": "Sens!F65"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為同業 EV／營收法）（敏感度高）",
-  "value": 22730.9000261317,
+  "value": 23111.1168760641,
   "source": "Sens!E66"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為同業 EV／營收法）（敏感度高）",
-  "value": -0.1198814295628198,
+  "value": -0.1265902240005833,
   "source": "Sens!F66"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「移動型人形營收 2026 第 4 季」改為情境 A 值",
-  "value": 25894.3850706054,
+  "value": 26528.0915772681,
   "source": "Sens!E67"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「移動型人形營收 2026 第 4 季」改為情境 A 值",
-  "value": 0.002605666493244563,
+  "value": 0.002543262900051246,
   "source": "Sens!F67"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「移動型人形營收 2026 第 4 季」改為情境 C 值",
-  "value": 25784.0183537333,
+  "value": 26417.7248945249,
   "source": "Sens!E68"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「移動型人形營收 2026 第 4 季」改為情境 C 值",
-  "value": -0.001667626555673318,
+  "value": -0.001627688256029436,
   "source": "Sens!F68"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「Rainbow 移動型人形占全球人形出貨（台數）FY2027」改為情境 A 值",
-  "value": 29754.6860199977,
+  "value": 30496.120138301,
   "source": "Sens!E69"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「Rainbow 移動型人形占全球人形出貨（台數）FY2027」改為情境 A 值",
-  "value": 0.1520728036998933,
+  "value": 0.1525020448678944,
   "source": "Sens!F69"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「Rainbow 移動型人形占全球人形出貨（台數）FY2027」改為情境 C 值",
-  "value": 23844.7851705129,
+  "value": 24424.627903628,
   "source": "Sens!E70"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「Rainbow 移動型人形占全球人形出貨（台數）FY2027」改為情境 C 值",
-  "value": -0.07675286889091637,
+  "value": -0.07695033084831748,
   "source": "Sens!F70"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「占比每年變化（FY2028 起）」改為情境 A 值",
-  "value": 30266.4694274162,
+  "value": 30954.0372174921,
   "source": "Sens!E71"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「占比每年變化（FY2028 起）」改為情境 A 值",
-  "value": 0.171888564641731,
+  "value": 0.1698075370995062,
   "source": "Sens!F71"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「占比每年變化（FY2028 起）」改為情境 C 值",
-  "value": 22862.651386425,
+  "value": 23460.4504059759,
   "source": "Sens!E72"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「占比每年變化（FY2028 起）」改為情境 C 值",
-  "value": -0.1147801437034307,
+  "value": -0.1133882951736235,
   "source": "Sens!F72"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「協作機器人份額與價格年變化（FY2027 起）」改為情境 A 值",
-  "value": 25995.5942961575,
+  "value": 26633.5953478904,
   "source": "Sens!E73"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「協作機器人份額與價格年變化（FY2027 起）」改為情境 A 值",
-  "value": 0.006524390292371063,
+  "value": 0.006530436049686283,
   "source": "Sens!F73"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「協作機器人份額與價格年變化（FY2027 起）」改為情境 C 值",
-  "value": 25658.4081199782,
+  "value": 26287.4300216295,
   "source": "Sens!E74"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「協作機器人份額與價格年變化（FY2027 起）」改為情境 C 值",
-  "value": -0.006531133906360065,
+  "value": -0.006551760786133176,
   "source": "Sens!F74"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「其他機器人營收 2026 第 4 季」改為情境 A 值",
-  "value": 26152.6397340707,
+  "value": 26795.0038024814,
   "source": "Sens!E75"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「其他機器人營收 2026 第 4 季」改為情境 A 值",
-  "value": 0.01260503849156036,
+  "value": 0.01263034558347176,
   "source": "Sens!F75"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「其他機器人營收 2026 第 4 季」改為情境 C 值",
-  "value": 25420.1489894676,
+  "value": 26043.0335907684,
   "source": "Sens!E76"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「其他機器人營收 2026 第 4 季」改為情境 C 值",
-  "value": -0.01575629811444357,
+  "value": -0.01578793197933626,
   "source": "Sens!F76"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「其他機器人營收年增 FY2027」改為情境 A 值",
-  "value": 26372.4090701182,
+  "value": 27023.4910206681,
   "source": "Sens!E77"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「其他機器人營收年增 FY2027」改為情境 A 值",
-  "value": 0.0211142956545276,
+  "value": 0.02126527963384062,
   "source": "Sens!F77"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「其他機器人營收年增 FY2027」改為情境 C 值",
-  "value": 25281.7675139315,
+  "value": 25898.0986183276,
   "source": "Sens!E78"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「其他機器人營收年增 FY2027」改為情境 C 值",
-  "value": -0.02111429565452372,
+  "value": -0.02126527963383684,
   "source": "Sens!F78"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「其他機器人營收年增 FY2028 起」改為情境 A 值",
-  "value": 26600.1986335176,
+  "value": 27245.6331590014,
   "source": "Sens!E79"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「其他機器人營收年增 FY2028 起」改為情境 A 值",
-  "value": 0.02993408830106215,
+  "value": 0.02966042195094176,
   "source": "Sens!F79"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「其他機器人營收年增 FY2028 起」改為情境 C 值",
-  "value": 25236.6913242215,
+  "value": 25858.6696620347,
   "source": "Sens!E80"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「其他機器人營收年增 FY2028 起」改為情境 C 值",
-  "value": -0.02285960233409701,
+  "value": -0.0227553692763387,
   "source": "Sens!F80"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）",
-  "value": 27745.9744624852,
+  "value": 28379.6796093755,
   "source": "Sens!E81"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）",
-  "value": 0.07429742558525021,
+  "value": 0.07251803292256942,
   "source": "Sens!F81"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）",
-  "value": 23626.8970317268,
+  "value": 24260.6051377189,
   "source": "Sens!E82"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「合併毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）",
-  "value": -0.08518928790658153,
+  "value": -0.08314903980728794,
   "source": "Sens!F82"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「固定營業費用年增 FY2027 起」改為情境 A 值",
-  "value": 24766.1376348983,
+  "value": 25399.8449094993,
   "source": "Sens!E83"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「固定營業費用年增 FY2027 起」改為情境 A 值",
-  "value": -0.04107898827503964,
+  "value": -0.04009516408088898,
   "source": "Sens!F83"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：情境 B 的「固定營業費用年增 FY2027 起」改為情境 C 值",
-  "value": 26721.3476037747,
+  "value": 27355.0535102845,
   "source": "Sens!E84"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 的「固定營業費用年增 FY2027 起」改為情境 C 值",
-  "value": 0.03462485982308894,
+  "value": 0.03379560957586047,
   "source": "Sens!F84"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：同業倍數只用韓國同業（斗山機器人）",
-  "value": 131075.529223093,
+  "value": 130416.79123863,
   "source": "Sens!E85"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數只用韓國同業（斗山機器人）",
-  "value": 4.075118330840573,
+  "value": 3.928680038837366,
   "source": "Sens!F85"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：同業倍數只用港股同業（優必選、越疆）中位數",
-  "value": 25827.0882920248,
+  "value": 26460.7948194978,
   "source": "Sens!E86"
  },
  {
@@ -1816,21 +1816,21 @@
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：優必選倍數的分母改用賣方共識 FY2027 營收（人民幣十億）",
-  "value": 24491.3829982497,
+  "value": 25031.7753250175,
   "source": "Sens!E87"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：優必選倍數的分母改用賣方共識 FY2027 營收（人民幣十億）",
-  "value": -0.05171722335372797,
+  "value": -0.05400516138038747,
   "source": "Sens!F87"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數＝1（基準即為 1）",
-  "value": 25827.0882920248,
+  "value": 26460.7948194978,
   "source": "Sens!E88"
  },
  {
@@ -1844,56 +1844,56 @@
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：營收全面採券商（iM 證券）式樂觀路徑的近似：情境 B 改用情境 A 的占比、成長與毛利率",
-  "value": 39182.7284893684,
+  "value": 40025.1348935234,
   "source": "Sens!E89"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：營收全面採券商（iM 證券）式樂觀路徑的近似：情境 B 改用情境 A 的占比、成長與毛利率",
-  "value": 0.5171175335884732,
+  "value": 0.5126202809308897,
   "source": "Sens!F89"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 56186.5041021947,
+  "value": 57345.6151208278,
   "source": "Sens!E90"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 1.17548735912072,
+  "value": 1.167191708034875,
   "source": "Sens!F90"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 19913.7524245772,
+  "value": 20474.2499428402,
   "source": "Sens!E91"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": -0.2289586731801119,
+  "value": -0.2262420655726629,
   "source": "Sens!F91"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 7294.34421675038,
+  "value": 7549.06427148328,
   "source": "Sens!E92"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.7175700127604854,
+  "value": -0.7147075768895383,
   "source": "Sens!F92"
  },
  {
@@ -1914,7 +1914,7 @@
   "page": "Rainbow Robotics",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.3865797067190265,
+  "value": 0.384031289988442,
   "source": "Recon!C15"
  },
  {
@@ -1935,7 +1935,7 @@
   "page": "Rainbow Robotics",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 0.1848571054269758,
+  "value": 0.1836126784742819,
   "source": "Recon!C16"
  },
  {
@@ -1977,14 +1977,14 @@
   "page": "Rainbow Robotics",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 0.08096821104900888,
+  "value": 0.08163415584533992,
   "source": "Recon!C18"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表4",
   "label": "基準值：目標價＝現價（上檔 0%）",
-  "value": 5.29154978929402,
+  "value": 5.49890493141859,
   "source": "Recon!D19"
  },
  {
@@ -1998,14 +1998,14 @@
   "page": "Rainbow Robotics",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 168.6236646109506,
+  "value": 172.2229278394665,
   "source": "Recon!C19"
  },
  {
   "page": "Rainbow Robotics",
   "fig": "表4",
   "label": "基準值：升一級邊界（上檔 -50%）",
-  "value": 5.29154978929402,
+  "value": 5.49890493141859,
   "source": "Recon!D20"
  },
  {
@@ -2019,7 +2019,7 @@
   "page": "Rainbow Robotics",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 82.73222472094452,
+  "value": 84.53185778033642,
   "source": "Recon!C20"
  },
  {
@@ -2698,7 +2698,7 @@
   "page": "Rainbow Robotics",
   "fig": "表8",
   "label": "加權目標價 vs 券商目標價（韓元） 模型",
-  "value": 25827.0882920248,
+  "value": 26460.7948194978,
   "source": "Recon!B11"
  },
  {

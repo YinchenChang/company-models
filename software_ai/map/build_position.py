@@ -142,19 +142,19 @@ X = "跨圖（主圖：AI 算力地圖；模型權威 AI供應鏈）"
 # DATA
 add("DBRX", "Databricks", "未上市", PV, "DATA", 1, 1, "資料與 AI 平台營收規模居首：年化營收逾 80 億美元（2026-12，媒體報導），高於 Snowflake 產品營收年化約 67 億美元；執行長稱將上市", "[Interested-party：媒體]")
 add("SNOW", "Snowflake", "美", US, "DATA", 1, 2, "雲端資料倉儲龍頭之一，用量計價")
-add("ORCL", "Oracle（資料庫）", "美", US, "DATA", 1, 1, "企業資料庫龍頭；整家公司模型在 AI供應鏈", mapown=X)
+add("ORCL", "Oracle（資料庫）", "美", US, "DATA", 1, 1, "大企業核心資料庫，更換成本最高；Gartner 2025 年資料庫營收排第三（前兩名是 AWS、微軟）；整家公司模型在 AI供應鏈", mapown=X)
 add("DDOG", "Datadog", "美", US, "DATA", 2, 1, "可觀測性龍頭；AI 工作負載監控需求")
 add("MDB", "MongoDB", "美", US, "DATA", 2, 2, "文件型資料庫龍頭")
 add("PLTR", "Palantir", "美", US, "DATA", 1, 2, "資料整合＋AI 決策平台（AIP），政府與企業")
 # SEC
-add("CRWD", "CrowdStrike", "美", US, "SEC", 1, 1, "端點與雲端資安平台龍頭")
+add("CRWD", "CrowdStrike", "美", US, "SEC", 1, 1, "獨立資安公司中端點防護第一；全市場第一是微軟（IDC 2024 年 28.6%，CrowdStrike 約 20%）")
 add("PANW", "Palo Alto Networks", "美", US, "SEC", 1, 1, "網路資安平台龍頭；平台化整併")
 add("ZS", "Zscaler", "美", US, "SEC", 2, 2, "零信任存取龍頭；2026-11-23 公告將被 CrowdStrike 以換股併購（尚未交割）")
 add("FTNT", "Fortinet", "美", US, "SEC", 2, 2, "防火牆出貨量領先")
 add("NET", "Cloudflare", "美", US, "SEC", 2, 2, "邊緣網路與安全；代理流量管控")
 add("4704", "Trend Micro 趨勢科技", "日", A, "SEC", 2, 3, "亞太最大上市資安軟體公司（台灣創辦、東京掛牌）")
 # DEV
-add("MSFT-GH", "Microsoft（GitHub）", "美", US, "DEV", 1, 1, "GitHub 與 Copilot；整家公司模型在 AI供應鏈", mapown=X)
+add("MSFT-GH", "Microsoft（GitHub）", "美", US, "DEV", 1, 1, "GitHub 程式碼倉庫第一；Copilot 使用率（21%）已被 Claude Code（39%）超過；整家公司模型在 AI供應鏈", mapown=X)
 add("TEAM", "Atlassian", "美", US, "DEV", 1, 1, "Jira／Confluence 開發協作龍頭，每席位計價")
 # CRM
 add("CRM", "Salesforce", "美", US, "CRM", 1, 1, "CRM 全球龍頭；Agentforce 與定價轉型為產業指標")
@@ -173,7 +173,7 @@ add("NOW", "ServiceNow", "美", US, "WFL", 1, 1, "ITSM 與企業工作流龍頭�
 add("MSFT-365", "Microsoft（365 Copilot）", "美", US, "PRD", 1, 1, "辦公生產力龍頭；整家公司模型在 AI供應鏈", mapown=X)
 add("ADBE", "Adobe", "美", US, "PRD", 1, 1, "創意軟體龍頭；生成式工具直接競爭")
 add("ADSK", "Autodesk", "美", US, "PRD", 1, 1, "設計與 CAD 龍頭（工程資料護城河較深）；個股模型在本圖（software_ai/autodesk）")
-add("CANVA", "Canva", "未上市", PV, "PRD", 2, 2, "大眾設計平台（澳洲）；規劃 2027 年上市（媒體報導）")
+add("CANVA", "Canva", "未上市", PV, "PRD", 2, 3, "大眾設計平台（澳洲）；2026 年營收成長預測由 30% 降到 20%（媒體報導），散客最先被 AI 工具搶走")
 # VRT
 add("TRI", "Thomson Reuters", "美／加", US, "VRT", 1, 1, "法律與稅務資訊龍頭（Westlaw）")
 add("RELX", "RELX（LexisNexis）", "歐（英）", US, "VRT", 1, 1, "法律、科學與風險資訊龍頭")
@@ -224,7 +224,7 @@ add("7832", "萬代南夢宮", "日", A, "GAM", 2, 3, "IP 授權與遊戲")
 add("NFLX", "Netflix", "美", US, "CNT", 1, 1, "全球串流影音龍頭；個股模型在本圖（software_ai/netflix）")
 add("SPOT", "Spotify", "美", US, "CNT", 2, 1, "音樂串流龍頭；AI 音樂供給衝擊；個股模型在本圖（software_ai/spotify）")
 # AIN
-add("ANYSPHERE", "Anysphere（Cursor）", "SpaceX 旗下", "否（SpaceX 旗下）", "AIN", 2, 1, "AI 寫程式工具年化營收領先（媒體報導）；2026-08 由 SpaceX 併購完成，營收併入 SpaceX 模型", "[Interested-party：媒體；併購為公司申報]", "跨圖（併入 SpaceX 模型，主圖：AI 算力地圖）")
+add("ANYSPHERE", "Grok Build（前 Cursor）", "SpaceX 旗下", "否（SpaceX 旗下）", "AIN", 2, 3, "開發者使用率半年由 18% 降到 12%，落後 Claude Code、Copilot、Codex（JetBrains 2026 年調查）；2026-08 由 SpaceX 併購完成，營收併入 SpaceX 模型", "[Interested-party：JetBrains 調查；併購為公司申報]", "跨圖（併入 SpaceX 模型，主圖：AI 算力地圖）")
 add("PERPLEXITY", "Perplexity", "未上市", PV, "AIN", 3, 2, "AI 搜尋；直接分流搜尋廣告", "[Interested-party：媒體]")
 add("HARVEY", "Harvey", "未上市", PV, "AIN", 3, 2, "法律 AI；垂直軟體的替代方", "[Interested-party：媒體]")
 add("SIERRA", "Sierra", "未上市", PV, "AIN", 3, 2, "客服代理、按成果計價；客服軟體的替代方", "[Interested-party：媒體]")

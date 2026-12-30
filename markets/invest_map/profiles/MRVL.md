@@ -66,7 +66,7 @@ asof: 2026-12-26
 - FY2026 10-K：Customer A 14%（FY2025 13%、FY2024 低於 10%）；Distributor A 37%（FY2025 34%、FY2024 24%）。 [外部・未經本專案檢核：Marvell Form 10-K，FY2026（期間至 2026-01-31），2026-03-11]
 - 客戶認股權證：FY2025 發行給一家客戶最多 420 萬股、行使價 87.77 美元，依該客戶達成合格產品營收里程碑歸屬，列為營收減項（已歸屬 120 萬股，至 2026/8/1）；FY2026 另發給一家客戶最多 100 萬股、行使價 87.00 美元（尚無歸屬）。10-Q 未具名客戶。 [外部・未經本專案檢核：Marvell Form 10-Q，期間至 2026-08-01，2026-08-28]
 - 財報未具名 Customer A 與 Distributor A。 [外部・未經本專案檢核]
-- 公開已知具名客戶：本次未找到可引用來源（財報不具名）。市場普遍稱 Marvell 的 custom silicon／光互連客戶含 Amazon（AWS）、Microsoft、Google、Meta 等，但未經本次查證，僅供線索，不可當作已證實。10-K 競爭者名單提及 Alchip、Astera Labs、Broadcom、Cisco、Credo、GUC、Lightmatter、MACOM、MediaTek、Nvidia 等（為競爭者，非客戶）。 [外部・未經本專案檢核：Marvell Form 10-K，FY2026（期間至 2026-01-31），2026-03-11]
+- 公開已知具名客戶：AWS（2024-12-02 五年協議）、Meta（2024-10-14 客製網卡），都是公司公告。市場另普遍稱 Marvell 的 custom silicon／光互連客戶含 Amazon（AWS）、Microsoft、Google、Meta 等，但未經本次查證，僅供線索，不可當作已證實。10-K 競爭者名單提及 Alchip、Astera Labs、Broadcom、Cisco、Credo、GUC、Lightmatter、MACOM、MediaTek、Nvidia 等（為競爭者，非客戶）。 [外部・未經本專案檢核：Marvell Form 10-K，FY2026（期間至 2026-01-31），2026-03-11]
 
 ## 前十大股東
 | 排名 | 股東 | 持股比例 | 標記 |
@@ -92,6 +92,7 @@ asof: 2026-12-26
 - 2026-08-27｜FY2027 Q2 財報：營收 US$2.74B、資料中心 2.17B；當時 Q3 指引營收 3.15B [本專案：20261224_邁威爾個股模型_v0.5.xlsx Q!D4、Q!D5]｜Q3 實績營收 3.155B、毛利率 58.4% [本專案：20261224_邁威爾個股模型_v0.5.xlsx Q!E4、Q!E16]
 - 2026-08-18｜授予 Google 認股權證：最多 5,897 萬股、行使價 US$206.58，多數依每 US$5 億客製營收分批歸屬，至 FY2033；涵蓋 TPU 相關客製晶片 [外部新聞：Verdict]｜模型暫以 CY2028 TPU 份額 5% 反映 [本專案：mrvl/README.md 最大限制]
 - 2026-06-11｜宣布財務長交接（Dan Durn 6-15 上任）[外部新聞：Storage Newsletter]
+- 2026-03｜NVIDIA 投資 20 億美元，並合作 NVLink Fusion｜資金與生態系背書；客製晶片客戶同時也是 NVIDIA 想留住的客戶 [外部新聞：Marvell 8-K、Tom’s Hardware]
 
 ## 需要觀察的事項
 - FY2028 營收超過 US$22B 的可達性｜模型情境 A 19.0B、差 13.4%（情境 B 19.2B、差 12.7%）；要補上需資料中心 ×1.18 或客製 ×1.74（情境 A）[本專案：20261224_邁威爾個股模型_v0.5.xlsx Recon!C6、Recon!D6、Recon!E6、Recon!F6、Recon!C12、Recon!C14]｜Q4 FY2027 財報（依往年節奏約 2027 年 3 月上旬）[本專案：20261224_邁威爾個股模型_v0.5.xlsx README!A22]

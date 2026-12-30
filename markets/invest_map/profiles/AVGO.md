@@ -61,7 +61,7 @@ asof: 2026-12-26
 - 財報集中度原文口徑（10-Q Q3 FY2026）：「Direct sales to one semiconductor solutions customer, which is a distributor, accounted for 50% and 46% of our net revenue for the fiscal quarter and three fiscal quarters ended August 2, 2026, respectively, and 32% and 30% … for [the prior-year periods].」「We believe aggregate sales to our top five end customers, through all channels, accounted for approximately 55% and 50% of our net revenue for the fiscal quarter and three fiscal quarters ended August 2, 2026, respectively, and approximately 40% … [prior year].」 [外部・未經本專案檢核：Broadcom Form 10-Q，期間至 2026-08-02，2026-09-10]
 - FY2025 10-K 口徑：經銷商銷售占淨營收 48%（FY2025 與 FY2024 均同）；前五大終端客戶（所有通路合計）約占淨營收 40%（FY2025 與 FY2024 均同）。 [外部・未經本專案檢核：Broadcom Form 10-K，FY2025（期間至 2025-11-02），2025-12-18]
 - 公司在 10-K／10-Q 中不具名主要客戶，僅稱「leading frontier AI labs」、OEM、CM 與經銷商。 [外部・未經本專案檢核]
-- 公開已知具名客戶：未找到可引用的來源。本次對 Broadcom 法說會逐字稿的搜尋因全域搜尋額度用盡而未完成，也未取得含客戶名稱的官方文件；市場普遍認為客製 XPU 客戶包含 Google、Meta、ByteDance、OpenAI、Anthropic 等，但此為外界說法，未經本次查證，請勿當作已證實。 [外部・未經本專案檢核：unite.ai：Broadcom Posts Record Q3 Revenue as AI Chip Sales R，2026-09；該文未列客戶名稱]
+- 公開已知具名客戶：Google、Anthropic（公司 8-K，2026-04-06）、Meta（Meta 公告，2026-04-14）、OpenAI（OpenAI 公告，2025-10-13）。市場普遍認為客製 XPU 客戶包含 Google、Meta、ByteDance、OpenAI、Anthropic 等，但此為外界說法，未經本次查證，請勿當作已證實。 [外部・未經本專案檢核：unite.ai：Broadcom Posts Record Q3 Revenue as AI Chip Sales R，2026-09；該文未列客戶名稱]
 
 ## 前十大股東
 | 排名 | 股東 | 持股比例 | 標記 |

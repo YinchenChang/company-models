@@ -64,7 +64,8 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 | Corning | 光纖與光連接（對 CCS） | 本專案未建立 | [本專案：amphenol 模型同業名單] |
 | Credo | AI 主動銅纜（AEC） | 個股模型 crdo/ | [本專案：amphenol 模型同業名單] |
 | 嘉澤 | AI 伺服器連接器與 CPU 插座 | 本專案未建立 | [本專案：amphenol 模型同業名單] |
-| Molex、鴻騰精密、貿聯 | 連接器、線纜組件 | 本專案未建立 | [本專案：amphenol/README.md 同業「缺」] |
+| Molex、鴻騰精密 | 連接器、線纜組件 | 本專案未建立 | [本專案：amphenol/README.md 同業「缺」] |
+| 貿聯（3665） | 線纜組件 | 見個股模型（`physical_ai/bizlink`） | [本專案：physical_ai/bizlink/README.md] |
 
 - 新平台多家供應會讓 AI 機櫃連接器的競爭變多 [本專案：amphenol/README.md D5，Assumed]。
 - 替代技術：共同封裝光學（CPO）與近封裝光學（NPO）；網通模型已含 2029 年 scale-up 光學兩成，基準情境不再另外折減 [本專案：amphenol/data/inputs/in.csv cpo*，Assumed]。

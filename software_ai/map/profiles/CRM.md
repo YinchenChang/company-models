@@ -94,7 +94,7 @@ asof: 2026-12-26
 ## 近期重大事件
 - 2026-12-02｜3Q FY27 財報：營收 US$116 億（年增 13%，含 Informatica US$4.7 億）、cRPO US$336 億（年增 14%）、non-GAAP 營益率 36.4%、non-GAAP EPS US$4.14（年增 27%）；FY27 營收指引中點上修 US$7,500 萬（固定匯率 US$1.75 億）；US$250 億加速買回最終結算，累計 1.33 億股、流通股減少 14%｜有機訂閱成長與 AI 變現、大幅減資對 EPS 的影響 [外部新聞：公司公告（SEC 8-K）]
 - 2026-09-15 至 09-17｜Dreamforce 年度大會：推出 Agentforce Coworker、可進 Slack 與 Claude 的 AI 同事功能，以及第一個 CRM 專用推理模型 Koa（建在 NVIDIA Nemotron 上，試行中）。重要性：公司把產品重心推向代理，是 AI 變現故事的主要舞台 [外部新聞：Salesforce 官方部落格，2026-09-28]。
-- 2026-09-10｜完成收購 Fin（原 Intercom），這是一家客服 AI 代理公司。重要性：直接補強客服代理，價格未公布 [外部新聞：Salesforce 投資人關係新聞稿]。
+- 2026-09-10｜完成收購 Fin（原 Intercom），這是一家客服 AI 代理公司。重要性：直接補強客服代理，宣布價約 36 億美元 [外部新聞：Salesforce 投資人關係新聞稿]。
 - 2026-08-26｜Q2 FY27 財報：營收 US$11,345M，Agentforce ARR 逾 US$1.5B（自本季起口徑納入 Slackbot 與 Headless 360），cRPO US$33.5B；全年營收指引上調到 US$46.1–46.4B。重要性：有機成長扣掉併購後約 6%，AI 營收仍小 [本專案：salesforce/data/research_salesforce.md (3c)(4)(5)]。
 - 2026-08-05｜8-K 公布高階主管調整：Milano 升營運長，Vignone 接營收長，Kumar 掌工程，Tallapragada 退居顧問。重要性：產品與銷售兩條線同時換人 [外部・未經本專案檢核：Salesforce Dictionary 轉述，二手；SalesforceBen 證實 Milano 升任]。
 

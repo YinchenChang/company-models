@@ -34,7 +34,7 @@ asof: 2026-12-26
 
 ## 市場定位與產業位置
 - 本專案有效份額（分母為 NVIDIA 與 AMD 商用 GPU 整櫃售價，不含 ASIC）FY2027 為 16.4%；換到廣達模型的 ODM 組裝市場口徑約 14.3% [本專案：20261225_戴爾個股模型_v0.4.0.xlsx Units!C9、C13]。
-- FY2027 隱含出貨約 1.7 萬櫃（NVL72 等值）；廣達模型 2026 年約 2.1 萬櫃、鴻海約 2.7 萬櫃 [本專案：20261225_戴爾個股模型_v0.4.0.xlsx Units!C11；quanta/dist/20261224_廣達個股模型_v0.5.xlsx Units!C11；foxconn/dist/20261224_鴻海個股模型_v0.5.xlsx Units!C11]。
+- FY2027 隱含出貨約 1.7 萬櫃（NVL72 等值）；廣達模型 2026 年約 1.9 萬櫃、鴻海約 2.7 萬櫃 [本專案：20261225_戴爾個股模型_v0.4.0.xlsx Units!C11；quanta/dist/20261230_廣達個股模型_v0.5.1.xlsx Units!C11；foxconn/dist/20261224_鴻海個股模型_v0.5.xlsx Units!C11]。
 - 3Q FY27 AI 訂單 US$60.2B、季末在手訂單 US$132.3B（2Q 為 60.9B、95B）[本專案：20261225_戴爾個股模型_v0.4.0.xlsx In!H23]。
 - Dell 與鴻海、緯創之間有重複計算（ODM 代工、Dell 以 OEM 售價入帳），份額不能直接相加 [本專案：dell/README.md 份額合理性]。
 - 主要客戶占比：本專案未建立。
@@ -55,7 +55,7 @@ asof: 2026-12-26
 |---|---|---|---|
 | Supermicro（SMCI） | AI 伺服器品牌 | FY2027（至 2027-06）有效份額約 11.7%（不同分母） | [本專案：smci/dist/20261224_美超微個股模型_v0.4.xlsx Units!D10] |
 | HPE | 企業 AI 伺服器 | 本專案未建立 | [本專案：20261225_戴爾個股模型_v0.4.0.xlsx In!I23] |
-| 鴻海、廣達、緯創 | ODM 直供雲端 | 三家（含緯穎）有效份額合計 51.8% | [本專案：20261225_戴爾個股模型_v0.4.0.xlsx Units!C14] |
+| 鴻海、廣達、緯創 | ODM 直供雲端 | 三家（含緯穎）有效份額合計 50.5% | [本專案：20261225_戴爾個股模型_v0.4.0.xlsx Units!C14] |
 
 - 雲端與 neocloud 直接向 ODM 採購、Supermicro 與 HPE 競價，是份額下滑的主因；本專案假設份額相對值（相對 FY2027）FY2028 維持 1.00、FY2029 降到 0.85、FY2030 降到 0.80 [本專案：20261225_戴爾個股模型_v0.4.0.xlsx In!E23:E25、I24，Assumed]。
 
@@ -86,7 +86,7 @@ asof: 2026-12-26
 - 2026-09-01｜2Q FY27 財報：FY27 營收指引上修至 US$192B、AI 伺服器指引上修至約 US$74B、non-GAAP EPS 指引 US$25.50；AI 訂單 US$60.9B、在手訂單 US$95B [本專案：20261225_戴爾個股模型_v0.4.0.xlsx In!H30、H31、H32、H23，來源 SEC 8-K]
 - 2026-09-01｜2Q FY27 傳統伺服器年增 122%（記憶體漲價轉嫁與換機潮；3Q 再升到 235%）[本專案：20261225_戴爾個股模型_v0.4.0.xlsx In!H45]、儲存年增 26%、CSG 年增 20% [外部新聞：公司公告（SEC 8-K）]
 - 2026-09-03｜儲存全年約 US$200 億（媒體轉述）[本專案：20261225_戴爾個股模型_v0.4.0.xlsx Sources!A8，來源 StorageNewsletter]
-- 2026-07-20｜報導指 SpaceX 新一批 GB300 伺服器交由鴻海代工，打破先前由 Dell、Supermicro 等美系廠主導的格局 [外部新聞：世界日報]
+- 2026-07-20｜報導指 SpaceX 新一批 GB300 伺服器交由鴻海代工，打破先前由 Dell、Supermicro 等美系廠主導的格局；Musk 同日稱是假新聞（TweakTown），未證實 [外部新聞：世界日報]
 
 ## 需要觀察的事項
 - 4Q FY27 財報與 FY28 展望｜AI 訂單、在手訂單與出貨；ISG 營益率是 AI 營益率拆分的檢驗點（模型 4Q 取 15.5%，3Q 為 17.0%）[本專案：20261225_戴爾個股模型_v0.4.0.xlsx In!E36、H36]｜約 2027-02 下旬（日期本專案未確認）
@@ -97,7 +97,7 @@ asof: 2026-12-26
 
 ## 來源
 1. 本專案：`dell/README.md`（v0.4.0，2026-12-25）；`dell/dist/20261225_戴爾個股模型_v0.4.0.xlsx`（In、Q、Units、Sens、Sources 頁）
-2. 本專案：`smci/dist/20261224_美超微個股模型_v0.4.xlsx`、`quanta/dist/20261224_廣達個股模型_v0.5.xlsx`、`foxconn/dist/20261224_鴻海個股模型_v0.5.xlsx`（對照）
+2. 本專案：`smci/dist/20261224_美超微個股模型_v0.4.xlsx`、`quanta/dist/20261230_廣達個股模型_v0.5.1.xlsx`、`foxconn/dist/20261224_鴻海個股模型_v0.5.xlsx`（對照）
 3. [Dell 8-K 2Q FY27 財報新聞稿](https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm)（2026-09-01）
 4. [Dell FY2026 10-K（主管名單）](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000008/dell-20260130.htm)（查閱 2026-10-25）
 5. [Business Wire：Dell CFO Transition](https://www.businesswire.com/news/home/20250908467929/en/Dell-Technologies-Announces-CFO-Transition)（2025-09-08）
