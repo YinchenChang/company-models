@@ -173,7 +173,7 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "bars": [{"name": ["情境 ", s, "：營收"], "y": pl("rev", s, "D"), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm", "B", "D"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。FY2024–FY2025 為實績，FY2026 為前三季實績加第四季模型（三情境相同），分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：IFRS（台灣上市公司申報口徑，即當地 GAAP）；本模型沒有 Non-GAAP 調整指標，估值的每股盈餘與現金流都用同一口徑。FY2026 的稅前利益、所得稅與業外為反推（前三季只取得營業利益與淨利）。"]},
+    {"type": "note", "parts": ["會計口徑：IFRS（台灣上市公司申報口徑，即當地 GAAP）；本模型沒有 Non-GAAP 調整指標，估值的每股盈餘與現金流都用同一口徑。FY2026 的稅前利益、所得稅與業外由全年淨利與稅率反推（前三季實績見歷史頁）。"]},
     {"type": "table", "caption": "標準損益表（IFRS；新台幣百萬元，EPS 為元）：FY2023–FY2025 實績、FY2026 前三季實績加第四季模型、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [[f"@PL!A{B[k]}"] + [f"@PL!{c}{B[k]}|" + ("p1" if k in PCT else "n2" if k in ("eps", "sh") else "n0") for c in STD] for k in STDROWS]},
@@ -219,7 +219,7 @@ drivers = {"id": "drivers", "title": "驅動因子：四個事業群、Interplex
                              ("fc_cx_lt", "p1"), ("fc_wc", "p0"), ("earn_k", "n2"), ("cb_conv", "n0"), ("beta", "n3"), ("erp", "p1"), ("kd", "p1"),
                              ("g_adj", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、併購對價、淨負債與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["oct_rev", "nov_rev", "ipx_oct", "ipx_est", "acq_usd", "earn_usd", "cash_base", "debt_base", "sh_base", "mi_v", "inv_v", "cb_amt", "cb_sh", "nd_v", "debt_w", "sh_v", "payout"]]}]}
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["oct_rev", "nov_rev", "ipx_oct", "ipx_est", "acq_usd", "earn_v", "pen_v", "opt_n", "opt_k", "cash_base", "debt_base", "sh_base", "mi_v", "inv_v", "cb_amt", "cb_sh", "nd_v", "debt_w", "sh_v", "payout"]]}]}
 
 RE = wb["對帳"]
 RC_END = find(RC, "人形機器人線束營收 FY2030", exact=False)
