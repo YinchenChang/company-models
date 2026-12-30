@@ -788,7 +788,7 @@ def main():
     px0 = base["tp"] / (1 + base["up"])   # 換價後的現價（v0.1 誤用 2026-11-20 錨點價算替代法上檔）
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
     cases.append(dict(drv="WACC 改為 9%（其他輸入不變）", set=f"wacc_adj＝{w9adj:+.4f}（WACC＝9.00%）", key="wacc_adj", **r9))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), wacc=base["wacc"]))
     for c in cases: print(c["key"], c["drv"], round(c["tp"], 1), c["rt"])
     pai_val = 1 - res["hum_k_lo"]["tp"] / base["tp"]

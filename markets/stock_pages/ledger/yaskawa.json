@@ -1605,15 +1605,15 @@
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "升一級（上檔 +25%）：beta_u",
-  "value": "區間內無解",
+  "label": "升一級（上檔 −25%）：beta_u",
+  "value": 0.9755876286068266,
   "source": "Recon!E16"
  },
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "降一級（上檔 −25%）：beta_u",
-  "value": 0.9755876286068266,
+  "label": "降一級（上檔 −50%）：beta_u",
+  "value": "區間內無解",
   "source": "Recon!D16"
  },
  {
@@ -1640,15 +1640,15 @@
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "升一級（上檔 +25%）：mult_mc",
-  "value": "區間內無解",
+  "label": "升一級（上檔 −25%）：mult_mc",
+  "value": 15.83920935028299,
   "source": "Recon!E17"
  },
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "降一級（上檔 −25%）：mult_mc",
-  "value": 15.83920935028299,
+  "label": "降一級（上檔 −50%）：mult_mc",
+  "value": "區間內無解",
   "source": "Recon!D17"
  },
  {
@@ -1675,15 +1675,15 @@
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "升一級（上檔 +25%）：mult_rob",
-  "value": "區間內無解",
+  "label": "升一級（上檔 −25%）：mult_rob",
+  "value": 14.27677524755874,
   "source": "Recon!E18"
  },
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "降一級（上檔 −25%）：mult_rob",
-  "value": 14.27677524755874,
+  "label": "降一級（上檔 −50%）：mult_rob",
+  "value": "區間內無解",
   "source": "Recon!D18"
  },
  {
@@ -1710,15 +1710,15 @@
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "升一級（上檔 +25%）：rob_m_B",
-  "value": "區間內無解",
+  "label": "升一級（上檔 −25%）：rob_m_B",
+  "value": 0.1022693725841537,
   "source": "Recon!E19"
  },
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "降一級（上檔 −25%）：rob_m_B",
-  "value": 0.1022693725841537,
+  "label": "降一級（上檔 −50%）：rob_m_B",
+  "value": "區間內無解",
   "source": "Recon!D19"
  },
  {
@@ -1745,15 +1745,15 @@
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "升一級（上檔 +25%）：mc_m_B",
-  "value": "區間內無解",
+  "label": "升一級（上檔 −25%）：mc_m_B",
+  "value": 0.1559910743961895,
   "source": "Recon!E20"
  },
  {
   "page": "安川電機",
   "fig": "表4",
-  "label": "降一級（上檔 −25%）：mc_m_B",
-  "value": 0.1559910743961895,
+  "label": "降一級（上檔 −50%）：mc_m_B",
+  "value": "區間內無解",
   "source": "Recon!D20"
  },
  {

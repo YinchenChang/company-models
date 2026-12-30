@@ -790,7 +790,7 @@ def main():
         w = {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}
         r = run_case(w, f"only_{s}")
         cases.append(dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}", **r))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_,
                       rt="強力買進" if up_ > 0.5 else "買進" if up_ > 0.25 else "中立" if up_ >= -0.25 else "放空" if up_ >= -0.5 else "強力放空"))
     # 反解：rgm_B（FY2028–29 機器人需求年增，情境 B）使目標價＝現價、升一級、降一級

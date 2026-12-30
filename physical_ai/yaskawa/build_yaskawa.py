@@ -1014,12 +1014,15 @@ def build():
     rr_ += 2
     # 反解（Python 整本重算）
     rc.cell(rr_, 1, "反解（整本重算；一次動一個驅動）").font = BOLD
-    hdr(rc, rr_ + 1, ["驅動", "基準", "目標價＝現價", "降一級（上檔 −25%）", "升一級（上檔 +25%）", "說明"])
+    tiers_ = (0.5, 0.25, -0.25, -0.5)   # 升降一級的界線依現在的上檔決定（2026-12-31 前寫死 ±25%，評等變放空後標反）
+    dn_ = max((t for t in tiers_ if t <= V0["up"]), default=None); up1_ = min((t for t in tiers_ if t > V0["up"]), default=None)
+    lb_ = lambda w, t: f"{w}（上檔 {t:+.0%}）".replace("-", "−") if t is not None else f"{w}（已是最{'低' if w[0] == '降' else '高'}級）"
+    hdr(rc, rr_ + 1, ["驅動", "基準", "目標價＝現價", lb_("降一級", dn_), lb_("升一級", up1_), "說明"])
     solves = []
     for k in ("beta_u", "mult_mc", "mult_rob", "rob_m_B", "mc_m_B"):
         row = [k, P0[k]]
-        for target in (0.0, -0.25, 0.25):
-            row.append(solve(P0, k, target))
+        for target in (0.0, dn_, up1_):
+            row.append(solve(P0, k, target) if target is not None else None)
         solves.append(row)
     RSROW = {}
     for j, row in enumerate(solves):

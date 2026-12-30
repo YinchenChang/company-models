@@ -781,7 +781,7 @@ def main():
         cases.append(dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}", **r))
     r = run_case({"cmp_sbc": 0, "rel_k": "=pe_self/pe_med"}, "relk")
     cases.append(dict(drv="兩邊都不扣股票報酬，且改用現行相對倍數（Mobileye 現行前瞻 P/E ÷ 同業中位數）", set="cmp_sbc＝0、rel_k＝現行比值", key="rel_k", **r))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), insum=base["insum"]))
     def solve(target_up, key, lo, hi, n=14):
         f = lambda x: run_case({key: x}, "rev")["up"] - target_up

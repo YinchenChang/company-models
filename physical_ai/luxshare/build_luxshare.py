@@ -973,7 +973,7 @@ def main():
     r9 = run_cases([("w9", {"wacc_adj": w9})])["w9"]
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
     cases.append(dict(drv="WACC 9%（集團 WACC＝9%；實體 AI 分部折現率＝9%＋分部溢酬）", set=f"wacc_adj＝{w9:.4f}", key="wacc_adj", **r9))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（實體 AI 分部終值＝FCFF(FY2032)×(1＋g)÷(折現率 − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], pai=base["alt_pai"], oth=base["oth"], up=up_, rt=rating(up_), gate=base["gate"], wacc=base["wacc"]))
     for c in cases: print(c["key"], c["drv"], round(c["tp"], 2), c["rt"], round(c["gate"], 1))
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]

@@ -596,6 +596,7 @@ def read_vals(path, VR, DR=None):
         for row in I.iter_rows(values_only=True):
             if row[0] in ("w_A", "w_B", "w_C"): w[row[0][-1]] = row[4]
             if row[0] == "w_dcf": wd = row[4]
+            if row[0] == "pe_med": d["pe_med"] = row[4]   # 換價後的同業中位數，供反解表基準欄（2026-12-31）
         alt = sum(w[s] * wb["DCF"][f"B{DR[s]['alt']}"].value for s in SC)
         d["alt_dcf"] = alt; d["alt_tp"] = wd * alt + (1 - wd) * d["cmp"]
     return d
@@ -667,7 +668,7 @@ def main():
     res = run_cases(jobs)
     base = res["base"]; print("基準", base)
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     for c in cases: print(c["key"], c["drv"], round(c["tp"]), c["rt"])
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -675,7 +676,7 @@ def main():
     revs = []
     for key, b0, lo_, hi_, note in (("g27_B", 0.12, -0.40, 0.60, "情境 B 的 FY2027 核心營收年增（其他不變，整本重算；情境 A／C 不動；之後年度在此基礎上成長）"),
                                     ("mm_gp", 0.40, -0.50, 1.00, "邊際毛利率（三情境同動）"),
-                                    ("pe_med", FXD["pe_med"], 0.0, 40.0, "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）")):
+                                    ("pe_med", base["pe_med"], 0.0, 40.0, "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）")):
         sol = solve_batch(key, lo_, hi_, [0.0, upper, lower], px0)
         for lab, tgt in (("目標價＝現價（上檔 0%）", 0.0), (f"升一級邊界（上檔 {upper:+.0%}）" if upper is not None else None, upper), (f"降一級邊界（上檔 {lower:+.0%}）" if lower is not None else None, lower)):
             if lab is None: continue

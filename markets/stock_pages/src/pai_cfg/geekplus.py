@@ -63,7 +63,7 @@ def _risk(K):
     assert all(_sens(K, *x)[1] == "中立" for x in rows)
     single = [x for x in K.s.sens_rows if not x["key"].startswith("w_") or x["key"] == "w_dcf"]
     assert not any("放空" in K.rating(K.U(x["tp"])) for x in single)
-    return (f"往下試過的單項都會退回中立，但沒有一項變成放空：費用增速接近營收（彈性 0.85）時上檔 {f(*rows[0])}；毛利率由 35.7% 降到 33% 時 {f(*rows[1])}；美國營收全數流失時 {f(*rows[2])}；同業倍數改用 KION 的 {_sens_in(K, 'ev_med', '低'):.2f} 倍時 {f(*rows[3])}；"
+    return (f"往下的單項沒有一項變成放空，下面這幾項會退回中立：費用增速接近營收（彈性 0.85）時上檔 {f(*rows[0])}；毛利率由 35.7% 降到 33% 時 {f(*rows[1])}；美國營收全數流失時 {f(*rows[2])}；同業倍數改用 KION 的 {_sens_in(K, 'ev_med', '低'):.2f} 倍時 {f(*rows[3])}；"
             f"市場維持現在的折價時 {f(*rows[4])}。要保守情境整組成立才會變放空。退回中立不難：毛利率降到 {_rev(K, 19, '降一級') * 100:.1f}%、或同業倍數降到 {_rev(K, 22, '降一級'):.2f} 倍就會。")
 
 

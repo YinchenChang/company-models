@@ -14,10 +14,12 @@
   B 結論：由加權目標價與現價重算上檔空間與評等；DCF 與 Comparable 的加權。不符會擋。
   C 關鍵列的算式寫法：把儲存格位址換成它指到的列名後，與 reviewed.csv 比對；沒讀過的新寫法列為提醒。
   D 同一列前後年度的公式不一致：與 reviewed.csv 比對；新的列為提醒。
+  F 附表：敏感度每案的上檔、反解表的基準值與升降級界線，和主結論用同一個現價與評等。不符會擋。
   E 公式差異（--diff）：每次改模型時，逐列列出公式怎麼改。
 本程式不含任何模型參數，也不改任何模型。
 """
 import csv
+import json
 import math
 import os
 import re
@@ -331,6 +333,34 @@ ROWS = {  # 名稱：（列名規則, 排除規則, 頁）
 REF = re.compile(r"(?:'([^']+)'!|([A-Za-z_\u4e00-\u9fff][A-Za-z0-9_\u4e00-\u9fff]*)!)?(\$?)([A-Z]{1,2})(\$?)(\d+)(?![\d(A-Za-z_])")
 
 
+# ---------- F 附表（敏感度、反解）與主結論同一基準 ----------
+TIERS = (.5, .25, -.25, -.5)
+def check_tables(d, n, base):
+    """換價後附表仍用舊基準：反解的升降級方向、反解的基準值、敏感度快照每案的上檔。"""
+    bad = []; c = conclusion(d, n) if "Val" in d else None
+    u = c["up"] if c and num(c["up"]) else None; h = None; seen = set()
+    for r in d.get("Recon", []):
+        for x in r:
+            if u is not None and isinstance(x, str):
+                for w, v in re.findall(r"(升一級|降一級)[^（]{0,6}（上檔 ?([+−-]?\d+)%）", x):
+                    v = float(v.replace("−", "-")) / 100
+                    e = min([q for q in TIERS if q > u], default=None) if w == "升一級" else max([q for q in TIERS if q <= u], default=None)
+                    if e != v and w not in seen: seen.add(w); bad.append((f"反解表{w}的界線", e, v, None))
+        hd = [x for x in ("基準值", "基準") if x in r]
+        if hd: h = r.index(hd[0]); continue
+        k = next((x for x in r[:3] if isinstance(x, str) and x in n), None)
+        if h is not None and k and k not in seen and num(r[h]) and num(n[k][2]) and abs(r[h] - n[k][2]) > .01 * max(abs(n[k][2]), 1e-9):
+            seen.add(k); bad.append((f"反解表基準值 {k}", n[k][2], r[h], None))
+    f = os.path.join(base, "sens.json")
+    if os.path.exists(f):
+        try: s = json.load(open(f, encoding="utf-8")); b = s["base"]; px = b["tp"] / (1 + b["up"]); cs = s["cases"]
+        except (KeyError, TypeError, ZeroDivisionError): return bad
+        for x in cs:
+            if isinstance(x, dict) and num(x.get("tp")) and num(x.get("up")) and abs(x["tp"] / px - 1 - x["up"]) > 1e-3 and x.get("key") != "px":
+                bad.append((f"敏感度上檔 {x.get('key')}", x["tp"] / px - 1, x["up"], None))
+    return bad
+
+
 def year_of(rows, i, j):
     for k in range(i, -1, -1):
         r = rows[k]; x = r[j] if j < len(r) else None
@@ -395,6 +425,7 @@ def one(path):
         except Exception as e: more = [("共通檢查失敗", type(e).__name__, str(e)[:80], None)]
         bad += [("重算", *x) for x in more]
     if "Val" in d: bad += [("結論", *x) for x in check_conclusion(d, n)]
+    bad += [("附表", *x) for x in check_tables(d, n, os.path.join(ROOT, path.split("/dist/")[0]))]
     for s in fm.worksheets:
         if s.title in ("README", "Sources") or "Sens" in s.title: continue
         for i, r in enumerate(s.iter_rows(values_only=True)):

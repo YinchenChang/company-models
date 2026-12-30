@@ -1122,7 +1122,7 @@ def main():
                              (f"對照：整家公司現金流折現（β 1.3，折現率 {rx['xhi']['xr']:.1%}）", f"gd_beta＝{in_val('gd_beta', 'hi')}", rx["xhi"], rx["xhi"]["x"]),
                              ("對照：分部加總與整家公司現金流折現各半", "50%／50%", base, base["xh"])):
         cases.append(dict(drv=lab_, set=st_, key="gd_beta", tp=v_, dcf=base["dcf"], cmp=base["cmp"], up=v_ / px0 - 1, gate=base["gate"], rt=rating(v_ / px0 - 1), note="對照列：換估值方法，不改模型目標價", x=True))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（分部終值＝FCFF(FY2035)×(1＋g)÷(r − g)，下限 0）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["dcf"], cmp=base["cmp"], up=up_, gate=base["gate"], rt=rating(up_), note="不改輸入；以 DCF 頁替代法列換算"))
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
     upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)

@@ -606,6 +606,7 @@ def read_vals(path, VR, DR=None):
         for row in I.iter_rows(values_only=True):
             if row[0] in ("w_A", "w_B", "w_C"): w[row[0][-1]] = row[4]
             if row[0] == "w_dcf": wd = row[4]
+            if row[0] == "ev_med": d["ev_med"] = row[4]   # 換價後的同業中位數，供反解表基準欄（2026-12-31）
         alt = sum(w[s] * wb["DCF"][f"B{DR[s]['alt']}"].value for s in SC)
         d["alt_dcf"] = alt; d["alt_tp"] = wd * alt + (1 - wd) * d["cmp"]
     return d
@@ -796,7 +797,7 @@ def main():
     if lower is not None: targets.append((f"降一級邊界（上檔 {lower:+.0%}）", lower))
     SOLVE = [("shr32_B", 0.10, 0.0, 1.0, "情境 B 宇樹人形份額 FY2032（FY2026 推得值線性收斂；情境 A／C 不動）"),
              ("hgm32_B", 0.42, 0.0, 0.95, "情境 B 人形毛利率 FY2032（情境 A／C 不動）"),
-             ("ev_med", round(EV_MED, 4), 0.5, 200.0, "同業 EV／營收 TTM 中位數（三情境同動；只影響 Comparable）")]
+             ("ev_med", base["ev_med"], 0.5, 200.0, "同業 EV／營收 TTM 中位數（三情境同動；只影響 Comparable）")]
     def solve_one(arg):
         key, b0, lo, hi, note, lab, tgt = arg
         if quick: return dict(label=lab, key=key, val="（快速模式未解）", base=b0, note=note)

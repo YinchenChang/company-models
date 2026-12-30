@@ -748,7 +748,7 @@ def main():
     for (drv, st, key, ov), v in zip(specs, vals[1:]):
         for kk in ("alt_dcf", "alt_tp", "nf_dcf", "nf_tp", "raw_C", "beta", "evs", "rel_own"): v.pop(kk, None)
         cases.append(dict(drv=drv, set=st, key=key, **v)); print(drv, round(v["tp"], 3), v["rt"], round(v["gate"]))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] * (1 + base["up"]) / base["tp"] - 1   # 分母用換價後的現價（px0 是錨點價；2026-12-31 改）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), gate=base["gate"]))
     up_ = base["nf_tp"] / px0 - 1
     cases.append(dict(drv="DCF 不設 0 下限（情境 C 股權價值為負時照負值計）", set="DCF 頁不設下限列", key="dcf_floor", tp=base["nf_tp"], dcf=base["nf_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), gate=base["gate"]))
