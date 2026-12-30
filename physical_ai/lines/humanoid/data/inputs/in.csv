@@ -6,7 +6,7 @@ n_hand,2,隻,[Verified],2,2,全尺寸人形雙手,,靈巧手數（每台）,,
 n_ft,2,顆,[Interested-party],2,4,通常在手腕與腳踝 2–4 顆（X.PIN，經 humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）,,六維力感測器（每台）,,source
 n_enc_rot,2,顆,[Interested-party],1,2,馬達端＋輸出端雙編碼器（產業網站圖示，humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）,,編碼器／旋轉關節,,source
 n_enc_lin,1,顆,[Assumed],1,2,未取得；框架設 1 顆,,編碼器／線性關節,,
-p_harm,800,USD,[Interested-party],400,1500,"高階 800–1,500（PICEA Motion，humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）；低＝中國廠便宜約 50%（同出處稱便宜 30–50%）",,諧波減速機,,source
+p_harm,350,USD,[Derived],150,800,"2026-12-30 改值（原值 800、400–1,500；高階 800–1,500 出自 PICEA Motion，humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）。蓋世汽車把同一組數字列為人民幣國產價、進口 2,000–3,000 元（約 300–450 美元）；來福招股書 2025 年均價 571–573 元、綠的約 1,100–1,320 元；微型特製款 7,000–8,000 元。基準與線 6 的 350 美元一致，低＝國產件、高＝特製高階件",,諧波減速機,,source
 p_motor,250,USD,[Assumed],150,450,單價未取得；框架以「占零件價值約 16%」× BOM 5–6 萬推得 290–340（覓途諮詢零件占比（經鉅亨號）：https://hao.cnyes.com/post/252957）,,無框力矩馬達,,source
 p_enc,40,USD,[Assumed],15,100,單價未取得,,編碼器,,
 p_drv,100,USD,[Assumed],60,200,單價未取得；X.PIN 稱控制器約占零件成本 12%（核對頁比較）,,驅動板（每關節）,,
