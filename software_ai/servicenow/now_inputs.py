@@ -152,7 +152,7 @@ INP = [
     ("repl_B", "情境 B：每年被 AI 代理取代的席位占比", "%", None, 0.02, None, "Assumed", "情境設定：基準；證據只有間接（續約率 98%，Verified；客戶席位數與淨留存率未揭露，未找到）", "公司說法『AI 讓軟體更有價值』為 Interested-party，不作依據", None),
     ("repl_C", "情境 C：每年被 AI 代理取代的席位占比", "%", None, 0.04, None, "Assumed", "情境設定：取代快", None, None),
     ("ai_rev_26", "FY2026 AI 用量計價營收（Assist pack／代理用量，超出訂閱服務額度部分）", "US$M", 100.0, 250.0, 600.0, "Assumed",
-     "10-K FY2025 Item 1：部分 AI 與資料方案含超出服務額度的用量計價（Verified，無金額）；公司稱 2026 年 AI net new ACV 目標 17 億美元（原 10 億；Interested-party，定義含席位加價與用量，非用量營收）；9M26 起『agentic AI 用量年增逾 13 倍』（Interested-party，基期未載）", "用量計價營收金額未揭露（未找到）；區間下緣／上緣為本專案設定，非公司數字", None),
+     "10-K FY2025 Item 1：部分 AI 與資料方案含超出服務額度的用量計價（Verified，無金額）；公司稱 2026 年底 AI 累計 ACV 目標 17 億美元（原 10 億；Interested-party，定義含席位加價與用量，非用量營收）；9M26 起『agentic AI 用量年增逾 13 倍』（Interested-party，基期未載）", "用量計價營收金額未揭露（未找到）；區間下緣／上緣為本專案設定，非公司數字", None),
     ("price_0", "每計價任務單價（Assist／代理任務；FY2026）", "US$", 0.25, 0.50, 1.00, "Assumed", "公司未揭露 Assist pack 單價與每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy，不同公司、不同任務定義）", "承重 Assumed 之一；CEO 稱用量可使每使用者營收提高『5 倍』（Interested-party，無基期）", None),
     ("tg_A", "情境 A：FY2027 計價任務數年增（之後線性減速）", "%", None, 0.90, None, "Assumed", "情境設定：放量；『agentic 用量年增逾 13 倍』（Interested-party，2026 年初至今）為上界參照", None, None),
     ("tg_B", "情境 B：FY2027 計價任務數年增", "%", None, 0.60, None, "Assumed", "情境設定：基準", None, None),
