@@ -23,13 +23,13 @@ asof: 2026-12-26
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| 線上行銷 | 搜尋與資訊流廣告 | FY2025 模型未拆分（與 AI 雲合列為百度通用業務 79.4%，1,025 億元人民幣） | FY2025 | [本專案：20261226_百度個股模型_v0.3.xlsx PL!E8、E11；Derived] |
+| 線上行銷 | 搜尋與資訊流廣告 | FY2025 模型未拆分（與 AI 雲合列為百度通用業務 79.4%，1,025 億元人民幣） | FY2025 | [本專案：20261230_百度個股模型_v0.4.xlsx PL!E8、E11；Derived] |
 | AI 雲與 AI 應用 | GPU 雲、大模型 API、企業 AI 服務 | 含於百度通用業務（見上列） | — | — |
 | Apollo Go（含於「其他」） | 無人計程車車資 | 公司未揭露營收 | — | — |
-| 愛奇藝 | 影音串流（子公司） | 21.1%（273 億元；分部間沖銷 −0.5%） | FY2025 | [本專案：20261226_百度個股模型_v0.3.xlsx PL!E9、E10、E11；Derived] |
+| 愛奇藝 | 影音串流（子公司） | 21.1%（273 億元；分部間沖銷 −0.5%） | FY2025 | [本專案：20261230_百度個股模型_v0.4.xlsx PL!E9、E10、E11；Derived] |
 
 - 實體 AI 營收曝險：「低」（判斷）[本專案：產業地位資料「實體 AI 營收曝險」欄]。
-- 公司未單獨揭露 Apollo Go 營收。本專案百度模型：營收 FY2025 實績 1,291 億元、情境 B FY2027 1,291 億元（持平），其中 Apollo Go 命題子列僅約 2.1 億元 [本專案：20261226_百度個股模型_v0.3.xlsx PL!E11、G70、G66；模型假設]。
+- 公司未單獨揭露 Apollo Go 營收。本專案百度模型：營收 FY2025 實績 1,291 億元、情境 B FY2027 1,291 億元（持平），其中 Apollo Go 命題子列僅約 2.1 億元 [本專案：20261230_百度個股模型_v0.4.xlsx PL!E11、G70、G66；模型假設]。
 
 ## 市場定位與產業位置
 - 線 1 以「百度／小馬平均」代表中國營運商：每付費英里全成本 2026 基準 3.07 美元、2030 年 0.72 美元；全成本跨過 1 美元的年份基準為 2029 年（低成本 2027、高成本 2032 前未跨過）；但到 2032 年仍高於自家車資 [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 下游取數!D108、D112、C213:E213、D114、D199]。
@@ -95,7 +95,7 @@ asof: 2026-12-26
 - 遠端人車比｜本專案 2026 年基準一人看 25 台（15–30），依小馬自述推定，百度未揭露 [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 成本輸入!E99:G99、T99]｜法規與公司揭露
 
 ## 來源
-1. 本專案：`lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx`（追蹤指標、成本輸入、下游取數）；`lines/components/dist/20261226_共用零組件單位經濟_v0.3.xlsx`（對帳）；`baidu/dist/20261226_百度個股模型_v0.3.xlsx`（PL 頁）；產業地位 v0.5（`map/data/positions.csv`）
+1. 本專案：`lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx`（追蹤指標、成本輸入、下游取數）；`lines/components/dist/20261226_共用零組件單位經濟_v0.3.xlsx`（對帳）；`baidu/dist/20261230_百度個股模型_v0.4.xlsx`（PL 頁）；產業地位 v0.5（`map/data/positions.csv`）
 2. [Baidu Announces Second Quarter 2026 Results](https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-second-quarter-2026-results)（2026-08-18）
 3. [Baidu's revenue falls for a fifth quarter as ads keep sliding（The Next Web）](https://thenextweb.com/news/baidu-q2-2026-earnings-revenue-fifth-drop-ai-cloud)（2026-08）
 4. [Baidu stock sank 13% on Q2 earnings day（TIKR）](https://www.tikr.com/blog/baidu-stock-sank-13-on-q2-earnings-day-heres-what-happened)（2026-08）

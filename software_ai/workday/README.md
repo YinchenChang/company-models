@@ -1,4 +1,6 @@
-# software_ai/workday/ — Workday（WDAY）個股模型 v0.2（原型 S 的「按客戶員工數計價」變體；「人資 HCM」次產業樣板）
+# software_ai/workday/ — Workday（WDAY）個股模型 v0.3（原型 S 的「按客戶員工數計價」變體；「人資 HCM」次產業樣板）
+
+**v0.3（2026-12-30；依外部稽核）：** 流通股數由 10-Q 封面整數 238.0 百萬（2026-11-20）改為 238.690 百萬（2026-10-31，與評價日、現金同日）。2026-12-24 收盤 167.04 美元下，加權目標價 126.65 → 126.28 美元、上檔 −24.4%，評等中立不變。**離放空分界只有約 0.6 個百分點**；若把 11 月交割的 ConductorOne 約 8.5 億美元現金全額扣除且不計價值，就會變放空（Sens 有此案）。
 
 <!-- fix2 -->
 **現行結果（2026-12-24 建置；股價與同業價格 2026-12-23）：** 加權目標價 125.60 美元，現價 162.77 美元，上檔 −22.8%，評等中立（現金流折現 131.68、同業比較 119.51）。離放空分界只有約 2 個百分點，**還不能判斷**。
@@ -20,19 +22,19 @@
 
 **本版未做先驗。** 工作單：`software_ai/docs/workorders/20261207_G16_第三批_個股模型.md`（本版，第三批新建）；沿用 G–G10（共同規則）、G11–G12、G13、G13b、G14、`docs/plan/個股DCF標準規格.md` v1.1.4、高不確定性預估工作原則與每週換價 README。樣板為 `software_ai/servicenow/`（S 原型），G13 命名沿用 `crowdstrike/`（`ext_on`、`sbc_term`、`sbc_conv`、`sbc_cash`、`ext_cx`）；本檔為人資 HCM 次產業的樣板，日後同次產業（例如 Paycom、Paylocity、ADP 的軟體線）複製以此為規格來源。
 
-**建置：** `WD=<工作目錄> bash software_ai/workday/make_v01.sh`（`VDATE` 預設 20261224；`SENS=1 JOBS=1` 重跑敏感度與反解；LibreOffice 設定檔放 `$WD/lo`，或以 `LO_PROFILE` 指定；`TOKENOMICS_DIR` 指定 Tokenomics clone）。成品 `dist/20261224_Workday個股模型_v0.2.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫目標價與評等；下方版本表由建置成品產生）。市場輸入（現價、rf、同業 P/S、相對倍數、Tokenomics 快照）全部於建置時讀 `software_ai/data` 與 Tokenomics clone，程式內不寫死；`WEEKLY_PX=1` 時不做任何改版當時的影響拆解核對（本版為新建，建置腳本無拆解步驟），可由 `software_ai/data/tools/weekly/run_one.sh` 重建（注意：`targets.json` 尚無 workday 一列，需由維護者登錄，本批依規定不改 `data/`）。
+**建置：** `WD=<工作目錄> bash software_ai/workday/make_v01.sh`（`VDATE` 預設 20261230；`SENS=1 JOBS=1` 重跑敏感度與反解；LibreOffice 設定檔放 `$WD/lo`，或以 `LO_PROFILE` 指定；`TOKENOMICS_DIR` 指定 Tokenomics clone）。成品 `dist/20261230_Workday個股模型_v0.3.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫目標價與評等；下方版本表由建置成品產生）。市場輸入（現價、rf、同業 P/S、相對倍數、Tokenomics 快照）全部於建置時讀 `software_ai/data` 與 Tokenomics clone，程式內不寫死；`WEEKLY_PX=1` 時不做任何改版當時的影響拆解核對（本版為新建，建置腳本無拆解步驟），可由 `software_ai/data/tools/weekly/run_one.sh` 重建（注意：`targets.json` 尚無 workday 一列，需由維護者登錄，本批依規定不改 `data/`）。
 
 **版本表（由建置成品產生，不手寫）：**
 
-<!-- version-table: dist/_待刪除/20261207_Workday個股模型_v0.1.xlsx｜dist/20261224_Workday個股模型_v0.2.xlsx -->
-| 項目 | v0.1 | v0.2 |
+<!-- version-table: dist/_待刪除/20261224_Workday個股模型_v0.2.xlsx｜dist/20261230_Workday個股模型_v0.3.xlsx -->
+| 項目 | v0.2 | v0.3 |
 |---|---|---|
-| 現價 | 164.01 | 167.04 |
-| DCF 目標價 | 125.31 | 131.47 |
-| Comparable 目標價 | 109.56 | 121.83 |
-| 加權目標價（上檔空間） | 117.44（-28.4%） | 126.65（-24.2%） |
-| 投資建議 | 放空 | 中立 |
-| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 19,196.0／18,464.1／17,745.6 | 19,640.8／18,877.6／18,128.3 |
+| 現價 | 167.04 | 167.04 |
+| DCF 目標價 | 131.47 | 131.09 |
+| Comparable 目標價 | 121.83 | 121.47 |
+| 加權目標價（上檔空間） | 126.65（-24.2%） | 126.28（-24.4%） |
+| 投資建議 | 中立 | 中立 |
+| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 19,640.8／18,877.6／18,128.3 | 19,640.8／18,877.6／18,128.3 |
 <!-- /version-table -->
 
 ## v0.2 變更（2026-12-24，模型邏輯檢查後修正；第一輪，12-18 口徑的紀錄，現行數字見檔首）

@@ -58,7 +58,7 @@ cfg = {
  "sections": [
   {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "parts": ["@README!A6"]},
-    {"type": "theme", "title": "營收（十億美元）：FY2024A–FY2032E（情境 B）", "x": yrs("PL", 3), "fmt": "n0", "stack": False, "pad": 1.15,
+    {"type": "theme", "title": "營收（百萬美元）：FY2024A–FY2032E（情境 B）", "x": yrs("PL", 3), "fmt": "n0", "stack": False, "pad": 1.15,
      "bars": [{"name": [f"@PL!A{P['rev']}"], "y": yrs("PL", P["rev"]), "color": "#0b7a80"}],
      "caption": "單一應報導分部、單一營收線（合併營收）；百萬美元，圖軸以十億計；FY2027E 起為情境 B；FY2026 含 Red Canary 併購貢獻；不含 CrowdStrike 併購。"},
     {"type": "h3", "text": "重點觀察"},
@@ -102,7 +102,7 @@ cfg = {
     {"type": "note", "parts": [f"@RevDCF!B{R['interp']}"]}]},
   {"id": "pl", "title": "損益（標準損益表）", "blocks": [
     {"type": "note", "parts": ["@PL!A1"]}, {"type": "note", "parts": ["@PL!A2"]},
-    {"type": "theme", "title": "營收（十億美元）與營業利益率：FY2024A–FY2032E（情境 B）", "x": yrs("PL", 3), "fmt": "n0", "fmt_r": "p0", "stack": False, "pad": 1.3,
+    {"type": "theme", "title": "營收（百萬美元）與營業利益率：FY2024A–FY2032E（情境 B）", "x": yrs("PL", 3), "fmt": "n0", "fmt_r": "p0", "stack": False, "pad": 1.3,
      "bars": [{"name": [f"@PL!A{IS0}"], "y": yrs("PL", IS0), "color": "#6fa8dc"}],
      "lines": [{"name": [f"@PL!A{IS0+7}"], "y": yrs("PL", IS0 + 7), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "長條＝營收（百萬美元，軸以十億計）；折線＝GAAP 營業利益率（右軸）；GAAP 口徑含股票薪酬與收購無形資產攤銷。FY2027E 起為情境 B。"},
@@ -110,7 +110,7 @@ cfg = {
      "rowgen": {"sheet": "PL", "rows": f"{IS0}-{IS_END},{NYOY}", "cols": ["A"] + list(YC), "fmts": [""] + ["n0"] * 9,
                 "row_fmt": {**{str(IS0 + o): {c: "p1" for c in YC} for o in (1, 4, 7, 12)}, str(NYOY): {c: "p1" for c in YC}, str(IS_END): {c: "n2" for c in YC}}}},
     {"type": "note", "parts": [f"@PL!A{P['isnote']}"]},
-    {"type": "theme", "title": "FCFF：情境 A／B／C（十億美元）", "x": "@PL!F3:K3", "fmt": "n0", "stack": False, "pad": 1.2,
+    {"type": "theme", "title": "FCFF：情境 A／B／C（百萬美元）", "x": "@PL!F3:K3", "fmt": "n0", "stack": False, "pad": 1.2,
      "bars": [{"name": ["情境 ", s, "：FCFF"], "y": f"@{sh}!F{P['fcff']}:K{P['fcff']}", "color": c} for s, sh, c in (("A", "PL_A", "#7fb8bb"), ("B", "PL", "#3b3838"), ("C", "PL_C", "#d9a08f"))],
      "caption": "三情境的無槓桿自由現金流（百萬美元，軸以十億計）；標準 FCFF 以 GAAP EBIT 計稅後利益，股票薪酬不加回。"},
     {"type": "table", "caption": "延伸期（情境 B；左欄為明確期最後一年對照；百萬美元）：營收年增降到永續成長率、股票薪酬占營收向終點占比收斂", "head": ["項目", "@PL!K3"] + [f"@PL!{c}3" for c in "LMNOP"],
@@ -120,7 +120,7 @@ cfg = {
      "rowgen": {"sheet": "PL", "rows": f"{P['rev']}-{P['chk2']}", "cols": ["A"] + list(YC), "fmts": [""] + ["n0"] * 9}}]},
   {"id": "drivers", "title": "驅動因子：受保護單位、代理流量與推論成本", "blocks": [
     {"type": "note", "parts": ["@README!A17"]},
-    {"type": "theme", "title": "AI 淨效果的三個分項（情境 B；十億美元）", "x": "@PL!F3:K3", "fmt": "n1", "stack": False, "pad": 1.2,
+    {"type": "theme", "title": "AI 淨效果的三個分項（情境 B；百萬美元）", "x": "@PL!F3:K3", "fmt": "n1", "stack": False, "pad": 1.2,
      "bars": [{"name": [f"@PL!A{P[k]}"], "y": f"@PL!F{P[k]}:K{P[k]}", "color": c} for k, c in (("incr", "#0b7a80"), ("eros", "#c29a2b"), ("inf", "#b4472f"))],
      "lines": [{"name": [f"@PL!A{P['net']}"], "y": f"@PL!F{P['net']}:K{P['net']}", "color": "#3b3838", "labels": True}],
      "caption": "長條＝AI 營收增量、定價侵蝕、推論成本增量（皆相對 FY2026，百萬美元，軸以十億計）；折線＝AI 淨效果。推論成本取 Tokenomics 市場價。"},
