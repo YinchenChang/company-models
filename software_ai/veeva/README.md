@@ -1,22 +1,24 @@
-# software_ai/veeva/ — Veeva Systems（VEEV）個股模型 v0.2（原型 S：按席位＋AI 加價；「垂直軟體與專業資訊」次產業）
+# software_ai/veeva/ — Veeva Systems（VEEV）個股模型 v0.3（原型 S：按席位＋AI 加價；「垂直軟體與專業資訊」次產業）
+
+**v0.3（2026-12-30；依外部稽核）：** 只改一個高案：非流通權益投資上限 54.1 → 51.8 百萬美元（扣受限現金 2.3）。基準目標價與評等不變。
 
 **現行結果（2026-12-23 收盤 272.27 美元）：加權目標價 216.81 美元（DCF 164.43、Comparable 269.19），上檔 −20.4%，評等中立。**
 
 **本版未做先驗。** 樣板：`software_ai/workday/`（按席位 SaaS、一月底會計年度）。沿用個股 DCF 標準規格 v1.1.4、高不確定性預估工作原則；評等規則為常設五級規則加收支關卡。公開 repo：只含公司與市場事實。
 
-**建置：** `WD=<工作目錄> TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/veeva/make_v01.sh`（`VDATE` 預設 20261224；`SENS=1 JOBS=1` 重跑敏感度與反解，約 90 案＋反解，每案整本以 LibreOffice 重算；`BANNED_WORDS_FILE` 指定非公開字樣清單，清單不進 repo）。成品 `dist/20261224_Veeva個股模型_v0.2.xlsx`／`.html`；閱讀頁 `markets/stock_pages/site/veeva.html`（v2.1）。輸入值的事實來源是 `data/inputs/in.csv`（一個輸入一列）；`veeva_inputs.py` 只放公式列、市場資料讀檔與結構；事實總帳 `data/facts_veeva.csv`（`facts_veeva.py` 產生）；研究包 `data/research_veeva.md`。
+**建置：** `WD=<工作目錄> TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/veeva/make_v01.sh`（`VDATE` 預設 20261230；`SENS=1 JOBS=1` 重跑敏感度與反解，約 90 案＋反解，每案整本以 LibreOffice 重算；`BANNED_WORDS_FILE` 指定非公開字樣清單，清單不進 repo）。成品 `dist/20261224_Veeva個股模型_v0.2.xlsx`／`.html`；閱讀頁 `markets/stock_pages/site/veeva.html`（v2.1）。輸入值的事實來源是 `data/inputs/in.csv`（一個輸入一列）；`veeva_inputs.py` 只放公式列、市場資料讀檔與結構；事實總帳 `data/facts_veeva.csv`（`facts_veeva.py` 產生）；研究包 `data/research_veeva.md`。
 
 **版本表（由建置成品產生，不手寫）：**
 
-<!-- version-table: dist/_待刪除/20261221_Veeva個股模型_v0.1.xlsx｜dist/20261224_Veeva個股模型_v0.2.xlsx -->
-| 項目 | v0.1 | v0.2 |
+<!-- version-table: dist/_待刪除/20261224_Veeva個股模型_v0.2.xlsx｜dist/20261230_Veeva個股模型_v0.3.xlsx -->
+| 項目 | v0.2 | v0.3 |
 |---|---|---|
-| 現價 | 270.53 | 274.38 |
-| DCF 目標價 | 158.18 | 164.41 |
-| Comparable 目標價 | 217.30 | 276.59 |
-| 加權目標價（上檔空間） | 187.74（-30.6%） | 220.50（-19.6%） |
-| 投資建議 | 放空 | 中立 |
-| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 10,567.0／10,314.4／9,988.0 | 10,854.1／10,593.6／10,257.2 |
+| 現價 | 274.38 | 274.38 |
+| DCF 目標價 | 164.41 | 164.41 |
+| Comparable 目標價 | 276.59 | 276.59 |
+| 加權目標價（上檔空間） | 220.50（-19.6%） | 220.50（-19.6%） |
+| 投資建議 | 中立 | 中立 |
+| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 10,854.1／10,593.6／10,257.2 | 10,854.1／10,593.6／10,257.2 |
 <!-- /version-table -->
 
 ## v0.2（2026-12-24；評等依據稽核修正；會改值）

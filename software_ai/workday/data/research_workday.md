@@ -69,9 +69,9 @@ Workday 提供雲端人資（HCM）與財務管理軟體，並以 AI 代理（Ag
 ## (7a) 市場輸入（2026-12-07 建置時讀共用資料檔）
 | 項目 | 數值 | 來源檔 |
 |---|---|---|
-| 現價 | 173.52（2026-12-04） | data/px/closes_20261204.csv |
-| 無風險利率 | 5.08%（2026-12-02） | data/market_params_20261204.json |
-| 同業中位 P/S（7 家） | 3.38（2026-12-04；逾期 0 家） | data/relmult_hist/out/peer_ps_20261204_workday.json |
+| 現價 | 167.04（2026-12-24） | data/px/closes_20261225.csv |
+| 無風險利率 | 5.08%（2026-12-02） | data/market_params_20261225.json |
+| 同業中位 P/S（7 家） | 3.42（2026-12-24；逾期 0 家） | data/relmult_hist/out/peer_ps_20261225_workday.json |
 | 相對倍數 geo_base | 0.7257（方法 v2） | data/relmult_hist/out/workday.json |
 
 季度實績：最近實績季為 Q3 FY2027（期末 2026-10-31；10-Q 與 8-K 新聞稿 2026-11-24）；Q4 FY2027 期末 2027-01-31，晚於今日。

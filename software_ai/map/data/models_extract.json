@@ -2641,67 +2641,67 @@
    "ticker": "ZS",
    "status": "ok",
    "html": {
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.html",
-    "name": "20261224_Zscaler個股模型_v0.4.html",
-    "date": "20261224",
-    "version": "v0.4",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.html",
+    "name": "20261230_Zscaler個股模型_v0.5.html",
+    "date": "20261230",
+    "version": "v0.5",
     "title": "Zscaler個股模型"
    },
-   "xlsx": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
-   "date": "2026-12-24",
-   "version": "v0.4",
+   "xlsx": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
+   "date": "2026-12-30",
+   "version": "v0.5",
    "title": "Zscaler個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 289.420013,
     "cell": "Val!B15",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "現價（2026-12-24 收盤）",
     "date": "2026-12-24"
    },
    "ccy": "USD",
    "dcf": {
-    "value": 44.5681760506913,
+    "value": 45.6424355616394,
     "cell": "Val!B17",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 463.702681844522,
+    "value": 466.757008097257,
     "cell": "Val!B18",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 254.135428947607,
+    "value": 256.199721829448,
     "cell": "Val!B16",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.121914803633131,
+    "value": -0.114782287604112,
     "cell": "Val!B20",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "加權目標價上檔空間"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B24",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B28",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
      "value": 7082.18564879152,
      "cell": "Val!B25",
-     "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+     "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
      "label": "入不敷出判定用（收支關卡：FY2027–FY2031 自由現金流扣股利合計，情境 B）"
     },
     "abc": {
@@ -2715,48 +2715,48 @@
       "Val!C26",
       "Val!D26"
      ],
-     "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+     "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
      "label": "收支關卡 A／B／C（FY2027–FY2031 自由現金流扣股利合計，US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+     "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
      "label": "入不敷出判定"
     }
    },
    "scen": {
     "values": [
-     267.034022653896,
-     256.608526441036,
-     236.290640254458
+     269.291488832793,
+     258.729155425102,
+     238.049087634796
     ],
     "cells": [
      "Val!B29",
      "Val!C29",
      "Val!D29"
     ],
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 132.224781712053,
+    "value": 135.396615212728,
     "cell": "Val!B32",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     157.562014453159,
-     137.108399989561,
-     97.1203124159304
+     161.344220960863,
+     140.397747182986,
+     99.4467455240786
     ],
     "cells": [
      "Val!B33",
      "Val!C33",
      "Val!D33"
     ],
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "情境 DCF（股票薪酬加回）目標價 A／B／C"
    },
    "sbc_note": null,
@@ -2771,7 +2771,7 @@
      "PL!K34",
      "PL_C!K34"
     ],
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
     "basis": "營收減推論成本",
     "unit": "百萬美元",
@@ -2789,13 +2789,13 @@
      ],
      "label": "合併營收",
      "year": 2032,
-     "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx"
+     "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx"
     }
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A63",
-    "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
+    "file": "software_ai/zscaler/dist/20261230_Zscaler個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬（SBC；現金流量表口徑，不含雇主薪資稅）占營收｜%｜Derived｜ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）（網址見模型） SBC 費用 821.9÷3,352.5｜G14 口徑統一（工作單第 2 節"
    },
@@ -6335,67 +6335,67 @@
    "ticker": "WDAY",
    "status": "ok",
    "html": {
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.html",
-    "name": "20261224_Workday個股模型_v0.2.html",
-    "date": "20261224",
-    "version": "v0.2",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.html",
+    "name": "20261230_Workday個股模型_v0.3.html",
+    "date": "20261230",
+    "version": "v0.3",
     "title": "Workday個股模型"
    },
-   "xlsx": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
-   "date": "2026-12-24",
-   "version": "v0.2",
+   "xlsx": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
+   "date": "2026-12-30",
+   "version": "v0.3",
    "title": "Workday個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 167.039993,
     "cell": "Val!B9",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "現價",
     "date": "2026-12-24"
    },
    "ccy": "USD",
    "dcf": {
-    "value": 131.469895827037,
+    "value": 131.093934779594,
     "cell": "Val!B6",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 121.827056232234,
+    "value": 121.474881156612,
     "cell": "Val!B7",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 126.648476029636,
+    "value": 126.284407968103,
     "cell": "Val!B8",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.241807463260396,
+    "value": -0.24398698958217,
     "cell": "Val!B11",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B15",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "估值評等（依加權目標價上檔空間；五級）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B18",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
      "value": 18877.6159228698,
      "cell": "Val!B16",
-     "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+     "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
      "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
     },
     "abc": {
@@ -6409,34 +6409,34 @@
       "Val!C20",
       "Val!D20"
      ],
-     "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+     "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
      "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
     },
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
      "cell": "Val!B17",
-     "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+     "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
      "label": "收支關卡判定"
     }
    },
    "scen": {
     "values": [
-     137.689739036415,
-     125.912418250642,
-     117.079328580843
+     137.293654152743,
+     125.550503143181,
+     116.742971433307
     ],
     "cells": [
      "Val!B25",
      "Val!C25",
      "Val!D25"
     ],
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
-    "value": 213.260830192036,
+    "value": 212.651629777283,
     "cell": "Val!B33",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
    },
    "sbc_abc": null,
@@ -6452,7 +6452,7 @@
      "Thesis!K67",
      "Thesis!K100"
     ],
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "label": "AI 淨效果（US$M）＝按任務營收 − 員工數減少損失 − 增量推論成本｜FY2032E，情境 A／B／C",
     "basis": "營收減推論成本",
     "unit": "百萬美元",
@@ -6470,18 +6470,18 @@
      ],
      "label": "營收",
      "year": 2032,
-     "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx"
+     "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx"
     }
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A119",
-    "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
+    "file": "software_ai/workday/dist/20261230_Workday個股模型_v0.3.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁；Q4 FY2026 SBC 為 FY 減 9M 推得）｜Q4 為單季預測"
    },
    "rel_used": {
-    "value": 0.725609290448023,
+    "value": 0.725609290448024,
     "cell": "In!E72",
     "weighted": false
    },
@@ -8818,22 +8818,22 @@
    "ticker": "VEEV",
    "status": "ok",
    "html": {
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.html",
-    "name": "20261224_Veeva個股模型_v0.2.html",
-    "date": "20261224",
-    "version": "v0.2",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.html",
+    "name": "20261230_Veeva個股模型_v0.3.html",
+    "date": "20261230",
+    "version": "v0.3",
     "title": "Veeva個股模型"
    },
-   "xlsx": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
-   "date": "2026-12-24",
-   "version": "v0.2",
+   "xlsx": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
+   "date": "2026-12-30",
+   "version": "v0.3",
    "title": "Veeva個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 274.380005,
     "cell": "Val!B9",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "現價",
     "date": "2026-12-24"
    },
@@ -8841,44 +8841,44 @@
    "dcf": {
     "value": 164.408331143542,
     "cell": "Val!B6",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 276.585334908419,
     "cell": "Val!B7",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
     "value": 220.49683302598,
     "cell": "Val!B8",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
     "value": -0.196381554749296,
     "cell": "Val!B11",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B15",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "估值評等（依加權目標價上檔空間；五級）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B18",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
      "value": 10593.5714704698,
      "cell": "Val!B16",
-     "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+     "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
      "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
     },
     "abc": {
@@ -8892,13 +8892,13 @@
       "Val!C20",
       "Val!D20"
      ],
-     "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+     "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
      "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
     },
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
      "cell": "Val!B17",
-     "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+     "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
      "label": "收支關卡判定"
     }
    },
@@ -8913,13 +8913,13 @@
      "Val!C25",
      "Val!D25"
     ],
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
     "value": 205.950580002925,
     "cell": "Val!B33",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
    },
    "sbc_abc": null,
@@ -8935,7 +8935,7 @@
      "Thesis!K82",
      "Thesis!K120"
     ],
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "label": "AI 淨效果（US$M）＝AI 加價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C",
     "basis": "營收減推論成本",
     "unit": "百萬美元",
@@ -8953,13 +8953,13 @@
      ],
      "label": "營收",
      "year": 2032,
-     "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx"
+     "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx"
     }
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A130",
-    "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
+    "file": "software_ai/veeva/dist/20261230_Veeva個股模型_v0.3.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
    },

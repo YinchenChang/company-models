@@ -861,7 +861,7 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 
 **區間穩健性：{'不穩健' if unstable else '穩健'}。** 單一輸入取敏感度低／高值或只看單一情境時，{len(unstable)} 案的估值評等不同於基準（{g(f"B{VR['rt']}")}）：{'；'.join(f"{c['drv']}（{c['set']}）→ {c['rt']}（{f2(c['tp'])}）" for c in unstable[:12])}{'……' if len(unstable) > 12 else ''}。評等只在點值成立的部分應視為判斷題。收支關卡（情境 B）在 {len(gneg)} 個案例改變正負號。
 
-## 估值（評價日 2026-12-31；目標時點 2027-11-20；RMB m，每 ADS 為美元）
+## 估值（評價日 2026-12-31；目標時點 2027-12-24；RMB m，每 ADS 為美元）
 | 情境 | 本業 EV | 愛奇藝 EV | Apollo Go DCF | 目標時點淨現金 | 實體 AI 每 ADS | 情境目標價 | 收支關卡 FY26–30 |
 |---|---|---|---|---|---|---|---|
 {scn}
@@ -1055,7 +1055,7 @@ def main():
         gt.append(f"情境 {s} `{f}`＝{v:,.0f}（PL 五格相加 {s5:,.0f}）")
     nn, bad = name_scan(X)
     # 單位：倍數一倍 ≈ 每 ADS 美元
-    mstep = wbv["PL"][f"G{PR['B']['gbxop']}"].value * 0.5 * (1 - in_val("hd", "base")) / (2743 / 8) / in_val("fx", "base")
+    mstep = wbv["PL"][f"H{PR['B']['gbxop']}"].value * 0.5 * (1 - in_val("hd", "base")) / (2743 / 8) / in_val("fx", "base")
     extra = dict(ltd0=res["ltd_k_lo"], w9=r9, wacc0=base["wacc"], gate_txt="；".join(gt), names_n=nn, names_bad=len(bad), mult_step=mstep)
     json.dump(dict(build_id=bid, base=base, cases=cases, revs=revs, fp=sens["fp"], fpsum=sens["fpsum"], extra={k: v for k, v in extra.items()}), open(os.path.join(HERE, "sens.json"), "w"), ensure_ascii=False, indent=1, default=str)
     json.dump(dict(company="百度 Baidu", ticker="BIDU", model_sheet="PL",

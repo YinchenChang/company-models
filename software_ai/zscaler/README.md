@@ -82,7 +82,7 @@
 
 **結構：** README、In、Q、Hist、TK、PL（情境 B）、PL_A、PL_C、Val、RevDCF、Recon、Sens、RelHist、Sources。官方分部只有一個、損益表只有單一營收線（10-K FY2026），`segments.json` 官方分部列為「合併營收」；地理（美國、EMEA、亞太、其他）為揭露細項，只在 Hist 頁記錄並以核對列檢查，不建模。估值＝FCFF DCF（至 FY2032，股票薪酬費用化、期中折現、RONIC＝WACC）與同業 P/S Comparable 各半；三情境 25／50／25。
 
-**檔案：** `build_zscaler.py`（Excel 產生器，全部活公式）、`gen_html_json.py`（依列標籤產生 `html.json`）、`scan_excel_compat.py`、`segments.json`、`make_zscaler.sh`、`data/`（`research_zscaler.md`、`facts_zscaler.csv`、`make_research.py`、`tokenomics_snapshot_v22.6.json`、`tk_names.txt`、`sens_v05_20261230.json`（舊版在 `data/_待刪除/`）、`decomp_v03.json`＋`make_decomp.py`（影響拆解））、`dist/`。共用位置（各一家一檔）：`software_ai/data/relmult_hist/companies.d/zscaler.json`、`peer_ps.d/20261127/zscaler.csv`（`out/` 內兩個 json 為共用庫工具產生）。　v0.1 成品（原始 git 檔）放在 `dist/_待刪除/`，待專案負責人確認後刪除；`dist/` 只留 v0.4 的 `.xlsx` 與 `.html`。
+**檔案：** `build_zscaler.py`（Excel 產生器，全部活公式）、`gen_html_json.py`（依列標籤產生 `html.json`）、`scan_excel_compat.py`、`segments.json`、`make_zscaler.sh`、`data/`（`research_zscaler.md`、`facts_zscaler.csv`、`make_research.py`、`tokenomics_snapshot_v22.6.json`、`tk_names.txt`、`sens_v05_20261230.json`（舊版在 `data/_待刪除/`）、`decomp_v03.json`＋`make_decomp.py`（影響拆解））、`dist/`。共用位置（各一家一檔）：`software_ai/data/relmult_hist/companies.d/zscaler.json`、`peer_ps.d/20261127/zscaler.csv`（`out/` 內兩個 json 為共用庫工具產生）。　v0.1 成品（原始 git 檔）放在 `dist/_待刪除/`，待專案負責人確認後刪除；`dist/` 只留 v0.5 的 `.xlsx` 與 `.html`。
 
 ## 主要輸出（情境 B 與三情境加權；v0.3 紀錄）
 - 現價 264.94（2026-12-02 收盤；共用資料檔 `software_ai/data/px/closes_20261202.csv`）。無風險利率 5.08%（共用資料檔 `market_params_20261202.json`，與現價日同日）。同業中位 P/S 13.78（7 家，價格日 2026-12-02，0 家逾期）。

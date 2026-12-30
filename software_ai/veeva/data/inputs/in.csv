@@ -11,7 +11,7 @@ sh_wd,167.65,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/13930
 sh_alt,0,0／1,Assumed,0,1,DCF 標準規格 3a：差距超過 1% 時放一個 Sens 案,,股數口徑切換（0＝流通股＋RSU 全額＋選擇權庫藏股法；1＝最近一期稀釋加權股數；只用於敏感度）,,
 cash_0,7727.203,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03） 資產負債表：現金 1,869.028＋短期投資 5,858.175＝7,727.203",,現金、現金等價物與短期投資（2026-10-31）,,source
 acq_cash,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 後續事項：未見評價日後交割的併購（未找到）,,（保留列）評價日後併購現金：未見,,source
-strat_inv,0.0,US$M,Assumed,0.0,54.1,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 資產負債表與附註：未見非流通權益投資單列（其他長期資產 54.1 未拆分，未找到）,,非流通權益投資帳面值,,source
+strat_inv,0.0,US$M,Assumed,0.0,51.798,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 資產負債表與附註：未見非流通權益投資單列（其他長期資產 54.1 未拆分，未找到）,,非流通權益投資帳面值,,source
 debt_0,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03） 資產負債表：無借款科目；10-Q 流動性一節『financed our operations primarily through cash generated from operations』,,債務本金（2026-10-31）,,source
 kd_pre,0.0,%,Verified,,,無債務（同上）,,稅前債務成本（無債務；權重 0）,,
 sh_eps0,167.7,百萬股,Derived,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Q3 稀釋加權 167.650、基本加權 162.661；Q4 假設與 Q3 持平,,Q4 FY2027 稀釋加權股數（EPS 用）,,source

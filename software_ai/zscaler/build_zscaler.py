@@ -298,6 +298,7 @@ inp("dl_crwd_tp", ("CRWD 個股模型 v0.2.2 加權目標價（獨立經營口�
 inp("dl_fee", "ZS 付 CRWD 終止費（特定情形）", "US$M", None, 1400, None, "Verified", SRC["DEAL2"], "合併協議全文（附件 2.1，https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803dex21.htm ）第 11.04(b) 條：終止費只有 Zscaler 付給 CrowdStrike 一種；反壟斷不過或期限屆滿，CrowdStrike 都沒有約定費用，Zscaler 股東沒有補償。公司預期 CrowdStrike FY2028 下半年（約 2027 年 8 月至 2028 年 1 月）交割；外部期限 2027-11-23（反壟斷條件未滿足時自動延至 2028-02-23；美國政府停擺另逐日延長，合計最多 60 天）", INC_DEAL, N0)
 inp("dl_p", "併購交割機率（只用於併購加權對照）", "%", 0.80, 0.90, 0.95, "Assumed", "參考 2026-12-18 現價對換股價值折讓約 2%：市價隱含約九成；沒有監管審查結果或股東表決可佐證", "區間 80%–95%；只影響 Val 頁併購加權對照，不影響加權目標價，所以 Sens 案的目標價不變", "", PCT)
 inp("dl_csh", "CRWD 流通股數（2026-11-19，10-Q 封面）", "百萬股", None, 1030.596521, None, "Verified", "CrowdStrike 10-Q（季度截至 2026-10-31；accession 0001535527-26-000038）封面；同 software_ai/crowdstrike/data/inputs/in.csv 的 sh_out", "算 20% 發行上限用；只作對照，不進模型", "", "#,##0.0")
+inp("dl_zsh", "ZS 最新完全稀釋股數（流通 2026-11-25＋RSU、PSA、選擇權 2026-10-31；只用於增發上限檢查）", "百萬股", None, "=164.12871+11.866+1.120+0.125", None, "Derived", SRC["Q27Q1"] + "；封面 164,128,710 股；Note 12、14：RSU 11,866 千、PSA（目標）1,120 千、選擇權 125 千", "交割看最新股數，所以不用評價日（2026-07-31）的股數；只作對照，不進模型", "", "#,##0.0")
 
 # ====================================================================== 歷史（Hist 頁）
 # 鍵: (項目, 單位, {年: 值}, 標記, 來源縮寫, 誘因)
@@ -950,7 +951,7 @@ def valuation(wb, S, RW):
     put("dtr", "上列對應的評等（CRWD 用本庫模型目標價）", *["=" + tier_f("(%s{dtt}/$B{px}-1)" % c) for c in "BCD"])
     put("dbe", "CRWD 用本庫模型目標價時，交割機率超過多少就變放空", "=IF(B{tp}>0.75*B{px},(B{tp}-0.75*B{px})/(B{tp}-B{dtv}),0)", fmt="0%")
     put("dcr", "本庫對 CrowdStrike 的估值評等（目標價 ÷ 市價 − 1 的級距）", "=" + tier_f("(dl_crwd_tp/dl_crwd-1)"))
-    put("dcp", "換股需發行的 CRWD 股數 ÷ 20% 上限（流通股＋未歸屬 RSU、PSA、選擇權）", "=dl_ratio*(sh_out+rsu+psu+opt)/(0.2*dl_csh)", fmt="0.0%", note="Derived，粗算；另計可轉債 if-converted 約 3.9 百萬股時更接近上限。超過時降低換股比例、差額以現金補足，總值大致不變")
+    put("dcp", "換股需發行的 CRWD 股數 ÷ 20% 上限（流通股＋未歸屬 RSU、PSA、選擇權）", "=dl_ratio*dl_zsh/(0.2*dl_csh)", fmt="0.0%", note="Derived，粗算；另計可轉債 if-converted 約 3.9 百萬股時更接近上限。超過時降低換股比例、差額以現金補足，總值大致不變")
     put("dm2", "破局改回到未受干擾價 194.34：併購加權價值（CRWD 用市價）", *["=%s{dp}*$B{dmv}+(1-%s{dp})*dl_unaff" % (c, c) for c in "BCD"])
     put("dm2r", "上列對應的評等（破局回未受干擾價，CRWD 用市價）", *["=" + tier_f("(%s{dm2}/$B{px}-1)" % c) for c in "BCD"])
     put("dt2", "破局改回到未受干擾價 194.34：併購加權價值（CRWD 用本庫模型目標價）", *["=%s{dp}*$B{dtv}+(1-%s{dp})*dl_unaff" % (c, c) for c in "BCD"])
@@ -1419,7 +1420,7 @@ def sources(ws):
     r = 3
     for k, v in SRC.items():
         ws.cell(r, 1, k); ws.cell(r, 2, v); r += 1
-    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29；v0.3 補：SEC EDGAR 10-Q（2026-12-03 讀取）、共用資料檔 software_ai/data 收盤；v0.4 補：2026-12-24 以網頁讀取工具再讀合併協議 8-K、聯合新聞稿與 FY2027 Q1 新聞稿，並查 SEC 申報清單到 2026-12-23（沒有 S-4、股東會日期或反壟斷結果）；合併協議全文（附件 2.1）的終止條款已讀", "software_ai/unit_economics/data/tk_snapshot.json（Tokenomics v22.0）；本模型副本 data/tokenomics_snapshot_v22.0.json"]:
+    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29；v0.3 補：SEC EDGAR 10-Q（2026-12-03 讀取）、共用資料檔 software_ai/data 收盤；v0.4 補：2026-12-24 以網頁讀取工具再讀合併協議 8-K、聯合新聞稿與 FY2027 Q1 新聞稿，並查 SEC 申報清單到 2026-12-23（沒有 S-4、股東會日期或反壟斷結果）；合併協議全文（附件 2.1）的終止條款已讀", "software_ai/unit_economics/data/tk_snapshot.json（單位經濟共用檔，Tokenomics v22.0）；本模型自己讀 data/tokenomics_snapshot_v22.6.json（v22.6）"]:
         ws.cell(r, 2, t); r += 1
     ws.column_dimensions["B"].width = 160
 

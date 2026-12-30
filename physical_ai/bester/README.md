@@ -8,7 +8,7 @@
 
 **未完成項目：** (1) FY2023 損益與各年現金流（折舊除外）仍取自資料商標準化報表，分梯次營收取自券商轉錄；(2) FY2023、FY2024 分梯次營收未取得（FY2024 第一梯次以年增率回推）；(3) 年報分產品口徑（汽車零部件、智能裝備及工裝、其他零部件、其他收入）FY2025 金額未取得；(4) 人形絲杠客戶、單價、產能未揭露（網路文章的客戶與產能說法自相矛盾，只作對照）；(5) 在觀察名單：現價與同業倍數停在 2026-11-20，不隨每週換價。
 
-- 成品：`dist/20261230_貝斯特個股模型_v0.2.xlsx`（build_id `v0.2+1d4f873d`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261230_貝斯特個股模型_v0.2.html`
+- 成品：`dist/20261230_貝斯特個股模型_v0.2.xlsx`（build_id `v0.2+d5e6e56b`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261230_貝斯特個股模型_v0.2.html`
 - 建置：`python3 physical_ai/bester/build_bester.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/bester/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/bester`，再跑 `tools/company_html/check_company_html.py physical_ai/bester` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-30（三季報 2026-10-22、券商點評 2026-11-06）｜成品日 2026-12-30｜股價基準日 2026-11-20（收盤 14.00 元）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。深圳創業板。股數 502.32 百萬股（2026-09-30 股本），歷史 EPS 以同一股本回溯。
@@ -107,7 +107,7 @@
 - **WACC：** 負債只計有息借款與租賃負債 0.0 百萬元（無），WACC＝ke；β＝本公司（資料商 0.60）與同業中位數兩來源 Blume 調整後中位數。WACC 6.27% 偏低，主因中國 rf 1.61% 與 β 低；WACC 改為 9% 的結果見上。
 - **rf 逾期：** 中國 10 年期國債 1.61% 為 2026-11-05 值（跨模型一致）。
 - **協調檔：** 實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics；相關條文不適用。
-- **獨立核對：** v0.2 的改動由未參與製作者核對。
+- **獨立核對：** v0.2 的改值與目標價已由未參與製作的代理核對（2026-12-30）。
 
 ## 資料來源
 

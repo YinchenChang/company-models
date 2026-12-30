@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v0.2.6",
+  "version": "v0.2.7",
   "built": "2026-12-26",
   "position_book": "AI軟體地圖_產業地位_v0.2.xlsx",
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
@@ -6424,78 +6424,78 @@
    "price": {
     "value": 289.420013,
     "cell": "Val!B15",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "現價（2026-12-24 收盤）",
     "date": "2026-12-24"
    },
    "dcf": {
-    "value": 44.5681760506913,
+    "value": 45.6424355616394,
     "cell": "Val!B17",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 463.702681844522,
+    "value": 466.757008097257,
     "cell": "Val!B18",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 254.135428947607,
+    "value": 256.199721829448,
     "cell": "Val!B16",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.121914803633131,
+    "value": -0.114782287604112,
     "cell": "Val!B20",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "加權目標價上檔空間"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B24",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B28",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     267.034022653896,
-     256.608526441036,
-     236.290640254458
+     269.291488832793,
+     258.729155425102,
+     238.049087634796
     ],
     "cells": [
      "Val!B29",
      "Val!C29",
      "Val!D29"
     ],
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 132.224781712053,
+    "value": 135.396615212728,
     "cell": "Val!B32",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     157.562014453159,
-     137.108399989561,
-     97.1203124159304
+     161.344220960863,
+     140.397747182986,
+     99.4467455240786
     ],
     "cells": [
      "Val!B33",
      "Val!C33",
      "Val!D33"
     ],
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "情境 DCF（股票薪酬加回）目標價 A／B／C"
    },
    "ai_net": {
@@ -6509,7 +6509,7 @@
      "PL!K34",
      "PL_C!K34"
     ],
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
     "basis": "營收減推論成本",
     "unit": "百萬美元",
@@ -6527,22 +6527,22 @@
      ],
      "label": "合併營收",
      "year": 2032,
-     "file": "Zscaler個股模型 v0.4"
+     "file": "Zscaler個股模型 v0.5"
     }
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A63",
-    "file": "Zscaler個股模型 v0.4",
+    "file": "Zscaler個股模型 v0.5",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬（SBC；現金流量表口徑，不含雇主薪資稅）占營收｜%｜Derived｜ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）（網址見模型） SBC 費用 821.9÷3,352.5｜口徑統一"
    },
-   "version": "v0.4",
-   "date": "2026-12-24",
+   "version": "v0.5",
+   "date": "2026-12-30",
    "sbc_note": null,
    "missing": [],
-   "model_name": "Zscaler個股模型 v0.4",
-   "xlsx": "20261224_Zscaler個股模型_v0.4.xlsx",
+   "model_name": "Zscaler個股模型 v0.5",
+   "xlsx": "20261230_Zscaler個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 0.953374825575263,
     "cell": "In!E109",
@@ -6552,7 +6552,7 @@
     "basis": {
      "value": 7082.18564879152,
      "cell": "Val!B25",
-     "file": "Zscaler個股模型 v0.4",
+     "file": "Zscaler個股模型 v0.5",
      "label": "入不敷出判定用（收支關卡：FY2027–FY2031 自由現金流扣股利合計，情境 B）"
     },
     "abc": {
@@ -6566,13 +6566,13 @@
       "Val!C26",
       "Val!D26"
      ],
-     "file": "Zscaler個股模型 v0.4",
+     "file": "Zscaler個股模型 v0.5",
      "label": "收支關卡 A／B／C（FY2027–FY2031 自由現金流扣股利合計，US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "Zscaler個股模型 v0.4",
+     "file": "Zscaler個股模型 v0.5",
      "label": "入不敷出判定"
     },
     "status": "通過",
@@ -6616,8 +6616,8 @@
    },
    "methods": {
     "kind": "一買一空",
-    "dcf_up": -0.8460086585280773,
-    "comp_up": 0.6021790512618144,
+    "dcf_up": -0.8422968920202508,
+    "comp_up": 0.6127323168120273,
     "dcf_band": "強力放空",
     "comp_band": "強力買進"
    },
@@ -10397,64 +10397,64 @@
    "price": {
     "value": 167.039993,
     "cell": "Val!B9",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "現價",
     "date": "2026-12-24"
    },
    "dcf": {
-    "value": 131.469895827037,
+    "value": 131.093934779594,
     "cell": "Val!B6",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 121.827056232234,
+    "value": 121.474881156612,
     "cell": "Val!B7",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 126.648476029636,
+    "value": 126.284407968103,
     "cell": "Val!B8",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.241807463260396,
+    "value": -0.24398698958217,
     "cell": "Val!B11",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B15",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "估值評等（依加權目標價上檔空間；五級）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B18",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     137.689739036415,
-     125.912418250642,
-     117.079328580843
+     137.293654152743,
+     125.550503143181,
+     116.742971433307
     ],
     "cells": [
      "Val!B25",
      "Val!C25",
      "Val!D25"
     ],
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
-    "value": 213.260830192036,
+    "value": 212.651629777283,
     "cell": "Val!B33",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
    },
    "sbc_abc": null,
@@ -10469,7 +10469,7 @@
      "Thesis!K67",
      "Thesis!K100"
     ],
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "label": "AI 淨效果（US$M）＝按任務營收 − 員工數減少損失 − 增量推論成本｜FY2032E，情境 A／B／C",
     "basis": "營收減推論成本",
     "unit": "百萬美元",
@@ -10487,24 +10487,24 @@
      ],
      "label": "營收",
      "year": 2032,
-     "file": "Workday個股模型 v0.2"
+     "file": "Workday個股模型 v0.3"
     }
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A119",
-    "file": "Workday個股模型 v0.2",
+    "file": "Workday個股模型 v0.3",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁；Q4 FY2026 SBC 為 FY 減 9M 推得）｜Q4 為單季預測"
    },
-   "version": "v0.2",
-   "date": "2026-12-24",
+   "version": "v0.3",
+   "date": "2026-12-30",
    "sbc_note": null,
    "missing": [],
-   "model_name": "Workday個股模型 v0.2",
-   "xlsx": "20261224_Workday個股模型_v0.2.xlsx",
+   "model_name": "Workday個股模型 v0.3",
+   "xlsx": "20261230_Workday個股模型_v0.3.xlsx",
    "rel_used": {
-    "value": 0.725609290448023,
+    "value": 0.725609290448024,
     "cell": "In!E72",
     "weighted": false
    },
@@ -10512,7 +10512,7 @@
     "basis": {
      "value": 18877.6159228698,
      "cell": "Val!B16",
-     "file": "Workday個股模型 v0.2",
+     "file": "Workday個股模型 v0.3",
      "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
     },
     "abc": {
@@ -10526,13 +10526,13 @@
       "Val!C20",
       "Val!D20"
      ],
-     "file": "Workday個股模型 v0.2",
+     "file": "Workday個股模型 v0.3",
      "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
     },
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
      "cell": "Val!B17",
-     "file": "Workday個股模型 v0.2",
+     "file": "Workday個股模型 v0.3",
      "label": "收支關卡判定"
     },
     "status": "通過",
@@ -10576,8 +10576,8 @@
    },
    "methods": {
     "kind": "只有一種有方向",
-    "dcf_up": -0.21294359832116982,
-    "comp_up": -0.2706713281996247,
+    "dcf_up": -0.21519432307690534,
+    "comp_up": -0.2727796560874377,
     "dcf_band": "中立",
     "comp_band": "放空"
    },
@@ -10585,8 +10585,8 @@
     "level": "還不能判斷",
     "why": "對同業的倍數由 0.73 倍降到 0.68 倍以下就變放空",
     "date": "2026-12-25",
-    "near": "離「中立／放空」分界只差 0.8 個百分點",
-    "edge": "離「中立／放空」分界只差 0.8 個百分點"
+    "near": "離「中立／放空」分界只差 0.6 個百分點",
+    "edge": "離「中立／放空」分界只差 0.6 個百分點"
    },
    "ai_pct": [
     0.07368217989953778,
@@ -13074,44 +13074,44 @@
    "price": {
     "value": 274.380005,
     "cell": "Val!B9",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "現價",
     "date": "2026-12-24"
    },
    "dcf": {
     "value": 164.408331143542,
     "cell": "Val!B6",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 276.585334908419,
     "cell": "Val!B7",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
     "value": 220.49683302598,
     "cell": "Val!B8",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
     "value": -0.196381554749296,
     "cell": "Val!B11",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B15",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "估值評等（依加權目標價上檔空間；五級）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B18",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "投資建議"
    },
    "scen": {
@@ -13125,13 +13125,13 @@
      "Val!C25",
      "Val!D25"
     ],
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
     "value": 205.950580002925,
     "cell": "Val!B33",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
    },
    "sbc_abc": null,
@@ -13146,7 +13146,7 @@
      "Thesis!K82",
      "Thesis!K120"
     ],
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "label": "AI 淨效果（US$M）＝AI 加價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C",
     "basis": "營收減推論成本",
     "unit": "百萬美元",
@@ -13164,22 +13164,22 @@
      ],
      "label": "營收",
      "year": 2032,
-     "file": "Veeva個股模型 v0.2"
+     "file": "Veeva個股模型 v0.3"
     }
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A130",
-    "file": "Veeva個股模型 v0.2",
+    "file": "Veeva個股模型 v0.3",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
    },
-   "version": "v0.2",
-   "date": "2026-12-24",
+   "version": "v0.3",
+   "date": "2026-12-30",
    "sbc_note": null,
    "missing": [],
-   "model_name": "Veeva個股模型 v0.2",
-   "xlsx": "20261224_Veeva個股模型_v0.2.xlsx",
+   "model_name": "Veeva個股模型 v0.3",
+   "xlsx": "20261230_Veeva個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 2.3158987037121,
     "cell": "In!E77",
@@ -13189,7 +13189,7 @@
     "basis": {
      "value": 10593.5714704698,
      "cell": "Val!B16",
-     "file": "Veeva個股模型 v0.2",
+     "file": "Veeva個股模型 v0.3",
      "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
     },
     "abc": {
@@ -13203,13 +13203,13 @@
       "Val!C20",
       "Val!D20"
      ],
-     "file": "Veeva個股模型 v0.2",
+     "file": "Veeva個股模型 v0.3",
      "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
     },
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
      "cell": "Val!B17",
-     "file": "Veeva個股模型 v0.2",
+     "file": "Veeva個股模型 v0.3",
      "label": "收支關卡判定"
     },
     "status": "通過",
@@ -19368,13 +19368,13 @@
    "sections": {
     "公司在做什麼": "<ul><li>商業解決方案：藥廠業務代表用的 CRM（客戶關係管理軟體）、資料雲、Crossix、PromoMats 等，按使用者席位計價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>研發與品質解決方案：臨床營運、電子資料擷取（EDC）、藥物安全、品質與法規文件的 Vault 平台，按使用者或研究與產品計價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司只有單一營運分部；營收按「訂閱」與「專業服務」揭露，另揭露兩個產品領域的訂閱營收<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI：Vault AI 代理採「簡單 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)，Interested-party／Verified\">10%</span> 加價」定價；Falcon 代理平台的 MLR（醫藥法規審查）已上線，使用第三方大型語言模型；AI 營收與採用率未揭露。</li><li>與 Salesforce 的平台協議 2025-09-01 到期，過渡期至 2030-09-01；Veeva 正把客戶由舊 CRM 移到自有的 Vault CRM<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<p>FY2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)，Verified\">3,195.3</span> 百萬美元。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>訂閱：商業解決方案</td><td>CRM、資料雲、Crossix、PromoMats 等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝1,257.6÷3,195.3，換算\">39.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；占比＝1,257.6÷3,195.3，換算\">1,257.6</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>訂閱：研發與品質解決方案</td><td>臨床、安全、品質、法規 Vault</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">44.6%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">1,426.6</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>專業服務與其他</td><td>導入、遷移與顧問</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">16.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)；換算\">511.1</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>合計</td><td>US GAAP 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">100%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">3,195.3</span> 百萬美元）</td><td>FY2026</td></tr></tbody></table></div><ul><li>研發與品質訂閱 FY2024→FY2026 由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(8)，Derived\">905.8</span> 升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(8)，Derived\">1,426.6</span> 百萬美元（年複合約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(8)，Derived\">25%</span>），Q3 FY2027 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(8)，Derived\">18.0%</span>；商業解決方案訂閱 Q3 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(8)，Derived\">13.9%</span>。</li><li>非 GAAP 營業利益率 FY2024→FY2026 由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)，Verified／Derived\">35.6%</span> 升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)，Verified／Derived\">44.9%</span>，近四季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)，Verified／Derived\">44.8%</span> 已持平；股票薪酬占營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)，Verified／Derived\">14%</span>。</li><li>無債務，現金與短期投資 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)，Verified\">7,727</span> 百萬美元（2026-10-31）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>在本圖歸在「垂直軟體與專業資訊（法律、醫療、金融、政府）」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">1,552</span> 家（商業 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">767</span>、研發與品質 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">1,196</span>，2026-01-31）；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">10</span> 大客戶占總營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">28%</span>，無單一客戶逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">10%</span>。</li><li>前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Interested-party\">20</span> 大藥廠的 CRM 決定已全部完成，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Interested-party\">14</span> 家承諾 Vault CRM，逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Interested-party\">200</span> 家上線。</li><li>現價日 P/S 為同業中位的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.2 In!E59、E76，Derived\">2.71 倍</span>，高於近 20 季相對值的最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.2 In!E59、E76，Derived\">2.63</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在本圖歸在「垂直軟體與專業資訊（法律、醫療、金融、政府）」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">1,552</span> 家（商業 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">767</span>、研發與品質 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">1,196</span>，2026-01-31）；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">10</span> 大客戶占總營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">28%</span>，無單一客戶逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">10%</span>。</li><li>前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Interested-party\">20</span> 大藥廠的 CRM 決定已全部完成，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Interested-party\">14</span> 家承諾 Vault CRM，逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Interested-party\">200</span> 家上線。</li><li>現價日 P/S 為同業中位的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.3 In!E59、E76，Derived\">2.71 倍</span>，高於近 20 季相對值的最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.3 In!E59、E76，Derived\">2.63</span>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>公司說法：2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (9)(10)，Interested-party\">60 億</span>美元年化營收規模目標（定義未找到）。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Salesforce（CRM）</td><td>CRM 直接競爭者；同為按席位 SaaS</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">2.75 倍</span>；本圖另列</td></tr><tr><td>IQVIA（IQV）</td><td>生技醫藥資料與商業軟體；營收以 CRO 服務為主</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">2.63 倍</span></td></tr><tr><td>Workday（WDAY）、ServiceNow（NOW）</td><td>按席位企業 SaaS、工作流平台</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">3.81</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">5.40 倍</span>；本圖另列</td></tr><tr><td>Thomson Reuters、RELX、Wolters Kluwer、Verisk</td><td>垂直專業資訊與受監管產業資料</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">5.89</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">5.82</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">3.57</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">8.69 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.2 In!E55、E58，Derived\">4.61 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.2 In!E55、E58，Derived\">8</span> 家），Veeva <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.2 In!E55、E58，Derived\">12.48 倍</span>（2026-12-24 現價口徑）。</li><li>Salesforce 已宣布部分大型 Veeva CRM 客戶承諾轉用其 CRM；IQVIA 把 CRM 軟體授權給 Salesforce；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)，Verified\">20</span> 大藥廠中 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)，Verified\">6</span> 家未承諾 Vault CRM。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Salesforce（CRM）</td><td>CRM 直接競爭者；同為按席位 SaaS</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">2.75 倍</span>；本圖另列</td></tr><tr><td>IQVIA（IQV）</td><td>生技醫藥資料與商業軟體；營收以 CRO 服務為主</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">2.63 倍</span></td></tr><tr><td>Workday（WDAY）、ServiceNow（NOW）</td><td>按席位企業 SaaS、工作流平台</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">3.81</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">5.40 倍</span>；本圖另列</td></tr><tr><td>Thomson Reuters、RELX、Wolters Kluwer、Verisk</td><td>垂直專業資訊與受監管產業資料</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">5.89</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">5.82</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">3.57</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">8.69 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.3 In!E55、E58，Derived\">4.61 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.3 In!E55、E58，Derived\">8</span> 家），Veeva <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.3 In!E55、E58，Derived\">12.48 倍</span>（2026-12-24 現價口徑）。</li><li>Salesforce 已宣布部分大型 Veeva CRM 客戶承諾轉用其 CRM；IQVIA 把 CRM 軟體授權給 Salesforce；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)，Verified\">20</span> 大藥廠中 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)，Verified\">6</span> 家未承諾 Vault CRM。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">10</span> 大客戶占總營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">28%</span>，無單一客戶逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)，Verified\">10%</span>（FY2024–FY2026）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>公司不列具名客戶；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (9)\">20</span> 大藥廠占 CRM 營收比例亦未揭露</td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補代理委託書主要股東表）。</li></ul>",
     "近期重大事件": "<ul><li>2026-12-03｜Q3 FY2027 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(5)，Verified／Interested-party\">953.4</span> 百萬美元；Vault AI 代理「<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(5)，Verified／Interested-party\">10%</span> 加價」；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(5)，Verified／Interested-party\">20</span> 大藥廠 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(4)(5)，Verified／Interested-party\">14</span> 家承諾 Vault CRM</li><li>2026-12｜10-Q（Q3 FY2027）風險因子：Salesforce 稱部分大型 Veeva CRM 客戶承諾轉用其 CRM<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)，Verified\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "需要觀察的事項": "<ul><li>業務代表人數與 CRM 席位｜AI 侵蝕按席位計價的直接量，目前沒有產業統計與公司揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(9)\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>Vault CRM 轉換與 Salesforce 流失｜前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(9)\">20</span> 大中 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(9)\">6</span> 家未承諾，流失比例為假設｜Q4 FY2027 財報（期末 2027-01-31 之後）</li><li>AI 代理營收與採用率｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">10%</span> 加價的適用範圍未揭露，模型以採用率情境代入｜公司揭露時</li><li>增量營業利益率｜非 GAAP 利益率已持平在約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果；研究檔 (6)\">45%</span>，模型反解顯示評等對此敏感｜FY2028 指引</li><li>相對同業的 P/S 倍數｜現行相對值高於近 20 季最高<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.2 In!E59、E76\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li></ul>",
+    "需要觀察的事項": "<ul><li>業務代表人數與 CRM 席位｜AI 侵蝕按席位計價的直接量，目前沒有產業統計與公司揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(9)\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>Vault CRM 轉換與 Salesforce 流失｜前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(9)\">20</span> 大中 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(9)\">6</span> 家未承諾，流失比例為假設｜Q4 FY2027 財報（期末 2027-01-31 之後）</li><li>AI 代理營收與採用率｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">10%</span> 加價的適用範圍未揭露，模型以採用率情境代入｜公司揭露時</li><li>增量營業利益率｜非 GAAP 利益率已持平在約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 結果；研究檔 (6)\">45%</span>，模型反解顯示評等對此敏感｜FY2028 指引</li><li>相對同業的 P/S 倍數｜現行相對值高於近 20 季最高<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：Veeva個股模型 v0.3 In!E59、E76\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li></ul>",
     "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；模型資料檔；模型資料檔；產業地位資料</li></ol>"
    },
    "notes": {
@@ -19401,14 +19401,14 @@
      "本專案：產業地位資料",
      "本專案：研究檔 (4)，Verified",
      "本專案：研究檔 (4)，Interested-party",
-     "本專案：Veeva個股模型 v0.2 In!E59、E76，Derived"
+     "本專案：Veeva個股模型 v0.3 In!E59、E76，Derived"
     ],
     "管理層與經營風格": [
      "本專案：研究檔 (9)(10)，Interested-party"
     ],
     "同業與競爭態勢": [
      "本專案：模型資料檔",
-     "本專案：Veeva個股模型 v0.2 In!E55、E58，Derived",
+     "本專案：Veeva個股模型 v0.3 In!E55、E58，Derived",
      "本專案：研究檔 (8)，Verified"
     ],
     "主要客戶": [
@@ -19424,7 +19424,7 @@
      "本專案：研究檔 (8)(9)",
      "本專案：研究檔 (5)",
      "本專案：模型說明 結果；研究檔 (6)",
-     "本專案：Veeva個股模型 v0.2 In!E59、E76"
+     "本專案：Veeva個股模型 v0.3 In!E59、E76"
     ]
    },
    "missing": []
@@ -19531,13 +19531,13 @@
    "sections": {
     "公司在做什麼": "<ul><li>賣雲端原生的資安平台：把企業員工上網與連回公司應用的流量先導到公司的雲端節點檢查，取代傳統防火牆與 VPN（遠端連線通道）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)\" aria-label=\"出處\">ⓘ</sup>。</li><li>核心是安全網路閘道與私有應用存取，往外擴到資料保護、資安營運（2025-08 併入 Red Canary，提供託管偵測與回應〔MDR〕）與 AI 資安（SPLXAI、SquareX、Symmetry 等小型併購）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(5)\" aria-label=\"出處\">ⓘ</sup>。</li><li>全球約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\">11,000</span> 家客戶、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(2)\">8,700</span> 名員工；單一營運與應報導分部、單一營收線。</li><li>AI 為什麼影響它：AI 代理與機器流量需要被辨識與管控，公司稱非席位（計量）產品已占新增與加購合約價值約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)\">30%</span>；但 AI 營收、token 用量與推論成本公司都不揭露。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>單一營收線（訂閱）</td><td>零信任網路、私有應用存取、資料保護與資安營運，按受保護範圍與模組計費</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">100%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(3)\">3,352.5M</span>）</td><td>FY2026（2025-08～2026-07）</td></tr><tr><td>地理：美國</td><td>揭露細項，非分部</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；占比換算\">53.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)；占比換算\">1,791.8M</span>）</td><td>FY2026</td></tr><tr><td>地理：EMEA</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">27.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">923.4M</span>）</td><td>FY2026</td></tr><tr><td>地理：亞太</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">15.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">519.2M</span>）</td><td>FY2026</td></tr><tr><td>地理：其他</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">3.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">118.1M</span>）</td><td>FY2026</td></tr></tbody></table></div><ul><li>營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">25.4%</span>（FY2025 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">2,673.1M</span> 增至 FY2026 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)\">3,352.5M</span>），含 Red Canary 自 2025-08-01 起併入。</li><li>年底 ARR（年化經常性營收，公司自訂指標）US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(4)\">3,771M</span>，含 Red Canary <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(4)\">141</span>；RPO（已簽約未認列營收）US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (2)(4)\">7,365.4M</span>。</li><li>GAAP 毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">76.8%</span>、GAAP 營業利益率 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">4.0%</span>、non-GAAP 營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">22.9%</span>；股票薪酬占營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">25.1%</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>在本圖歸在「資安」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶規模：ARR 逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">100 萬</span>美元的客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">785</span> 家、逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">10 萬</span>美元的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">4,182</span> 家（公司自訂）。</li><li>通路依賴：前五大通路夥伴及其關係企業占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 前五大通路夥伴列\">31%</span>（FY2025 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 前五大通路夥伴列\">28%</span>），無單一終端客戶占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 前五大通路夥伴列\">10%</span> 以上。</li><li>同業相對估值：現價 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57；模型資料檔\">13.5 倍</span>，同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57；模型資料檔\">18.84 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57；模型資料檔\">7</span> 家，2026-12-24）；歷史相對倍數 PS 讀數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57；模型資料檔\">1.32</span>、PSG 讀數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57；模型資料檔\">0.69</span>，差異超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57；模型資料檔\">30%</span>，原因是 ZS 營收成長高於同業。</li><li>併購錨定：現價受換股條款牽動，模型評估為獨立經營口徑，不預測交易結果<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 獨立經營口徑\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在本圖歸在「資安」次產業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶規模：ARR 逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">100 萬</span>美元的客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">785</span> 家、逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">10 萬</span>美元的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (4)\">4,182</span> 家（公司自訂）。</li><li>通路依賴：前五大通路夥伴及其關係企業占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 前五大通路夥伴列\">31%</span>（FY2025 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 前五大通路夥伴列\">28%</span>），無單一終端客戶占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 前五大通路夥伴列\">10%</span> 以上。</li><li>同業相對估值：現價 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57；模型資料檔\">13.5 倍</span>，同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57；模型資料檔\">18.84 倍</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57；模型資料檔\">7</span> 家，2026-12-24）；歷史相對倍數 PS 讀數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57；模型資料檔\">1.32</span>、PSG 讀數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57；模型資料檔\">0.69</span>，差異超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57；模型資料檔\">30%</span>，原因是 ZS 營收成長高於同業。</li><li>併購錨定：現價受換股條款牽動，模型評估為獨立經營口徑，不預測交易結果<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 獨立經營口徑\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>共同創辦人、董事長兼執行長</td><td>Jay Chaudhry</td><td>創辦 2007</td><td>委託書與公司網站載明兼任董事長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：StockAnalysis 公司頁，2026-11-30；Zscaler 2026 DEF 14A，2025-11\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Kevin Rubin</td><td>未確認</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：StockAnalysis 公司頁，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>產品長</td><td>Adam Geller</td><td>未確認</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：StockAnalysis 公司頁，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案記錄到的人事與組織：2026-09-01 重組計畫縮編約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">3%</span>，費用 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">30.0</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">33.0M</span>。</li><li>資本結構：2028 年可轉換票據本金 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">1,725M</span>（轉換價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">439.52</span>，價外）；現金與短期投資 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">3,474M</span>；FY2026 企業併購現金支出 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">918.1M</span>。</li><li>治理：與 CrowdStrike 的併購中，簽署投票支持協議的股東約持有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 併購投票支持協議列\">34%</span> 的股份（含 Jay Chaudhry 與關係人）。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>CrowdStrike</td><td>端點、身分、雲端資安；2026-11-23 宣布併購 ZS</td><td>本專案未建立（P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔；模型資料檔\">46.54 倍</span>）</td></tr><tr><td>Palo Alto Networks</td><td>網路與雲端資安平台</td><td>本專案未建立（P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">33.03 倍</span>）</td></tr><tr><td>Fortinet、Check Point、Cloudflare、Okta、SentinelOne</td><td>防火牆、SASE（安全存取服務邊緣）、身分與零信任</td><td>本專案未建立（P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">18.84</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">6.86</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">52.05</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">12.73</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">10.42 倍</span>）</td></tr><tr><td>雲端大廠與模型商</td><td>內建基礎零信任與存取控制</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>平台捆綁壓低單價是空方論點；公司的回應是非席位計價與 Z-Flex（彈性授權，總合約價值約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(8)\">770M</span>，媒體轉述）。</li><li>P/S 為估值參考欄位，不代表市占<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：研究檔 (10)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：無單一終端客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Zscaler 10-K FY2026 Item 1A，2026-09\">10%</span> 以上；前五大通路夥伴及其關係企業占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Zscaler 10-K FY2026 Item 1A，2026-09\">31%</span>（FY2026）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>10-K 未列具名客戶<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Zscaler 10-K FY2026，2026-09\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶與各通路夥伴個別占比（只揭露前五大合計）。查過：本專案研究包與 facts、10-K 摘要。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：查過 Yahoo Finance 持股頁（無資料）、StockTitan 轉載的 2026 DEF 14A（擷取內容在持股表之前截斷），2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：未取得 13F 或委託書持股表，不推估。僅知簽署併購投票支持協議的股東合計約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔 併購投票支持協議列\">34%</span>（含 Jay Chaudhry 與關係人）。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-23｜CrowdStrike 宣布以全股票併購 Zscaler（每 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(10)\">1</span> 股 ZS 換 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(10)\">1.135</span> 股 CRWD；2026-11-22 簽約，未交割）：以 2026-11-20 CRWD 收盤價計隱含 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(10)\">260.41</span>，溢價約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(10)\">34%</span>；ZS 在特定情形須付 CRWD 終止費 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)(10)\">1,400M</span>；預期交割在 CRWD 會計年度 2028 下半年，外部反壟斷審查期限 2027-11-23（可延至 2028-02-23）</li><li>2026-09-03｜FY2026 Q4 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">898.2M</span>（全年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">3,352.5M</span>）；FY2027 指引營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">3,908</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">3,938M</span>、年底 ARR US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">4,396</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">4,426M</span>、non-GAAP 營業利益 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">924</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (3)(7)(9)\">932M</span>（指引早於併購公告，推定不含交易）</li><li>2026-09-01｜重組計畫：縮編約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">3%</span>，費用 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">30.0</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)\">33.0M</span></li><li>2025-08｜併入 Red Canary（MDR），為 FY2026 營收與 ARR 帶來增量（ARR 貢獻 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (1)(4)(9)\">141M</span>；營收貢獻本專案未建立）</li></ul>",
-    "需要觀察的事項": "<ul><li>CrowdStrike 交易進度｜若失敗，現價失去交易價值支撐；模型以獨立經營口徑評估<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 獨立經營口徑；研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>｜反壟斷審查與投票，外部期限 2027-11-23</li><li>非席位（計量）產品占比｜決定 AI 代理流量是否成為新計價單位；公司稱約占新增與加購合約價值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(9)\">30%</span>，絕對金額未揭露｜FY2027 Q1 財報（預定 2026-12-02）</li><li>ARR 與淨新增 ARR｜FY2027 年底 ARR 指引約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">4.4B</span>（對 FY2026 底 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">16.6%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">17.4%</span>，是否含併購未拆分）｜FY2027 Q1 財報</li><li>平台化價格壓力｜歷史相對倍數兩讀數差異超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57\">30%</span>，同業中位 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57\">18.84 倍</span>｜共用庫與同業價格更新</li><li>股票薪酬與 GAAP 損益｜SBC 約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">25%</span>，GAAP 營業利益率仍為 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">4.0%</span>，DCF 對 SBC 費用化敏感｜FY2027 Q1 財報</li><li>通路集中｜前五大通路夥伴占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">31%</span>，逐年上升（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">25%</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">28%</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">31%</span>）｜FY2027 10-K</li></ul>",
+    "需要觀察的事項": "<ul><li>CrowdStrike 交易進度｜若失敗，現價失去交易價值支撐；模型以獨立經營口徑評估<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 獨立經營口徑；研究檔 (8)\" aria-label=\"出處\">ⓘ</sup>｜反壟斷審查與投票，外部期限 2027-11-23</li><li>非席位（計量）產品占比｜決定 AI 代理流量是否成為新計價單位；公司稱約占新增與加購合約價值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (5)(9)\">30%</span>，絕對金額未揭露｜FY2027 Q1 財報（預定 2026-12-02）</li><li>ARR 與淨新增 ARR｜FY2027 年底 ARR 指引約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">4.4B</span>（對 FY2026 底 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">16.6%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (8)\">17.4%</span>，是否含併購未拆分）｜FY2027 Q1 財報</li><li>平台化價格壓力｜歷史相對倍數兩讀數差異超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57\">30%</span>，同業中位 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57\">18.84 倍</span>｜共用庫與同業價格更新</li><li>股票薪酬與 GAAP 損益｜SBC 約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">25%</span>，GAAP 營業利益率仍為 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：研究檔 (6)(8)\">4.0%</span>，DCF 對 SBC 費用化敏感｜FY2027 Q1 財報</li><li>通路集中｜前五大通路夥伴占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">31%</span>，逐年上升（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">25%</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">28%</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型資料檔\">31%</span>）｜FY2027 10-K</li></ul>",
     "來源": "<ol><li>本專案：研究檔；模型資料檔；模型說明；模型資料檔</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000157/zs-20260731.htm\" target=\"_blank\" rel=\"noopener\">Zscaler Form 10-K FY2026</a>（2026-09）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm\" target=\"_blank\" rel=\"noopener\">Zscaler FY2026 Q4 財報新聞稿（8-K 附件 99.1）</a>（2026-09-03）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm\" target=\"_blank\" rel=\"noopener\">CrowdStrike／Zscaler 併購聯合新聞稿（8-K 附件 99.1）</a>（2026-11-23）</li><li><a href=\"https://stockanalysis.com/stocks/zs/company/\" target=\"_blank\" rel=\"noopener\">StockAnalysis：ZS 公司頁</a>（2026-11-30）</li><li><a href=\"https://www.stocktitan.net/sec-filings/ZS/def-14a-zscaler-inc-definitive-proxy-statement-a67459364bf8.html\" target=\"_blank\" rel=\"noopener\">Zscaler 2026 DEF 14A（StockTitan 轉載）</a>（2025-11）</li></ol>"
    },
    "notes": {
@@ -19564,7 +19564,7 @@
      "本專案：產業地位資料",
      "本專案：研究檔 (4)",
      "本專案：模型資料檔 前五大通路夥伴列",
-     "本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57；模型資料檔",
+     "本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57；模型資料檔",
      "本專案：模型說明 獨立經營口徑"
     ],
     "管理層與經營風格": [
@@ -19598,7 +19598,7 @@
      "本專案：模型說明 獨立經營口徑；研究檔 (8)",
      "本專案：研究檔 (5)(9)",
      "本專案：研究檔 (8)",
-     "本專案：Zscaler個股模型 v0.4 模型說明!A15、Val!B57",
+     "本專案：Zscaler個股模型 v0.5 模型說明!A15、Val!B57",
      "本專案：研究檔 (6)(8)",
      "本專案：模型資料檔"
     ]
