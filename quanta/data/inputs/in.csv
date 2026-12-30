@@ -8,8 +8,8 @@ cs_27,0.1,%,Assumed,0.0,0.25,https://blog.fugle.tw/post/earnings-call-2382-2026-
 cs_28,0.2,%,Assumed,0.0,0.4,同上；公司與客戶協商轉換以提高利潤率（Taipei Times 2026-05-15）,,客供比例 2028,—,
 cs_29,0.25,%,Assumed,0.0,0.5,同上,,客供比例 2029,—,
 keep,0.9,x,Assumed,0.7,1.0,公司：客供可減輕毛利率稀釋與營運資金壓力（2Q26 法說）,,客供部分保留的毛利比例（相對買賣模式）,買賣模式下轉手 GPU 的加價很薄；客供後少掉這部分加價：未找到量化,
-srv_26,0.85,%,Interested-party,0.82,0.88,https://blog.fugle.tw/post/earnings-call-2382-2026-08-13：伺服器自 1Q26 起超過 80%（公司）,,2026 年伺服器營收 ÷ 營收,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/quanta-computer-2382-tt-20260813en.pdf：雲端伺服器 2026F 85%、2027F 88%,source;source2
-ais_26,0.8,%,Interested-party,0.75,0.82,https://uanalyze.com.tw/articles/5252953366：1H26 75–80%，全年約 80%（公司）,,2026 年 AI 伺服器 ÷ 伺服器營收,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/quanta-computer-2382-tt-20260813en.pdf：同,source;source2
+srv_26,0.82,%,Interested-party,0.80,0.85,https://udn.com/news/story/7252/9872557：公司稱 2027 年伺服器占比可望升到 85–90%，所以 2026 年低於 85%；自 1Q26 起超過 80%（公司）,,2026 年伺服器營收 ÷ 營收,原值 0.85（0.82～0.88）：凱基 2026-08-13 估雲端伺服器 2026F 85%,source;source2
+ais_26,0.765,%,Interested-party,0.73,0.80,https://udn.com/news/story/7252/9872557：公司 2026-11-11 法說稱 2026 年 AI 伺服器占整體營收 60–65%；除以伺服器占營收 82% 得 73–79%，與 1H26 的 75–80%（公司）相符,,2026 年 AI 伺服器 ÷ 伺服器營收,原值 0.8（0.75～0.82）：全年約 80%（公司 2Q26 法說，https://uanalyze.com.tw/articles/5252953366）,source;source2
 g_nai26,0.05,%,Assumed,-0.05,0.15,公司：筆電雙位數衰退、一般伺服器雙位數成長（2Q26 法說、財報狗 10-08）,,2026 年非 AI 營收年增（反推 FY2025 AI 營收）,https://statementdog.com/news/17848：公司維持 AI 伺服器「三位數年增」；若只倍增，非 AI 須 +67%，與筆電衰退不符，所以倍增讀為下限,source2
 g_nai27,0.03,%,Assumed,-0.05,0.08,筆電 2026 年雙位數衰退、低於 20%（公司，財報狗 10-08）；一般伺服器雙位數成長（公司）,,非 AI 營收年增 2027,筆電約占 2026 營收 11–13%,
 srv_25,0.71,%,Interested-party,0.68,0.73,凱基 2026-08-13 廣達報告：2025 雲端伺服器 71%、筆電 22%、EV 3%、穿戴物聯網等 3%（公司簡介：伺服器約 70%、筆電 20–25%）,,2025 年雲端伺服器營收 ÷ 營收,分部原則 v0.3：營收列改為雲端伺服器（AI＋一般）／筆電／其他,

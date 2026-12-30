@@ -1210,7 +1210,7 @@
      "type": "tornado",
      "title": "FY2028 EPS 相對基準的變動（變動達兩位數百分比的案例；另列情境 B、C）",
      "sheet": "Sens",
-     "rows": "5,6,7,8,13,14,20,24,25",
+     "rows": "5,6,13,14,24,25",
      "label_col": "A",
      "value_col": "J",
      "fmt": "sp1",
@@ -1221,7 +1221,7 @@
      "type": "tornado",
      "title": "FY2028 EPS 相對基準的變動（未達兩位數百分比）",
      "sheet": "Sens",
-     "rows": "9,10,11,12,15,16,17,18,19,21,22,23",
+     "rows": "7,8,9,10,11,12,15,16,17,18,19,20,21,22,23",
      "label_col": "A",
      "value_col": "J",
      "fmt": "sp1",
@@ -4410,7 +4410,7 @@
       ],
       [
        "@Coord!A129",
-       "@Coord!B129|sp1",
+       "@Coord!B129|p1",
        "",
        "@Coord!D129",
        "@Coord!E129"
@@ -4577,13 +4577,13 @@
       ],
       [
        "@Coord!A113",
-       "@Coord!B113|sp1",
+       "@Coord!B113|p1",
        "@Coord!D113",
        "@Coord!E113"
       ],
       [
        "@Coord!A114",
-       "@Coord!B114|sp1",
+       "@Coord!B114|p1",
        "@Coord!D114",
        "@Coord!E114"
       ],
@@ -4633,10 +4633,10 @@
       ],
       [
        "@Coord!A43",
-       "@Coord!B43|sp1",
-       "@Coord!C43|sp1",
-       "@Coord!D43|sp1",
-       "@Coord!E43|sp1",
+       "@Coord!B43|p1",
+       "@Coord!C43|p1",
+       "@Coord!D43|p1",
+       "@Coord!E43|p1",
        "",
        ""
       ],
@@ -4672,10 +4672,10 @@
       ],
       [
        "@Coord!A48",
-       "@Coord!B48|sp1",
-       "@Coord!C48|sp1",
-       "@Coord!D48|sp1",
-       "@Coord!E48|sp1",
+       "@Coord!B48|p1",
+       "@Coord!C48|p1",
+       "@Coord!D48|p1",
+       "@Coord!E48|p1",
        "",
        ""
       ],
@@ -4711,10 +4711,10 @@
       ],
       [
        "@Coord!A53",
-       "@Coord!B53|sp1",
-       "@Coord!C53|sp1",
-       "@Coord!D53|sp1",
-       "@Coord!E53|sp1",
+       "@Coord!B53|p1",
+       "@Coord!C53|p1",
+       "@Coord!D53|p1",
+       "@Coord!E53|p1",
        "",
        ""
       ],
@@ -4750,10 +4750,10 @@
       ],
       [
        "@Coord!A58",
-       "@Coord!B58|sp1",
-       "@Coord!C58|sp1",
-       "@Coord!D58|sp1",
-       "@Coord!E58|sp1",
+       "@Coord!B58|p1",
+       "@Coord!C58|p1",
+       "@Coord!D58|p1",
+       "@Coord!E58|p1",
        "",
        ""
       ],
@@ -4789,10 +4789,10 @@
       ],
       [
        "@Coord!A63",
-       "@Coord!B63|sp1",
-       "@Coord!C63|sp1",
-       "@Coord!D63|sp1",
-       "@Coord!E63|sp1",
+       "@Coord!B63|p1",
+       "@Coord!C63|p1",
+       "@Coord!D63|p1",
+       "@Coord!E63|p1",
        "",
        ""
       ],
@@ -4816,10 +4816,10 @@
       ],
       [
        "@Coord!A66",
-       "@Coord!B66|sp1",
-       "@Coord!C66|sp1",
-       "@Coord!D66|sp1",
-       "@Coord!E66|sp1",
+       "@Coord!B66|p1",
+       "@Coord!C66|p1",
+       "@Coord!D66|p1",
+       "@Coord!E66|p1",
        "",
        ""
       ],
@@ -4903,10 +4903,10 @@
       ],
       [
        "@Coord!A78",
-       "@Coord!B78|sp1",
-       "@Coord!C78|sp1",
-       "@Coord!D78|sp1",
-       "@Coord!E78|sp1",
+       "@Coord!B78|p1",
+       "@Coord!C78|p1",
+       "@Coord!D78|p1",
+       "@Coord!E78|p1",
        "",
        ""
       ],

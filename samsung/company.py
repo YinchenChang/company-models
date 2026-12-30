@@ -50,7 +50,7 @@ CONFIG = {
   ("nb_2", "NAND 位元成長 2028", "%", 0.12, 0.18, 0.22, "Assumed", ""),
   ("nb_3", "NAND 位元成長 2029", "%", 0.12, 0.18, 0.22, "Assumed", ""),
   ("sh25", "HBM 營收市占 2025", "%", *_SIL.vals("hbmsh_ss_25"), "Interested-party", "Counterpoint 2Q25 15%、3Q25 22%"),
-  ("sh26", "HBM 營收市占 2026", "%", *_SIL.vals("hbmsh_ss_26"), "Interested-party", "Counterpoint 1Q26 21%、2Q26 33%；下半年 HBM4 放量"),
+  ("sh26", "HBM 營收市占 2026", "%", *_SIL.vals("hbmsh_ss_26"), "Interested-party", "TrendForce（2026-12-24）營收口徑 45%／34%／21% 與 Counterpoint（12-21）出貨口徑 46%／31%／22% 的平均；上半年 Counterpoint 季度值 21%、33%"),
   ("sh27", "HBM 營收市占 2027", "%", *_SIL.vals("hbmsh_ss_27"), "Interested-party", "UBS 2027 位元 41%（SK 39%、美光 20%）；與 SK 42%、美光 20% 加總約 100%"),
   ("sh28", "HBM 營收市占 2028", "%", *_SIL.vals("hbmsh_ss_28"), "Assumed", "公司目標：HBM 份額向 DRAM 份額（約 39%）靠攏"),
   ("sh29", "HBM 營收市占 2029", "%", *_SIL.vals("hbmsh_ss_29"), "Assumed", ""),

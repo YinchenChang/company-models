@@ -48,7 +48,7 @@ CONFIG = {
   ("nb_1", "NAND 位元成長 FY27", "%", 0.12, 0.18, 0.25, "Derived", "美光 FQ4-26 法說：產業 CY27、CY28 皆中 20% 段；美光供給低於產業（本模型取值）。2026-10-28 來源複核：原標 Verified 不當"),
   ("nb_2", "NAND 位元成長 FY28", "%", 0.15, 0.20, 0.25, "Derived", "同上"),
   ("sh25", "HBM 營收市占 2025", "%", *_SIL.vals("hbmsh_mu_25"), "Interested-party", "Counterpoint 3Q25 21%；美光：與 DRAM 市占相當"),
-  ("sh26", "HBM 營收市占 2026", "%", *_SIL.vals("hbmsh_mu_26"), "Interested-party", "Counterpoint Q1 21%、Q2 18%"),
+  ("sh26", "HBM 營收市占 2026", "%", *_SIL.vals("hbmsh_mu_26"), "Interested-party", "TrendForce（2026-12-24）營收口徑 45%／34%／21% 與 Counterpoint（12-21）出貨口徑 46%／31%／22% 的平均；上半年 Counterpoint 季度值 21%、18%"),
   ("sh27", "HBM 營收市占 2027", "%", *_SIL.vals("hbmsh_mu_27"), "Interested-party", "UBS 2027 位元 20%"),
   ("sh28", "HBM 營收市占 2028", "%", *_SIL.vals("hbmsh_mu_28"), "Assumed", ""),
   ("other_y", "其他營收（每年）", "十億美元", None, 0.7, None, "Derived", "FY26 營收 − DRAM − NAND"),

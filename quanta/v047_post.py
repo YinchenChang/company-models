@@ -528,9 +528,9 @@ def c0_actuals(wb, C, r, l3, rs_l, d5):
                   "層級側＝Siliconomics 整櫃組裝市場（基準層，CY2026）× 廣達份額（份額表）× 匯率＝CY2026 全年隱含 AI 伺服器營收。"
                   "主讀數＝2026 年已公布月份（1–10 月）累計 vs 層級 CY2026 × 已公布月數 ÷ 12（線性時差近似，Derived）；第二讀數＝最近已公布一季（3Q26，7–9 月）× 4 vs 層級 CY2026。"))
     r += 1
-    C.cell(r, 1, ("為什麼不判定：層級份額（Siliconomics 份額表）是廣達模型以自己的 FY2026 營收錨點 × AI 占營收（In 頁 68%）反推後存入的快照，所以層級全年隱含值恆等於錨點營收 × 68%，"
+    C.cell(r, 1, ("為什麼不判定：層級份額（Siliconomics 份額表）是廣達模型以自己的 FY2026 營收錨點 × AI 占營收（In 頁）反推後存入的快照，所以層級全年隱含值恆等於錨點營收 × AI 占營收，"
                   "整櫃組裝市場值與匯率在比式中消去，本表不檢驗 Siliconomics 的組裝市場，也不得讀成層級獲得獨立驗證。"
-                  "本表實際檢驗的是兩件事：(a) 錨點採用的 AI 占營收（68%）與公司揭露中點（62.5%）的差；(b) 錨點的 4Q 營收假設（以 11–12 月隱含月均對 10 月實績衡量）。"
+                  "本表實際檢驗的是兩件事：(a) 錨點採用的 AI 占營收與公司揭露中點（62.5%）的差；(b) 錨點的 4Q 營收假設（以 11–12 月隱含月均對 10 月實績衡量）。"
                   "2H26 起部分高價料件改客供（公司：比重仍低）會使認列營收低於毛額價值，使實績側偏低（未調整）。"))
     r += 1
     for j, h in enumerate(["項目", "主讀數（1–10 月累計）", "第二讀數（3Q26 × 4）", "單位與口徑", "來源與證據等級", "出處網址（只在 xlsx）"], 1):
@@ -566,7 +566,7 @@ def c0_actuals(wb, C, r, l3, rs_l, d5):
     C.cell(r, 1, "　參考：2Q26 法說換算（伺服器占營收下限 80% × AI 占伺服器 75–80% 中點）"); C[f"B{r}"] = "=0.8*AVERAGE(0.75,0.8)"; C[f"B{r}"].number_format = "0.0%"
     C.cell(r, 4, "2Q26 法說（1H26 揭露）換算，期間與 3Q26 法說的全年看法不同；只作參考"); C.cell(r, 5, "Derived／Interested-party（法說摘要：富果、優分析 2Q26 法說）"); C.cell(r, 6, "https://blog.fugle.tw/post/earnings-call-2382-2026-08-13；https://uanalyze.com.tw/articles/5252953366"); ratio_lo = r; r += 1
     C.cell(r, 1, "　參考：本模型 In 頁 AI 占營收（伺服器占營收 × AI 占伺服器，FY2026 錨點採用）"); C[f"B{r}"] = "=srv_26*ais_26"; C[f"B{r}"].number_format = "0.0%"
-    C.cell(r, 4, "本模型錨點採用的比例（凱基預測 85% × 公司 80%）；非公司揭露"); C.cell(r, 5, "Interested-party"); ratio_md = r; r += 1
+    C.cell(r, 4, "本模型錨點採用的比例（伺服器 82% × AI 占伺服器 76.5%）；對齊公司 60–65% 的說法"); C.cell(r, 5, "Interested-party"); ratio_md = r; r += 1
     out["ratio"] = ratio
     C.cell(r, 1, "4.3 對帳（實績側 vs 層級隱含）").font = BOLD; r += 1
     def row2(label, fb, fc, fmt, unit, src, bold=False):
@@ -595,13 +595,13 @@ def c0_actuals(wb, C, r, l3, rs_l, d5):
     C[f"B{r}"] = "無可比實績（不判定）"; C[f"B{r}"].font = BOLD
     C.cell(r, 4, "缺獨立的廣達份額或 AI 伺服器營收金額揭露（規則 v1.4.2：沒有可比實績時不以同源值補位）"); C.cell(r, 5, "規則 v1.4.2 C0 第 2 點、工作單 20261114"); out["judge"] = r; r += 1
     C.cell(r, 1, "　參考：兩讀數是否都在 ±15% 內（僅描述，不構成判定）"); C[f"B{r}"] = f'=IF(AND(ABS(B{d})<=0.15,ABS(C{d})<=0.15),"都在 ±15% 內","有讀數超過 ±15%")'
-    C.cell(r, 4, "描述用；層級側恆等於錨點營收 × 68%（見上方說明）"); out["ref_in"] = r; r += 1
+    C.cell(r, 4, "描述用；層級側恆等於錨點營收 × AI 占營收（見上方說明）"); out["ref_in"] = r; r += 1
     C.cell(r, 1, "　參考（不判定）：AI 占營收取 2Q26 法說換算值（80% × 77.5%）時的差距"); C[f"B{r}"] = f"=B{a_rev}*B{ratio_lo}/B{l_pd}-1"; C[f"C{r}"] = f"=C{a_rev}*B{ratio_lo}/C{l_pd}-1"
     for c in "BC": C[f"{c}{r}"].number_format = "+0.0%;-0.0%"
     C.cell(r, 4, "2Q26 法說（1H26 揭露）換算，期間不同"); out["ref_lo"] = r; r += 1
     C.cell(r, 1, "　參考（不判定）：AI 占營收取本模型 In 頁比例（85% × 80%）時的差距"); C[f"B{r}"] = f"=B{a_rev}*B{ratio_md}/B{l_pd}-1"; C[f"C{r}"] = f"=C{a_rev}*B{ratio_md}/C{l_pd}-1"
     for c in "BC": C[f"{c}{r}"].number_format = "+0.0%;-0.0%"
-    C.cell(r, 4, "本模型錨點採用的比例；非公司揭露。兩讀數因層級側＝錨點營收 × 68% 而恆接近零偏誤"); out["ref_md"] = r; r += 1
+    C.cell(r, 4, "本模型錨點採用的比例；非公司揭露。兩讀數因層級側＝錨點營收 × AI 占營收 而恆接近零偏誤"); out["ref_md"] = r; r += 1
     C.cell(r, 1, "　實際檢驗 (a)：錨點 AI 占營收（In 頁）÷ 公司揭露中點 − 1"); C[f"B{r}"] = f"=B{ratio_md}/B{ratio}-1"; C[f"B{r}"].number_format = "+0.0%;-0.0%"
     C.cell(r, 4, "正值＝錨點採用的 AI 占營收高於公司揭露中點"); C.cell(r, 5, "Derived"); out["ref_a"] = r; r += 1
     C.cell(r, 1, "　實際檢驗 (b)：錨點隱含 11–12 月月均營收 ÷ 10 月實績 − 1"); C[f"B{r}"] = f"=(a26_rev-B{cum})/2/B{m1}-1"; C[f"B{r}"].number_format = "+0.0%;-0.0%"

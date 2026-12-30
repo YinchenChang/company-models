@@ -14,6 +14,9 @@ PEERS = {
 KEEP = {}   # 沒有財報後共識：維持原倍數，只滾股價
 TXT = []
 NOTE = "設備市場改用 v0.2（SEMI 2026 年 12 月預測，2027 年起三情境分開）；目標時點與前瞻每股盈餘的期間改由股價日自動算（現在 FY2028、FY2029 約各半；前版固定 8 個月、4 個月）；保守情境中國系統營收折損由 2028 年起 20% 改為 2027 年起 40%（出口管制法案待簽署，只放保守情境），並新增樂觀、基準情境的折損參數（基準 0）；同業前瞻本益比改為收盤 ÷ 未來 12 個月共識每股盈餘；共識每股盈餘改 2026 年 11 月 17 日。Val 頁新增 0.8 節並列各種係數讀法、0.9 節並列同業取捨。份額係數（公司 2026 年營收 ÷ 市場）照原方法重算，份額漂移維持 0；相對倍數係數、折現率、情境權重不變"
+VER2, DATE2 = "v0.4.1", "2026-12-30"
+NOTE2 = "出口管制法案改放進三個情境——美國 S.6088 法案（國會 2026 年 12 月 21 日通過，總統說不簽名但讓它生效，預計 2027 年 1 月 1 日成為法律）讀到條文後，中國營收折損 樂觀與基準 0 → 20%、保守維持 40%（都是假設）。前版只放保守情境。其他輸入與方法不變"
+SHORT2 = "出口管制法案改放進三個情境"
 SHORT = "設備市場 v0.2、同業改用未來 12 個月每股盈餘、保守情境納入出口管制法案"
 
 
@@ -136,4 +139,4 @@ def apply(wb):
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
     import ver_note
-    return f"v040_post：同業 {done} 家；" + ver_note.apply(wb, prev=PREV, ver=VER, built=DATE, note=NOTE, short=SHORT)
+    return f"v040_post：同業 {done} 家；" + ver_note.apply(wb, prev=PREV, ver=VER, built=DATE, note=NOTE, short=SHORT) + "；" + ver_note.apply(wb, prev=VER, ver=VER2, built=DATE2, note=NOTE2, short=SHORT2)

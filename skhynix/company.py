@@ -41,7 +41,7 @@ CONFIG = {
   ("nb_1", "NAND 位元成長 第 1 年", "%", 0.15, 0.20, 0.25, "Derived", "美光 FQ4-26 法說：產業 2027、2028 皆中 20% 段；本模型取低於產業（SK 海力士優先高價值產品，3Q26 NAND 位元季減）。2026-10-28 來源複核：原標 Verified 不當"),
   ("nb_2", "NAND 位元成長 第 2 年", "%", 0.15, 0.20, 0.25, "Derived", "同上"),
   ("sh25", "HBM 營收市占 2025", "%", *_SIL.vals("hbmsh_skh_25"), "Interested-party", "Counterpoint 3Q25 57%；出貨 62%"),
-  ("sh26", "HBM 營收市占 2026", "%", *_SIL.vals("hbmsh_skh_26"), "Interested-party", "Counterpoint Q1 58%、Q2 50%；IDC Q1 56.4%"),
+  ("sh26", "HBM 營收市占 2026", "%", *_SIL.vals("hbmsh_skh_26"), "Interested-party", "TrendForce（2026-12-24）營收口徑 45%／34%／21% 與 Counterpoint（12-21）出貨口徑 46%／31%／22% 的平均；上半年 Counterpoint 季度值 58%、50%"),
   ("sh27", "HBM 營收市占 2027", "%", *_SIL.vals("hbmsh_skh_27"), "Interested-party", "UBS 2027 位元：SK 39%、三星 41%、美光 20%"),
   ("sh28", "HBM 營收市占 2028", "%", *_SIL.vals("hbmsh_skh_28"), "Assumed", ""),
   ("other_y", "其他營收（每年）", "兆韓元", None, 1.6, None, "Verified", ""),
