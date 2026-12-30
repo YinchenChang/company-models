@@ -799,7 +799,7 @@ def write_readme(path, meta, sens):
         att_d=f"{g('att_d'):+.1%}", att_c=f"{g('att_c'):+.1%}", att_r=f"{g('att_r'):+.1%}",
         rev=" → ".join(f"{x:.1f}" for x in rev), opm=" → ".join(f"{x:.1%}" for x in opm), eps=" → ".join(f"{x:.0f}" for x in eps),
         hum=" → ".join(f"{x:.1f}" for x in hum),
-        s1=f"{sens['solve'][0][1]:,.0f}", s2=f"{sens['solve'][1][1]:,.0f}", s3=f"{sens['solve'][2][1]:.0%}",
+        s1=f"{sens['solve'][0][1]:,.0f}", s2=f"{sens['solve'][1][1]:,.0f}", s3="100% 仍無解" if sens["solve"][2][1] < 0 else f"{sens['solve'][2][1]:.0%}",
         bl1=f"{wb['Q']['D6'].value:.1f}", bl2=f"{wb['Q']['E6'].value:.1f}", oq1=f"{wb['Q']['D7'].value:.2f}", oq2=f"{wb['Q']['E7'].value:.2f}",
         up_lvl={"強力放空": "放空", "放空": "中立", "中立": "買進", "買進": "強力買進"}.get(g("rating"), "—"),
         near=("評等離邊界近（不到 5 個百分點），" if g("dist") < 0.05 else f"評等距最近級距邊界 {g('dist') * 100:.1f} 個百分點；"),

@@ -425,8 +425,8 @@ def _pg(x):   # 年增率文字（讀上游值，不寫死）
 def _mg(s, ys=(2027, 2028, 2029)):   # 情境 s 晶圓前段五分項合計的年增（markets/equipment 現行成品）
     t = [sum(SEG[(k, s)][0][j] for k in SEG_LAB) for j in range(5)]
     return "、".join(f"{y} {_pg(t[y - 2025] / t[y - 2026] - 1)}" for y in ys)
-TITLES = {"A": f"情境 A（樂觀）：設備市場 {_mg('A')}；新設備超額成長 +2%/年；中國持平；FS 與其他年增 15%",
-          "B": f"情境 B（基準）：設備市場 {_mg('B')}；超額成長 0；中國 −5%；FS 與其他年增 12%",
+TITLES = {"A": f"情境 A（樂觀）：設備市場 {_mg('A')}；新設備超額成長 +2%/年；中國 −20%（出口管制法案）；FS 與其他年增 15%",
+          "B": f"情境 B（基準）：設備市場 {_mg('B')}；超額成長 0；中國 −25%（出口管制法案 −20%、原假設 −5%）；FS 與其他年增 12%",
           "C": f"情境 C（保守）：設備市場 {_mg('C')}；超額成長 −2%/年；中國 −40%；FS 與其他年增 3%；營益率額外 −1.5pt"}
 for s in SC:
     PB[s] = engine(PL, r0, TITLES[s], scn=s)
@@ -662,7 +662,7 @@ for n, (nm, setting, ov) in enumerate(cases):
     SB[nm] = engine(SE, base_row + n * 40, f"案例區塊：{nm}（情境 A）", scn="A", **ov)
     put_case(5 + n, nm, setting, SB[nm])
 nn = 5 + len(cases)
-put_case(nn, "情境 B", "設備市場 B；超額 0；中國 −5%；FS 與其他 +8%", PB["B"], "PL!")
+put_case(nn, "情境 B", "設備市場 B；超額 0；中國 −25%（出口管制法案 −20%、原假設 −5%）；FS 與其他 +8%", PB["B"], "PL!")
 put_case(nn + 1, "情境 C", "設備市場 C；超額 −2%；中國 −40%；FS 與其他 +3%；營益率 −1.5pt", PB["C"], "PL!")
 SENS_LAST = nn + 1
 SE.cell(nn + 3, 1, "讀法：FY2026 錨定公司指引，只受 g_anc 影響；驅動參數從 FY2027 起作用。FY2026 終端市場占比（mx26_*）只改變新設備拆分、不改變合計，故不列案例；g_tail 只影響 FY2029（CY2030 的 1/4）。")

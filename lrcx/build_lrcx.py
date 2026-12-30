@@ -368,7 +368,7 @@ PB = {}; r0 = 40
 for s in SC:
     PB[s] = engine(PL, r0, {"A": f"情境 A：設備市場 {WGT['A']}（markets/equipment A：2029 見頂）",
                             "B": f"情境 B：設備市場 {WGT['B']}（markets/equipment B）",
-                            "C": f"情境 C：設備市場 {WGT['C']}（markets/equipment C）；另加出口管制中國系統營收 −40%（CY2027 起）"}[s], scn=s)
+                            "C": f"情境 C：設備市場 {WGT['C']}（markets/equipment C）；另加出口管制中國系統營收 −40%（CY2027 起；情境 A、B 為 −20%）"}[s], scn=s)
     r0 = PB[s]["end"] + 2
 hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026A", "FY2027", "FY2028", "FY2029", "說明"])
 sr = 4; SUMR = {}

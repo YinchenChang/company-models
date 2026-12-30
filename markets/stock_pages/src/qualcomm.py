@@ -92,7 +92,7 @@ obs = m.std_obs([
     f"<b>手機與 Apple 是確定的流失。</b>基準 FY2026→FY2029 手機與 Apple 合計{'增加' if loss >= 0 else '減少'} {fmt(abs(loss), 1)} 十億美元；Apple 晶片營收 FY2027 只剩 {fmt(ap[1], 1)}。",
     f"<b>資料中心是最大的變數。</b>基準 FY2029 {fmt(dc[3], 1)}、樂觀 {fmt(dcA[3], 1)}、保守 {fmt(dcC[3], 1)} 十億美元，公司目標 {fmt(co_dc29, 0)} 以上；份額沒有實證。",
     f"<b>模型比公司目標保守。</b>FY2029 non-GAAP 每股盈餘基準 {fmt(eps29, 2)} {un}，公司目標 {fmt(co_eps29, 0)} 以上；FY2027 基準 {fmt(eps27, 2)}，共識 {fmt(cons27, 2)}。"])
-sec1, banner, obs = m.core(sec1, banner, obs, f"手機與 Apple 三年流失約 {fmt(abs(loss), 1)} 十億美元。車用、IoT 與資料中心補得回來，但最大的一塊是資料中心，份額還沒有客戶訂單可證。市場已經給 {fmt(pe_own, 0)} 倍本益比，高於自己十年的 {fmt(own10, 0)} 倍；買回也只夠每年讓股數少約 1%。",
+sec1, banner, obs = m.core(sec1, banner, obs, f"手機與 Apple 三年流失約 {fmt(abs(loss), 1)} 十億美元。車用、IoT 與資料中心補得回來，但最大的一塊是資料中心，目前只有 Meta 一家公布合作、金額未公布，份額還無法證實。市場已經給 {fmt(pe_own, 0)} 倍本益比，高於自己十年的 {fmt(own10, 0)} 倍；買回也只夠每年讓股數少約 1%。",
                            "資料中心每季營收與客戶數、車用營收、Apple 以外的手機出貨。", "情境差在資料中心份額、車用與 IoT 成長、QCT 毛利率。")
 _unadj = calc("圖1", "不做歷史倍數調整的加權目標價", (m.tp_dcf + m.tp_craw) / 2, "現金流折現與未調整同業比較各半")
 def _by_rate():
