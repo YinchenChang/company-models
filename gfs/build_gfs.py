@@ -795,8 +795,8 @@ for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
 PEER_LAST = 27 + len(PEERS)
 assert PEER_LAST <= 32
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", C["peer_note"])
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "#,##0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(ntm_w27*{_PE(c, 2027)}+ntm_w28*{_PE(c, 2028)}+ntm_w29*{_PE(c, 2029)})" for c in "BCD"), None, None], "#,##0.00",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")')
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "#,##0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -833,7 +833,7 @@ def put_case(i, name, setting, keys, blocks, pre, dref, w="tp_w_dcf", scale=None
     SE[f"D{i}"] = f"={pre}E{blocks['A']['eps']}{_sc}"; SE[f"E{i}"] = f"={pre}F{blocks['A']['eps']}{_sc}"
     SE[f"F{i}"] = f"=E{i}/E$4-1"
     SE[f"G{i}"] = "=" + "+".join(f"tp_w{s}*{dref[s]}" for s in SC)
-    fe = "+".join(f"tp_w{s}*(2/12*{pre}E{blocks[s]['eps']}+10/12*{pre}F{blocks[s]['eps']})" for s in SC)
+    fe = "+".join(f"tp_w{s}*(ntm_w27*{pre}E{blocks[s]['eps']}+ntm_w28*{pre}F{blocks[s]['eps']}+ntm_w29*{pre}G{blocks[s]['eps']})" for s in SC)
     SE[f"H{i}"] = f"=Val!$B$33*({fe})*rm_factor{_sc}"
     SE[f"I{i}"] = f"={w}*G{i}+(1-{w})*H{i}"
     SE[f"J{i}"] = f"=I{i}/I$4-1"
@@ -1075,6 +1075,7 @@ _h, _sep, _rest = _a1.partition("；")
 assert "v0.1.0" in _h
 wb["README"]["A1"].value = _h.replace("v0.1.0", "v0.1.2", 1) + _sep + _rest.replace("\u30002026-11-17；", "\u30002026-12-04；", 1) + "；v0.1.1（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；共識 EPS、rf、β、ERP、匯率與營運假設不變；v0.1.2（2026-12-04）：Hist 營業利益 FY2022–FY2024 改公司原文，租賃補流動部分，未上市權益投資 0.124 計入"
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+import sys as _s, os as _o0; _s.path.insert(0, _o0.path.join(_o0.path.dirname(_o0.path.dirname(_o0.path.abspath(__file__))), "tools")); import ntm_weights as _nw; _nw.add(wb)   # 同業法年度權重隨股價日自動算（2026-12-31）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "gfs")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

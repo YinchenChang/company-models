@@ -197,7 +197,7 @@ sec("H. 價格與市場倍數")
 inp("px", "股價（2026-11-05 收盤）", "NT$", None, 572.0, None, "Verified", "Yahoo Finance 日線收盤 2026-11-05（3711.TW；第 35 點統一價格日）", "v0.2.3 為 2026-11-04 收盤 627.00；v0.2.1 為 2026-10-30 收盤 668.00（富邦）")
 inp("pe_ttm", "近 12 月 P/E（Yahoo 奇摩股市，10-27 盤中）", "x", None, 47.32, None, "Interested-party", "https://tw.stock.yahoo.com/quote/3711", "stockanalysis ADR 49.19（10-26）")
 inp("fpe", "前瞻 P/E（stockanalysis，ADR，10-26）", "x", None, 26.99, None, "Interested-party", SA, "3Q26 財報前")
-inp("cons_feps", "共識前瞻 12 月 EPS（BofA：2／12 × FY2027＋10／12 × FY2028；單一券商）", "NT$", None, "=2/12*bofa_eps27+10/12*bofa_eps28", None, "Derived", "BofA 2026-10-14（單一券商；與本模型 12 個月後前瞻 EPS 同口徑）", "賣方共識前瞻 EPS：未找到")
+inp("cons_feps", "共識前瞻 12 月 EPS（BofA FY2027、FY2028，年度權重同模型；單一券商）", "NT$", None, "=ntm_w27*bofa_eps27+(1-ntm_w27)*bofa_eps28", None, "Derived", "BofA 2026-10-14（單一券商；與本模型 12 個月後前瞻 EPS 同口徑）", "賣方共識前瞻 EPS：未找到")
 inp("cons_tp", "市場共識目標價（以 BofA 單一券商代替）", "NT$", None, 900.0, None, "Interested-party", BOFA + "：BofA 目標價 800 → 900（20 倍目標 P/E；2026-10-14）", "賣方平均目標價：未找到；經濟日報 2026-10-16：法人目標價調升近一成（無數字）")
 sec("I. 目標價與收斂法參數（黃底；Assumed，Andy 可改）")
 TP_KEYS = []
@@ -642,8 +642,8 @@ for i, (nm, tk, pe, dt, po, pn) in enumerate(PEERS, 28):
     V.cell(i, 4, "2026-11-05"); V.cell(i, 5, f"stockanalysis.com forward PE {pe}（{dt}，收盤 {po:,}；stockanalysis 股價歷史）× 2026-11-05 收盤 {pn:,} ÷ {po:,}（Yahoo Finance 日線收盤 2026-11-05；共識 EPS 不變）"); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "台美封測同業：Amkor、力成、京元電、矽格、南茂（不放 A 股：長電、通富）")
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(ntm_w27*{_PE(c, 2027)}+ntm_w28*{_PE(c, 2028)}+ntm_w29*{_PE(c, 2029)})" for c in "BCD"), None, None], "0.00",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")')
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -712,7 +712,7 @@ def put_case(i, name, key, setting, blocks, pre, dref, w="tp_w_dcf"):
     SE[f"D{i}"] = f"={pre}E{blocks['B']['eps']}"; SE[f"E{i}"] = f"={pre}F{blocks['B']['eps']}"
     SE[f"F{i}"] = f"=E{i}/E$4-1"
     SE[f"G{i}"] = "=" + "+".join(f"tp_w{s}*{dref[s]}" for s in SC)
-    feps = "+".join(f"tp_w{s}*(2/12*{pre}E{blocks[s]['eps']}+10/12*{pre}F{blocks[s]['eps']})" for s in SC)
+    feps = "+".join(f"tp_w{s}*(ntm_w27*{pre}E{blocks[s]['eps']}+ntm_w28*{pre}F{blocks[s]['eps']}+ntm_w29*{pre}G{blocks[s]['eps']})" for s in SC)
     SE[f"H{i}"] = f"=Val!$B${T['pmed']}*({feps})*rm_factor"
     SE[f"I{i}"] = f"={w}*G{i}+(1-{w})*H{i}"
     SE[f"J{i}"] = f"=I{i}/I$4-1"
@@ -1020,6 +1020,7 @@ if _vr10: _RD10.cell(_vr10[0], 1).value = ("v0.2.10（2026-12-05）：淨現金�
 # v0.3（2026-12-24）：FY2027 營運假設改用公司自己的指引與實測（見 README.md v0.3）
 sys.path.insert(0, os.path.join(os.path.dirname(_HERE), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev="v0.2.10", ver="v0.3", built="2026-12-24", note="四組假設改為對齊公司指引或公司自己的實績：(1) 情境 B 的 LEAP 2027 年對齊公司「倍增」（US$6.7B → 8.0B；委外與份額相對值 1.05／1.08／1.10 → 1.295／1.332／1.357，A 同比放大，C 不變）；(2) 一般封測 2027 年成長 15% → 20%（公司說 2026 年逾 20%、2027 年預期再發生一次；Assumed）；(3) 封測增量營收轉現金毛利的比率 0.50 → 0.547（假設 FY2025→FY2026 實測延續；Assumed）；(4) 4Q26 封測季增 12% → 17.3%、EMS 0% → 9%（10、11 月月營收實績，12 月假設持平）。公式不改；各項影響分開列在 ase/README.md。現行目標價與評等見 Val 頁", short="第四季依月營收更新；2027 年 LEAP、一般封測與增量毛利對齊公司指引與實測"))
+import sys as _s, os as _o0; _s.path.insert(0, _o0.path.join(_o0.path.dirname(_o0.path.dirname(_o0.path.abspath(__file__))), "tools")); import ntm_weights as _nw; _nw.add(wb)   # 同業法年度權重隨股價日自動算（2026-12-31）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ase")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ASE_ROWMAP"):

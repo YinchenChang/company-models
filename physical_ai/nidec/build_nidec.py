@@ -168,6 +168,7 @@ sec("F. 估值輸入（評價日＝資產負債表日 2026-09-30，FY2027 中間
 inp("px", "股價（2026-12-23 收盤）", "¥", None, 2085, None, "Verified", YCL2 + "：6594.T 2026-12-23 收盤 2,085", "未還原股利；中間期決算（12-16）後上漲；v0.2：2,105（12 月 18 日）、v0.1：1,644（11 月 20 日，" + YCL + "）")
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,12,23)", None, "Verified", "同上", "")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
+inp("ntm_w28", "目標時點起未來 12 個月：FY2028（至 2028-03-31）權重；其餘 FY2029", "%", None, "=MAX(0,MIN(1,(DATE(2028,3,31)-tp_date)/365))", None, "Derived", "日數 ÷ 365，隨股價日自動算（以前寫死 1/3）", "")
 inp("sh_v", "評價日股數（流通股，2026-09-30）", "百萬股", None, 1146.307, None, "Verified", H1T + "：期末發行 1,192,568,936 − 庫藏 46,261,645 ＝ 1,146,307,291 股；中間期平均 1,146,307,832（基本＝稀釋 EPS 83.91）", "與稀釋加權差距 < 1%（基本＝稀釋），取期末流通股；v0.1 為 1,146.0（" + SAI + "）")
 inp("cash_v", "現金及約當現金（2026-09-30）", "¥B", None, 778.181, None, "Verified", H1T + "：778,181", "前期末 852.204（短信）；v0.1 取 852.370（" + SAI + "）")
 inp("debt_v", "有息負債（短期借款＋一年內到期長期債務＋長期債務；含租賃）（2026-09-30）", "¥B", None, 1028.631, None, "Verified", H1T + "：543,000＋103,870＋381,761 ＝ 1,028,631", "同口徑 2026-03-31 ＝ 587,026＋95,106＋431,272 ＝ 1,113,404，與 v0.1 資料商 Total debt（內含租賃負債 69,885，" + SAI + "）相同，故視為含租賃（Derived）；下列租賃代理設 0 避免重複")
@@ -468,8 +469,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境目標時點起算 NTM EPS（FY2028 ×1/3＋FY2029 ×2/3）", [f"=pe_med*(PL!H{PR[s]['epsc']}/3+PL!I{PR[s]['epsc']}*2/3)" for s in SC],
-                "目標時點（股價基準日＋12 個月）起算 NTM（3 月期）＝約 3.4 個月 FY2028＋8.6 個月 FY2029，沿用 1/3、2/3 近似；分母：模型各情境對應 EPS 加權")
+    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境目標時點起算 NTM EPS（FY2028 與 FY2029 依日數加權）", [f"=pe_med*(ntm_w28*PL!H{PR[s]['epsc']}+(1-ntm_w28)*PL!I{PR[s]['epsc']})" for s in SC],
+                "目標時點（股價基準日＋12 個月）起算 NTM（3 月期），FY2028 權重 ntm_w28＝(2028-03-31 − 目標時點) ÷ 365，其餘 FY2029；分母：模型各情境對應 EPS 加權")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -499,7 +500,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_pd1 = one("期間：模型折現（評價日 2026-09-30 → 目標時點，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
-    r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B 目標時點起算 NTM EPS", f"=B{r_tp}/(PL!H{PR['B']['epsc']}/3+PL!I{PR['B']['epsc']}*2/3)", "分母：模型情境 B NTM EPS（FY2028 ×1/3＋FY2029 ×2/3）")
+    r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B 目標時點起算 NTM EPS", f"=B{r_tp}/(ntm_w28*PL!H{PR['B']['epsc']}+(1-ntm_w28)*PL!I{PR['B']['epsc']})", "分母：模型情境 B NTM EPS（FY2028 與 FY2029 依日數加權）")
     r_pe1 = one("現價 ÷ 情境 B FY2027 持續營業 EPS", f"=px/PL!G{PR['B']['epsc']}", "分母：模型情境 B FY2027")
     r_pe2 = one("現行前瞻 P/E（資料商，換算至股價基準日）÷ 同業中位數", "=pe_self/pe_med", "只作對照；相對重估需要的倍數＝1 ÷ 本值")
     r_hum = one("人形無框馬達營收占 FY2030 合併營收（情境 B）", f"=PL!J{PR['B']['hum']}/PL!J{PR['B']['rev']}")

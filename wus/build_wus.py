@@ -593,8 +593,8 @@ PEER_LAST = 27 + len(PEERS)
 V.cell(32, 1, "並列參考（非 A 股，不進目標價）：金像電 2368.TW 前瞻 P/E 15.2x、TTM Technologies TTMI 8.0x（2026-11-05；原 2026-11-04 口徑 16.92x、9.44x × 11-05 收盤 ÷ 11-04 收盤（Yahoo Finance 日線收盤）；更早為 19.57x（10-22）、10.31x（10-23））；stockanalysis，Interested-party")
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "A 股 PCB 同業：勝宏、深南、生益电子、鹏鼎（沿用勝宏模型的比較組，其中滬電換成勝宏）；景旺电子前瞻 P/E 未找到")
 EPSPL = lambda s_, y: f"PL!{FC[y]}{SUMR[(s_, 'eps')]}"   # v0.4：0.1 節改為 FCFF 摘要後，EPS 直接讀 PL 摘要
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(2/12*{EPSPL(s_, 2027)}+10/12*{EPSPL(s_, 2028)})" for s_ in SC), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(ntm_w27*{EPSPL(s_, 2027)}+ntm_w28*{EPSPL(s_, 2028)}+ntm_w29*{EPSPL(s_, 2029)})" for s_ in SC), None, None], "0.00",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")')
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -977,6 +977,7 @@ IN.cell(_ri["fpe"], 5).value = round(80.32 / feps_("002463.SZ"), 4)
 IN.cell(_ri["fpe"], 8).value = f"收盤 ÷ 前瞻每股盈餘 {feps_('002463.SZ'):.3f} 元（同花順一致預期 FY2026 3.81、FY2027 6.35；2026-12-17；https://basic.10jqka.com.cn/002463/worth.html）"
 IN.cell(_ri["fpe"], 9).value = "與四家同業同一來源、同一算法；前一版用 10 月 22 日 stockanalysis 前瞻 P/E 20.66 隨股價換算"
 print(_vn.apply(wb, prev="v0.1.1", ver="v0.2", built="2026-12-24", note=VNOTE, short="三情境分開、毛利率與費用假設改用公司實績、同業前瞻盈餘更新到第三季財報後"))
+import sys as _s, os as _o0; _s.path.insert(0, _o0.path.join(_o0.path.dirname(_o0.path.dirname(_o0.path.abspath(__file__))), "tools")); import ntm_weights as _nw; _nw.add(wb)   # 同業法年度權重隨股價日自動算（2026-12-31）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "wus")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("VG_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

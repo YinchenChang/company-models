@@ -43,7 +43,7 @@ B = PR["B"]
 YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業前瞻 P/E 中位數 × 情境目標時點起算 NTM EPS（FY2028 ×1/3＋FY2029 ×2/3）",
+VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業前瞻 P/E 中位數 × 情境目標時點起算 NTM EPS（FY2028 與 FY2029 依日數加權）",
                                        ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", tp="加權目標價（日圓）",
                                        dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權，進加權）", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
                                        gate="收支關卡：FY2027–FY2031 自由現金流扣股利合計（¥B；情境 A／B／C；規格為 FY2026–FY2030，本模型 FY2026 為評價日前的實績年度、營運資金變動未取得，改取其後五年）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）",

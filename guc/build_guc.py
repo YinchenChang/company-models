@@ -695,8 +695,8 @@ for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
     V.cell(i, 4, dt); V.cell(i, 5, src); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "ASIC 設計服務與 ASIC 對手（世芯、聯發科、博通、邁威爾）；不含 A 股（非 A 股公司，Andy 2026-10-25 11:53）；智原資料日 2026-09-04 過舊，未列")
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "#,##0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(ntm_w27*{_PE(c, 2027)}+ntm_w28*{_PE(c, 2028)}+ntm_w29*{_PE(c, 2029)})" for c in "BCD"), None, None], "#,##0.00",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")')
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "#,##0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -801,7 +801,7 @@ rec("FY2027 EPS vs 市場共識（Visible Alpha）", "=va_eps27", pl("eps", 2027
 rec("FY2027 EPS vs 外資", "=fb_eps27", pl("eps", 2027), "工商時報 2026-07-31", "")
 rec("FY2027 EPS vs 優分析資料庫", "=ua_eps27", pl("eps", 2027), "優分析 2026-09-22", "")
 rec("FY2028 EPS vs 外資", "=fb_eps28", pl("eps", 2028), "工商時報 2026-07-31", "")
-rec("共識前瞻 12 月 EPS vs 模型（情境加權 2／12 × FY2027＋10／12 × FY2028）", "=cons_feps", lambda s: f"=Val!B{T['feps']}", "stockanalysis 前瞻 P/E 推得", "三欄同值（情境加權）")
+rec("共識前瞻 12 月 EPS vs 模型（情境加權；年度權重依目標時點）", "=cons_feps", lambda s: f"=Val!B{T['feps']}", "stockanalysis 前瞻 P/E 推得", "三欄同值（情境加權）")
 RC.cell(rr_, 1, "D. 校準與份額").font = BOLD; rr_ += 1
 rec("k_c（CPU 校準係數）", None, lambda s: f"=PL!D{PB[s]['kc']}", "FY2026 CPU 營收 ÷ 未校準", "接近 1＝法人 CPU 顆數 × 每顆 1,000 美元與 FY2026 CPU 拆分一致", fmt="0.000")
 rec("k_o（AI ASIC 校準係數）", None, lambda s: f"=PL!D{PB[s]['ko']}", "FY2026 AI ASIC ÷ 未校準", "< 1：創意 turnkey 只含晶圓與封裝轉售", fmt="0.000")
@@ -973,7 +973,7 @@ SB_W = engine(SE, _t0 + 6, "案例區塊：Wattonomics 錨定（情境 B × wta�
 for _y in FADE:   # 淨利率收斂目標：情境 B 規則（FY2029 淨利率 × 0.9）套用在本案例自己的 FY2029
     _c = SE[f"{FC[_y]}{SB_W['nim']}"]; assert "fade_mB" in _c.value; _c.value = _c.value.replace("fade_mB", f"($G{SB_W['nim']}*0.9)")
 _ew = lambda y: f"{FC[y]}{SB_W['eps']}"; _eb = lambda y: f"PL!{FC[y]}{SUMR[('B', 'eps')]}"
-_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, T, [(2027, "2/12"), (2028, "10/12")], '#,##0.00')
+_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, T, [(2027, "ntm_w27"), (2028, "ntm_w28"), (2029, "ntm_w29")], '#,##0.00')
 # v0.3：DCF 改為標準版（FCFF＋WACC）：本路徑在 DCF 頁另寫一個明細區塊（與三情境同式），覆寫 _wta_tp_t 的舊股東現金流 DCF 列
 _RW = ddetail(dpaths({"B": SB_W}, "Sens!", lab="Wattonomics 錨定 × 情境", names=("B",)), "Sens 案例路徑：Wattonomics 錨定（情境 B × wta）FCFF 明細（未進基準）")
 _wr = int(_W["tp_w"][1:]) - 3
@@ -1180,6 +1180,7 @@ if os.environ.get("GUC_SENS") != "1":
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev="v0.3.7", ver="v0.4", built="2026-12-24", note="(1) CY2027 起 CPU 對 TPU 配比 A／B／C 0.6／0.5／0.4 → 0.80／0.65／0.50（券商估 400 萬顆以上，B 取約 360 萬顆）；(2) 量產毛利率 13% → 15%（判斷值；季度揭露反推 18.8%，10 月自結倒推約 10%）；(3) 下一代 CPU 單價係數 1.2／1.1／1.0 → 1.5／1.35／1.1；(4) 其他 ASIC 份額 2027 年 6%／4%／2% → 10%／8%／5%（納入 Microsoft Cobalt）；(5) 4Q26 營收季增 35% → 36.7%（10、11 月月營收）", short="CPU 顆數、量產毛利率與下一代單價改用公司揭露反推與多家估計"))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 改值後同步說明文字
+import sys as _s, os as _o0; _s.path.insert(0, _o0.path.join(_o0.path.dirname(_o0.path.dirname(_o0.path.abspath(__file__))), "tools")); import ntm_weights as _nw; _nw.add(wb)   # 同業法年度權重隨股價日自動算（2026-12-31）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "guc")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("GUC_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

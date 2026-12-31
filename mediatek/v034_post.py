@@ -383,8 +383,8 @@ def sens_tor(wb, here):
         ("同業比較法不做相對倍數調整（改用市場主流同業法；只有低案）", f"=tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}", None, "Val 頁：Comparable（未調整）取代調整後值"),
         ("DCF 在加權中的權重 0%（只看同業比較法）／100%（只看現金流折現）（基準＝50%）", f"={cadj}", f"={dcf}", "Val 頁：Comparable（調整後）與 DCF 目標價"),
         ("情境權重 全押保守情境 C／全押樂觀情境 A（基準＝A 30%、B 50%、C 20%）",
-         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['C']}+10/12*PL!F{epr['C']})",
-         f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['A']}+10/12*PL!F{epr['A']})", "Val 頁：單一情境的 DCF 價值與 PL 頁該情境前瞻 EPS"),
+         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(ntm_w27*PL!E{epr['C']}+ntm_w28*PL!F{epr['C']}+ntm_w29*PL!G{epr['C']})",
+         f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(ntm_w27*PL!E{epr['A']}+ntm_w28*PL!F{epr['A']}+ntm_w29*PL!G{epr['A']})", "Val 頁：單一情境的 DCF 價值與 PL 頁該情境前瞻 EPS"),
     ]
     rcb = {k: lab(SE, k) for k in ("可轉債以面額計債務", "可轉債視為全數轉換")}   # v0.3.5：build_mediatek.py「可轉債處理敏感度」表（C＝加權目標價）
     frame.append(("可轉債處理：以面額計債務（低）／視為全數轉換（高）（基準＝帳面計債務、不計稀釋）", f"=Sens!C{rcb['可轉債以面額計債務']}", f"=Sens!C{rcb['可轉債視為全數轉換']}",
