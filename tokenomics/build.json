@@ -1,0 +1,101 @@
+{
+ "source": "textdb",
+ "baseline": false,
+ "layout": "v22.6",
+ "version": "資料來源：Tokenomics 文字資料庫（commit 6cbaf74，2026-12-15；現行輸入）；版面與文字沿用 v22.6",
+ "title_tag": "文字資料庫 6cbaf74",
+ "excel": "20261212_Tokenomics_v22.6.xlsx",
+ "date": "2026-12-15",
+ "head": "6cbaf74",
+ "master": "6cbaf74",
+ "on_master": true,
+ "fallback": {
+  "payback": 99,
+  "lookup": 3053,
+  "overview": 21,
+  "block2": 0,
+  "block3": 0,
+  "block4": 0,
+  "block5": 0,
+  "alloc": 8,
+  "qa": 169,
+  "evidence": 0,
+  "governance": 1286
+ },
+ "recomputed": {
+  "payback": 13,
+  "lookup": 884,
+  "overview": 5,
+  "block2": 0,
+  "block3": 0,
+  "block4": 0,
+  "block5": 0,
+  "alloc": 0,
+  "qa": 27,
+  "evidence": 0,
+  "governance": 32
+ },
+ "pages": [
+  {
+   "key": "payback",
+   "title": "回本判讀：m、L 與每 GW 營收",
+   "file": "index.html"
+  },
+  {
+   "key": "lookup",
+   "title": "名稱查詢：具名範圍與 L1 全表",
+   "file": "lookup.html"
+  },
+  {
+   "key": "overview",
+   "title": "總覽",
+   "file": "overview.html"
+  },
+  {
+   "key": "block2",
+   "title": "推論：每 GW 產能與單位成本",
+   "file": "block2.html"
+  },
+  {
+   "key": "block3",
+   "title": "訓練：算力與成本",
+   "file": "block3.html"
+  },
+  {
+   "key": "block4",
+   "title": "價格、營收與攤提",
+   "file": "block4.html"
+  },
+  {
+   "key": "block5",
+   "title": "任務成功率與每任務成本",
+   "file": "block5.html"
+  },
+  {
+   "key": "alloc",
+   "title": "算力分配：服務／訓練／研發",
+   "file": "alloc.html"
+  },
+  {
+   "key": "qa",
+   "title": "九題問答：答案、區間與缺口",
+   "file": "qa.html"
+  },
+  {
+   "key": "evidence",
+   "title": "證據登錄：新資訊比對與判定",
+   "file": "evidence.html"
+  },
+  {
+   "key": "governance",
+   "title": "治理：來源、L1 與檢查",
+   "file": "governance.html"
+  }
+ ],
+ "trend": "20261215_Tokenomics_Trend_v22.6-t1.xlsx",
+ "auditViolations": 0,
+ "recomputedTotal": 888,
+ "textOverrides": 8,
+ "fallbackTotal": 3694,
+ "conflicts": 0
+}
