@@ -10,10 +10,13 @@
 
 檢查項目（說明見 README.md）：
   A 重算 DCF：由輸入與損益列另算折現率、FCFF、折現、終值、企業價值、每股價值（規格 docs/plan/個股DCF標準規格.md）。不符會擋。
+  A 估值在 Val 頁的模型：另有一檔一筆的口徑表（val_recalc.py），從輸入與營業利益列重算到 DCF 目標價。不符會擋；沒有登錄口徑也會擋。
   A2 所有版型共通：WACC 權重合成、終值基期、企業價值加總、折現年數、模型自帶「應為 0」列、虧損年稅盾。不符會擋。
   B 結論：由加權目標價與現價重算上檔空間與評等；DCF 與 Comparable 的加權。不符會擋。
   C 關鍵列的算式寫法：把儲存格位址換成它指到的列名後，與 reviewed.csv 比對；沒讀過的新寫法列為提醒。
   D 同一列前後年度的公式不一致：與 reviewed.csv 比對；新的列為提醒。
+  G 引用錯欄：同一列裡某一年引用到別的年度。不符會擋；單獨一種寫法、比不出來的列為提醒。
+  H 同業倍數：重算 Comparable 目標價，反推它乘的是哪幾年的數字，和目標日起算的日曆權重比。差三個月以上會擋，一到三個月提醒。
   F 附表：敏感度每案的上檔、反解表的基準值與升降級界線，和主結論用同一個現價與評等。不符會擋。
   E 公式差異（--diff）：每次改模型時，逐列列出公式怎麼改。
 本程式不含任何模型參數，也不改任何模型。
@@ -28,6 +31,9 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import openpyxl
+import cols
+import peers
+import val_recalc
 from openpyxl.utils import column_index_from_string as colno
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -424,8 +430,26 @@ def one(path):
         try: more, done = run_common(d, n)
         except Exception as e: more = [("共通檢查失敗", type(e).__name__, str(e)[:80], None)]
         bad += [("重算", *x) for x in more]
-    if "Val" in d: bad += [("結論", *x) for x in check_conclusion(d, n)]
+    if kind == "估值在 Val 頁":
+        slug = k.split("/")[-1]
+        try:
+            q = val_recalc.run(slug, d, n)
+            if q is None: bad.append(("重算", "沒有登錄估值口徑（val_recalc.py 的 SPEC）", None, None, None))
+            else:
+                done |= {"WACC", "終值", "企業價值", "折現年數"}; bad += [("重算", *x) for x in q[0]]
+                dc = conclusion(d, n)["dc"]
+                if q[1] is not None and (dc is None or abs(q[1] - dc) > 1e-6 * max(1, abs(dc))): bad.append(("重算", "DCF 目標價（情境加權）", q[1], dc, None))
+        except Exception as e: bad.append(("重算", "另算失敗", type(e).__name__, str(e)[:80], None))
+    if "Val" in d:
+        bad += [("結論", *x) for x in check_conclusion(d, n)]
+        try:
+            more, p, ok = peers.check(full, k.split("/")[-1], d, n, conclusion(d, n)["cm"]); bad += more; pats.update({q: f"{k}:{v}" for q, v in p.items()})
+            done |= {"同業年度"} if ok else set()
+        except Exception as e: bad.append(("重算", "同業倍數重算失敗", type(e).__name__, str(e)[:80], None))
     bad += [("附表", *x) for x in check_tables(d, n, os.path.join(ROOT, path.split("/dist/")[0]))]
+    out, shift, _ = cols.check(d, {s.title: [list(r) for r in s.iter_rows(values_only=True)] for s in fm.worksheets})
+    bad += [("引用錯欄", f"{at.split('!')[0]}｜{a}←{b}", f"相差 {t} 年", f"{at} 相差 {o} 年", None) for at, a, b, o, t in out]
+    pats.update({("引用錯欄", *q.rsplit("｜", 1)): f"{k}:{at}" for q, at in shift.items()})
     for s in fm.worksheets:
         if s.title in ("README", "Sources") or "Sens" in s.title: continue
         for i, r in enumerate(s.iter_rows(values_only=True)):
@@ -492,22 +516,26 @@ def main():
     with ProcessPoolExecutor(min(8, os.cpu_count() or 2)) as p: res = list(p.map(one, files, chunksize=2))
     known = {(r["模型"], r["檢查"], r["項目"]): r["原因"] for r in rows_of(KNOWN)}
     seen = {(r["檢查"], r["項目"], r["寫法"]) for r in rows_of(REVIEWED)}
-    fail = {}; ok = {}; cov = {}; used = set(); new = {}
+    fail = {}; late = {}; peer = []; ok = {}; cov = {}; used = set(); new = {}
     for k, kind, bad, pats, done in res:
         c = ok.setdefault(kind, [0, 0]); c[1] += 1; mine = {}
+        if kind != "無估值頁": peer.append((k, "同業年度" in done))
         if kind in ("自有版型", "估值在 Val 頁"):
             for z in ("WACC", "終值", "企業價值", "折現年數"): cov.setdefault(kind, {}).setdefault(z, []).append(z in done)
         for x in bad:
             key = (k, x[0], re.sub(r"^[ABC] ", "", x[1]))
             if key in known: used.add(key)
+            elif x[0] == "年度落後": late.setdefault(key, x[2:])
             else: mine.setdefault(key, x[2:])
         fail.update(mine); c[0] += not mine
         for q, at in pats.items():
             if q not in seen: new.setdefault(q, []).append(at)
     print("【算式稽核】" + "；".join(f"{x} {b} 檔，相符 {g}" for x, (g, b) in sorted(ok.items())))
     print("  共用版型整條 DCF 重算；其他版型程式讀得到、另外算過的檔數：" + "；".join(f"{k}：" + "、".join(f"{z} {sum(v)}／{len(v)}" for z, v in c.items()) for k, c in cov.items()) + "（讀不到的靠算式寫法與公式差異把關）")
+    print(f"  同業倍數乘的年度：{sum(v for _, v in peer)}／{len(peer)} 檔讀得到；讀不到（靠人讀）：" + "、".join(q for q, v in peer if not v))
     print(f"  已登錄的例外 {len(used)} 項（known.csv）；已讀過的寫法 {len(seen)} 種（reviewed.csv）")
     for (k, c, i), v in fail.items(): print(f"  ✗ 不符 {k}｜{c}｜{i}：另算 {v[0]}，模型 {v[1]}")
+    for (k, c, i), v in late.items(): print(f"  △ 年度權重落後一個月以上 {k}｜{i}：現在應為 {v[0]}，模型 {v[1]}（下次改這檔時更新權重）")
     for q, at in list(new.items())[:60]: print(f"  △ 沒讀過 {q[0]}｜{q[1]}｜{q[2][:200]}  （{len(at)} 處，例 {at[0]}）")
     if len(new) > 60: print(f"  △ 另有 {len(new) - 60} 種沒列出")
     if not only:

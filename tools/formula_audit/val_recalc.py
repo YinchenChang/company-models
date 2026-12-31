@@ -9,7 +9,6 @@ import re
 from openpyxl.utils import column_index_from_string as colno
 
 num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
-LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 day = lambda x: x.date() if isinstance(x, datetime.datetime) else x if isinstance(x, datetime.date) else datetime.date(1899, 12, 30) + datetime.timedelta(days=int(x))
 
 
@@ -77,7 +76,7 @@ def soft(m, end, bridge, n=6, cols="F:L", less=0, E="px*sh_val", kd="kd_pre*(1-t
 
 
 # ---------- 2 日本遊戲與趨勢科技：PL 列營業利益，Val 頁 B、C、D 欄 ----------
-def japan(m, end, half, bridge, shares, rev, cols, wc=None, less=None, half_wc=None, prior=None, da="dan_r-capex_r", prorate=False, floor=True, tp="^DCF 目標價（推到", clip=True):
+def japan(m, end, half, bridge, shares, cols, wc=None, less=None, half_wc=None, prior=None, da="dan_r-capex_r", prorate=False, floor=True, tp="^DCF 目標價（推到", clip=True):
     w = m.e("rf+beta*erp"); m.ke = w; w += m.e("wacc_adj"); g = m.e("g_tv"); t0 = m.yrs(end); f1 = chr(ord(cols[0]) - 1)
     m.ck("WACC", w, m.row("Val", "^WACC")[0])
     for k, s in enumerate("ABC"):
@@ -276,11 +275,11 @@ SPEC = {
     "servicenow": (soft, dict(end=FY(2026), bridge="cash_0+strat_inv-debt_0")),
     "veeva": (soft, dict(end=FY(2027, 1), bridge="cash_0-acq_cash+strat_inv-debt_0")),
     "workday": (soft, dict(end=FY(2027, 1), bridge="cash_0-acq_cash+strat_inv-debt_0")),
-    "nexon": (japan, dict(end=FY(2026), half="^FY2026 Q4 ", cols="G:L", bridge="cash_0+inv_v-fin_lease-debt_0-mi_0-div_pay", shares="sh_dil", rev=None, prior="q4p_rev/1000", less="dps_tgt")),
-    "bandainamco": (japan, dict(end=FY(2027, 3), bridge="cash_0+sec_0-fin_lease-debt_0-mi_0-div_pay", shares="sh_now", rev=None, prior="h_rev26-h1_rev_py", **JP)),
-    "capcom": (japan, dict(end=FY(2027, 3), bridge="cash_0+sec_0-fin_lease-debt_0-mi_0-div_pay", shares="sh_now", rev=None, prior="h_rev26-h1_rev_py", half_wc="^FY2027 下半期仕掛品增加", **JP)),
-    "nintendo": (japan, dict(end=FY(2027, 3), bridge="cash_0+sec_0+inv_v-fin_lease-debt_0-mi_0-div_pay", shares="sh_now", rev=None, wc="^營運資金增加", half_wc="^FY2027 下半期營運資金增加", **JP)),
-    "trendmicro": (japan, dict(end=FY(2026), half="", cols="G:L", bridge="cash_0+inv_v-fin_lease-pens-nci", shares="sh_now", rev=None, less="dps_tgt", da="dan-cx_r", prorate=True, floor=False, clip=False)),
+    "nexon": (japan, dict(end=FY(2026), half="^FY2026 Q4 ", cols="G:L", bridge="cash_0+inv_v-fin_lease-debt_0-mi_0-div_pay", shares="sh_dil", prior="q4p_rev/1000", less="dps_tgt")),
+    "bandainamco": (japan, dict(end=FY(2027, 3), bridge="cash_0+sec_0-fin_lease-debt_0-mi_0-div_pay", shares="sh_now", prior="h_rev26-h1_rev_py", **JP)),
+    "capcom": (japan, dict(end=FY(2027, 3), bridge="cash_0+sec_0-fin_lease-debt_0-mi_0-div_pay", shares="sh_now", prior="h_rev26-h1_rev_py", half_wc="^FY2027 下半期仕掛品增加", **JP)),
+    "nintendo": (japan, dict(end=FY(2027, 3), bridge="cash_0+sec_0+inv_v-fin_lease-debt_0-mi_0-div_pay", shares="sh_now", wc="^營運資金增加", half_wc="^FY2027 下半期營運資金增加", **JP)),
+    "trendmicro": (japan, dict(end=FY(2026), half="", cols="G:L", bridge="cash_0+inv_v-fin_lease-pens-nci", shares="sh_now", less="dps_tgt", da="dan-cx_r", prorate=True, floor=False, clip=False)),
     "cloudflare": (security, dict(E="px*(sh_out+rsu)", D="debt_p", kd="(rf+kd_sp)*(1-tax_T)", bridge="cash_0-debt_p", shares="sh_out+rsu+psu+(opt_n+opt_perf)*max(0,1-opt_k/px)", flows=fl_net, years=lambda m, n: [.125] + [i + .75 for i in range(n - 1)], T=lambda m, n: n - 1 + .25, fl=True)),
     "fortinet": (security, dict(E="px*(sh_out+rsu)", D="debt", kd="kd*(1-tax)", bridge="cash_0-debt", shares="sh_out+rsu+opt_n*max(0,1-opt_k/px)+psu*psu_in", flows=fl_basic(stub="^FCFF（無槓桿"), years=lambda m, n: [m.yrs(FY(2026)) / 2] + [m.yrs(FY(2026)) + i + .5 for i in range(n - 1)], T=lambda m, n: m.yrs(FY(2032)))),
     "paloalto": (security, dict(E="px*(sh_out+rsu)", D="conv", kd="kd*(1-tax)", bridge="cash_0-conv-earnout-litacc+capcall", shares="sh_out+rsu+psu*psu_in", flows=fl_basic(sub="^評價日前已實現 FCFF"), years=lambda m, n: [m.yrs(FY(2027, 7)) / 2] + [m.yrs(FY(2027, 7)) + i + .5 for i in range(n - 1)], T=lambda m, n: m.yrs(FY(2027, 7)) + n - 1)),
@@ -316,4 +315,9 @@ def run(key, d, n):
     if key == "nri": m.ns["_ofa"] = d["Hist"][61][8]
     try: f(m, **kw)
     except Exception as e: m.out.append(("另算失敗，列名、欄位或口徑可能改過", type(e).__name__ + "：" + str(e)[:80], None, None))
-    return m.out, m.tp
+    W = next(([n[a + s][2] for s in "ABC"] for a in ("tp_w", "w_", "w") if all(a + s in n and num(n[a + s][2]) for s in "ABC")), None)
+    if W is None and "Inputs" in d:   # 模型商：權重在 Inputs 頁，靠列名找
+        q = [next((x for r in d["Inputs"] for l in [" ".join(str(y) for y in r[:4])] if re.search(f"情境 ?{s} ?權重|情境權重 ?{s}", l) for x in r if num(x)), None) for s in "ABC"]
+        W = q if None not in q else None
+    if W is None or len(m.tp) < 3: m.out.append(("讀不到情境權重或三情境價值", None, None, None)); return m.out, None
+    return m.out, sum(a * m.tp[s] for a, s in zip(W, "ABC"))

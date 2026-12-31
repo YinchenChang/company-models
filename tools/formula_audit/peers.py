@@ -3,7 +3,7 @@
 做法：不看公式寫法。用 tools/textdb/engine.py 把「Comparable 目標價」那一格重算，逐一微調它用到的每個年度數字
 （每股盈餘、營收、EBITDA 等），看目標價跟著動多少，反推出模型實際給各年度的權重；再和日曆另外算出的權重比對：
   往後 12 個月＝目標日（股價日＋12 個月）起算一年；過去 12 個月＝到目標日為止的一年（倍數以近四季營收為分母時用）。
-兩種都對不上（任何一年差超過 1/12，也就是一個月）就是不符。會計年度結束月在 fy_end.csv（沒列的是 12 月）。
+兩種都差超過 1/12（一個月）列為「年度落後」提醒：多半是權重寫死、股價日往後移；差超過 1/4（三個月）就是不符。會計年度結束月在 fy_end.csv（沒列的是 12 月）。
 用哪一種口徑屬於方法，記在 reviewed.csv，換了會提醒。每股盈餘另外核對反推出的倍數＝同業中位數 × 相對倍數係數。
 """
 import collections
@@ -42,6 +42,9 @@ def price_day(d, n):
         if k in n and day(n[k][2]): return day(n[k][2])
     for k in ("tp_date", "tgt_date", "tgt_d", "roll_d2"):
         if k in n and day(n[k][2]): return day(n[k][2]) - datetime.timedelta(365)
+    for r in d.get("Val", []):
+        m = re.match(r"^現價（(20\d\d-\d\d-\d\d) 收盤", str(r[0]))
+        if m: return day(m[1])
     R = [r for s in ("In", "Inputs") for r in d.get(s, [])]
     for rx in ("^(px|px_usd|現價)( |（|$)|^I\\d+ .*現價|^INP_\\d+ px ", "股價日|現價日|收盤"):
         for r in R:
@@ -114,7 +117,7 @@ def check(path, slug, d, n, cm):
     at = cell(d, cm); P = price_day(d, n)
     if not at or not P: return [], {}, False
     b = Probe(path, d); v0, g = weights(b, d, at); bad = []; pats = {}
-    if abs(v0 - d["Val"][at[1] - 1][at[0] - 1]) > 1e-8 * abs(v0): bad.append(("Comparable 目標價重算", v0, d["Val"][at[1] - 1][at[0] - 1], None))
+    if abs(v0 - d["Val"][at[1] - 1][at[0] - 1]) > 1e-8 * abs(v0): bad.append(("重算", "Comparable 目標價重算", v0, d["Val"][at[1] - 1][at[0] - 1], None))
     T = datetime.date(P.year + 1, P.month, min(P.day, 28 if P.month == 2 else 31)); end = fiscal(slug)
     back = datetime.date(T.year - 1, T.month, T.day); win = {"往後12個月": overlap(T, end), "過去12個月": overlap(back, end)}; got = 0; eps = 0
     for (s, r, l), w in g.items():
@@ -126,7 +129,7 @@ def check(path, slug, d, n, cm):
         name = re.sub(r"情境 ?[ABC]｜?|（.*|\(.*|[ ｜　]", "", l)[:14]
         dev = {k: max(abs(w.get(y, 0) - o.get(y, 0)) for y in {*w, *o}) for k, o in win.items()}; k = min(dev, key=dev.get)
         sh = lambda o: "、".join(f"FY{y} {x:.0%}" for y, x in sorted(o.items()))
-        if dev[k] > 1 / 12: bad.append((f"同業倍數乘的年度：{name}", sh(win[k]), sh(w), None))
+        if dev[k] > 1 / 12: bad.append(("重算" if dev[k] > 1 / 4 else "年度落後", f"同業倍數乘的年度：{name}", sh(win[k]), sh(w), None))
         else: pats[("同業年度", slug, f"{name}｜{k}")] = f"{s}!{r}"
         if re.search("EPS|每股盈餘", l): eps += tot
     if eps:
