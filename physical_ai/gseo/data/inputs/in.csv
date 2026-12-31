@@ -23,19 +23,19 @@ fc_cx,0.1,%,Assumed,0.07,0.13,FY2021–FY2025：21%、30%、19%、6%、7%（stoc
 fc_cx_lt,0.09,%,Assumed,0.06,0.12,FY2021–FY2025 平均約 17%，含 2021–2023 擴廠高峰；維持水準取 9%,,資本支出 ÷ 營收（FY2030–FY2032）,,
 da_life,6.0,年,Assumed,4.0,8.0,"FY2025 折舊 3,988 遠高於資本支出 1,840（2021–2023 擴廠的設備折舊）；機器設備耐用年限多為 5–8 年（未查核，不作依據）",,折舊攤銷向資本支出收斂的年數,FY2027 起：折舊＝前一年折舊 ＋（當年資本支出 − 前一年折舊）÷ 本值；折舊不隨營收放大，避免高營收情境多加回折舊,
 fc_wc,0.21,%,Derived,0.18,0.3,（應收＋存貨 − 應付）÷ 營收：2025 年底 21.1%、2024 年底 21.9%、2023 年底 29.9%（stockanalysis.com 玉晶光資產負債表（季；最新一期 2026-06-30）https://stockanalysis.com/quote/tpe/3406/financials/balance-sheet/?p=quarterly）,,營運資金增加 ÷ 營收增量,,source
-cash_base,15150.0,NT$M,Verified,,,"stockanalysis.com 玉晶光資產負債表（季；最新一期 2026-06-30）https://stockanalysis.com/quote/tpe/3406/financials/balance-sheet/?p=quarterly：現金與短期投資合計 15,150（現金 13,194、短期投資 1,098，其餘為資料商歸入之其他約當現金）",,現金與短期投資（2026-06-30）,2026-09-30 資產負債表未取得,source
-debt_base,=70+1776+2192+94.81+378.13,NT$M,Verified,,,"stockanalysis.com 玉晶光資產負債表（季；最新一期 2026-06-30）https://stockanalysis.com/quote/tpe/3406/financials/balance-sheet/?p=quarterly：短借 70＋一年內到期長借 1,776＋長借 2,192＋租賃 94.81＋378.13",,有息借款含租賃（2026-06-30）,DCF 標準規格：只計有息借款與融資租賃,source
-lt_inv,217.99,NT$M,Verified,,,stockanalysis.com 玉晶光資產負債表（季；最新一期 2026-06-30）https://stockanalysis.com/quote/tpe/3406/financials/balance-sheet/?p=quarterly,,長期投資（帳面；非營業資產）,,source
-mi_bv,-22.7,NT$M,Verified,,,stockanalysis.com 玉晶光資產負債表（季；最新一期 2026-06-30）https://stockanalysis.com/quote/tpe/3406/financials/balance-sheet/?p=quarterly：−22.7（負值）,,非控制權益（帳面；2026-06-30）,本專案統一口徑：以帳面值扣除（扣除負值＝加回 22.7）,source
+cash_base,=11541.808+961.132+777.6,NT$M,Verified,,,"公司 2026 年第三季合併財務報告（2026-09-30，公開資訊觀測站）：現金及約當現金 11,541.808＋流動金融資產 961.132＋777.600",,現金與短期金融資產（2026-09-30）,"v0.1 用 6 月底 15,150 加推算；第 3 季已付股利並還款",source
+debt_base,4611.534,NT$M,Verified,,,公司 2026 年第三季合併財務報告（2026-09-30，公開資訊觀測站）：銀行借款與租賃負債合計,,有息借款含租賃（2026-09-30）,DCF 標準規格：只計有息借款與融資租賃,source
+lt_inv,210.957,NT$M,Verified,,,公司 2026 年第三季合併財務報告（2026-09-30，公開資訊觀測站）：透過其他綜合損益按公允價值衡量之金融資產－非流動,,長期投資（帳面；非營業資產）,,source
+mi_bv,-18.22,NT$M,Verified,,,公司 2026 年第三季合併財務報告（2026-09-30，公開資訊觀測站）：−18.220（負值）,,非控制權益（帳面；2026-09-30）,本專案統一口徑：以帳面值扣除（扣除負值＝加回 18.2）,source
 sh_base,112.74,百萬股,Verified,,,"stockanalysis.com 玉晶光資產負債表（季；最新一期 2026-06-30）https://stockanalysis.com/quote/tpe/3406/financials/balance-sheet/?p=quarterly；stockanalysis.com 玉晶光總覽頁（2026-10-22 報價 1,160、β 1.10、前瞻 P/E 28.35、流通股數 112.74 百萬）https://stockanalysis.com/quote/tpe/3406/",,流通股數（2026-06-30）,,source
 pp_sh,5.53444,百萬股,Verified,,,"旺得富理財網 2026-11-19 玉晶光法說會（3M 私募 5,534,440 股、每股 869.6 元；EBO 第 4 季至 2027 年第 1 季小量、第 2 季放量；NPO／CPO 元件 2027 年第 3–4 季出貨；前三季資本支出逾 15 億元、全年接近 2025 年約 20 億元、2027 年約倍增）https://wantrich.chinatimes.com/news/20261119900271-420101：5,534,440 股；優分析 2026-10-23（上半年營收 118.23 億元、毛利率 33.37%、淨利 15.77 億元、EPS 13.99 元；第 3 季營收 78.16 億元；3M 私募股款到位）https://uanalyze.com.tw/articles/5040257662：持股約 4.68%",,3M 私募新股（2026-10 股款到位）,,source
 pp_px,869.6,元,Verified,,,"旺得富理財網 2026-11-19 玉晶光法說會（3M 私募 5,534,440 股、每股 869.6 元；EBO 第 4 季至 2027 年第 1 季小量、第 2 季放量；NPO／CPO 元件 2027 年第 3–4 季出貨；前三季資本支出逾 15 億元、全年接近 2025 年約 20 億元、2027 年約倍增）https://wantrich.chinatimes.com/news/20261119900271-420101；優分析 2026-10-23（上半年營收 118.23 億元、毛利率 33.37%、淨利 15.77 億元、EPS 13.99 元；第 3 季營收 78.16 億元；3M 私募股款到位）https://uanalyze.com.tw/articles/5040257662：總額約 48.13 億元",,3M 私募每股價格,,source
-div_q3,=h_dps_25*sh_base,NT$M,Derived,,,"每股 17 元 × 112.74 百萬股；除息日 2026-06-08（stockanalysis.com 玉晶光總覽頁（2026-10-22 報價 1,160、β 1.10、前瞻 P/E 28.35、流通股數 112.74 百萬）https://stockanalysis.com/quote/tpe/3406/）",,2026 年發放現金股利（FY2025 每股 17 元；假設於第 3 季付現）,"付現日未找到；若已於 6 月底前付現，則已含在 6 月底現金中（淨現金低估約 1,917）",source
-fcf_q3,1000.0,NT$M,Assumed,0.0,2000.0,"第 3 季淨利 1,092＋折舊約 1,000 − 資本支出約 500 − 營運資金增加約 600（營收季增 38%；皆為估計）",,2026 年第 3 季自由現金流（營運現金流 − 資本支出；假設）,第 3 季現金流量表未取得,
-nd_v,=debt_base-cash_base-pp_sh*pp_px+div_q3-fcf_q3,NT$M,Derived,,,＝6 月底有息借款含租賃 − 現金與短期投資 − 私募所得 ＋ 第 3 季股利 − 第 3 季自由現金流,,淨負債（推算至 2026-09-30，含 10 月私募股款；負值＝淨現金）,推算：2026-09-30 資產負債表未取得,
-debt_w,=debt_base,NT$M,Derived,,,6 月底數字；DCF 標準規格只計有息借款與融資租賃,,WACC 權重用有息借款含租賃,,
+div_q3,0.0,NT$M,Derived,,,2026-09-30 資產負債表已反映當年股利，不再另扣,,9-30 之後待付的 2026 年現金股利,v0.1 用 6 月底資產負債表時才需推算,source
+fcf_q3,0.0,NT$M,Derived,,,2026-09-30 資產負債表已含第 3 季現金流，不再推算,,9-30 之前的推算自由現金流,"v0.1 假設 1,000",
+nd_v,=debt_base-cash_base-pp_sh*pp_px+div_q3-fcf_q3,NT$M,Derived,,,＝9 月底有息借款含租賃 − 現金與短期金融資產 − 10 月私募所得,,淨負債（2026-09-30，含 10 月私募股款；負值＝淨現金）,推算：2026-09-30 資產負債表未取得,
+debt_w,=debt_base,NT$M,Derived,,,9 月底數字；DCF 標準規格只計有息借款與融資租賃,,WACC 權重用有息借款含租賃,,
 sh_v,=sh_base+pp_sh,百萬股,Derived,,,＝6 月底流通股數 ＋ 3M 私募新股,,評價日股數,員工認股與限制型股票：FY2025 股票報酬費用未揭露（資料商空白），以 0 計,
-stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）占 FY2026 比例,Stub FCFF＝FY2026 FCFF × 本值,
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,資產負債表日 2026-09-30 到評價日 2026-12-31 的日數 ÷ 365,,Stub 期（2026-09-30 → 評價日 2026-12-31）占 FY2026 比例,Stub FCFF＝FY2026 FCFF × 本值,
 rf,0.0198,%,Verified,,,Trading Economics 台灣 10 年期公債殖利率 2026-11-04 1.98%（與 physical_ai/hiwin、bizlink 同一取值，跨模型一致；逾期）https://tradingeconomics.com/taiwan/government-bond-yield,,無風險利率（台灣 10 年期公債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
 crp,0.0078,%,Verified,,,Damodaran 國家風險溢酬 2026-01-05 版：台灣 0.78%（與 physical_ai/hiwin 同值）https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html,,國家風險溢酬（台灣）,,source
@@ -44,10 +44,10 @@ kd,0.023,%,Derived,0.018,0.035,"FY2025 利息費用 122 ÷ 2025-06-30 與 2025-1
 g_cap,0.03,%,Assumed,,,"DCF 標準規格：3%，且不超過無風險利率 → g＝MIN(g_cap, rf)＋g_adj",,永續成長率上限,,
 g_adj,0.0,pt,Assumed,-0.01,,Sens 低：−1pt；高＝上限（與基準同，不另列）,,永續成長率加減（只用於 Sens）,,
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
-wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,DCF 標準規格：WACC 敏感度 ±1 個百分點，基準 0,,WACC 調整（只用於 Sens ±1pt）,,
 dps_tgt,=payout*PL!F§EPSB§,元,Derived,,,發放率 × 情境 B FY2026 EPS,,評價日到目標時點之每股股利（FY2026 盈餘，2027 年發放）,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
-w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E × FY2027 EPS）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E × 目標時點起 12 個月 EPS）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺玉晶光與同業同期的歷史前瞻 P/E）,,相對倍數調整係數,本專案統一口徑；第 10 節第 18、47 條：列為承重輸入,
 pe_med,"=MEDIAN(pe_lar,pe_sun,pe_lgi)",x,Derived,"=MIN(pe_lar,pe_sun,pe_lgi)","=MAX(pe_lar,pe_sun,pe_lgi)",3 家中位數；少於約 8 家不做迴歸,,同業前瞻 P/E 中位數（3 家；進 Comparable）,低＝3 家最低（LG Innotek）；高＝大立光（純鏡頭、最接近的同業）。口徑混合：兩家為本專案模型 FY2027、大立光為資料商 NTM,
 pe_self,=16.8*px/734,x,Derived,,,stockanalysis.com 玉晶光統計頁（頁面 2026-11-24，價 734；5 年 β 1.04、前瞻 P/E 16.80；經 physical_ai/sunny/build_sunny.py 引用）https://stockanalysis.com/quote/tpe/3406/statistics/：前瞻 16.80 × 2026-11-20 收盤 ÷ 頁面價 734（分母 EPS 不變）,,玉晶光現行前瞻 P/E（資料商 NTM，換算至 2026-11-20）,只作對照，不進模型,source

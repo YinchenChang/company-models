@@ -13,8 +13,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261129"
+VER = "v0.2"
+DATE = "20261231"
 NAME = f"{DATE}_東元電機個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -266,7 +266,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 目標價：DCF（預設權重一半）＋ Comparable（同業前瞻 P/E 中位數 × 情境 FY2027 EPS，其餘權重）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）。台股：目標價不對外公開"
+    V["A1"] = "Val — 目標價：DCF（預設權重一半）＋ Comparable（同業前瞻 P/E 中位數 × 情境目標時點起 12 個月 EPS，其餘權重）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）。台股：目標價不對外公開"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -276,8 +276,10 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到目標時點", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2027 EPS", [f"=pe_med*PL!G{PR[s]['eps']}" for s in SC],
-                "取用年度 FY2027（預設；年底 2027-12-31 與目標時點相近）；同業分母＝各同業在本專案個股模型情境 B 的同期間 EPS")
+    W27 = "MAX(0,DATE(2027,12,31)-tp_date)/365"
+    r_ntm = vrow("目標時點起 12 個月 EPS（FY2027、FY2028 依日數加權）", [f"={W27}*PL!G{PR[s]['eps']}+(1-{W27})*PL!H{PR[s]['eps']}" for s in SC], "FY2027 占比＝（2027-12-31 − 目標時點）÷ 365，其餘為 FY2028")
+    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 目標時點起 12 個月 EPS", [f"=pe_med*{L}{r_ntm}" for L in "BCD"],
+                "倍數為往後 12 個月口徑；同業分母＝各同業在本專案個股模型情境 B 的同期間 EPS")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "相對倍數係數 1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ 其餘權重 × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -398,7 +400,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"東元電機 TECO（1504.TW）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = f'="資料截止日 2026-11-29（{ASOF_TXT}）；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = f'="資料截止日 2026-11-29（{ASOF_TXT}）；成品日 2026-12-31；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = THESIS
     RD["A4"] = (f'="在{COND_TXT}、同業前瞻 P/E 中位數 "&TEXT(pe_med,"0.0")&" 倍、WACC "&TEXT(wacc,"0.0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0.0")&" 元（DCF "&TEXT(Val!B{r_dcft},"#,##0.0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0.0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–FY2030 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'

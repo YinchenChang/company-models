@@ -1,5 +1,5 @@
-# 哈默納科 Harmonic Drive Systems（6324.T）個股模型 v0.2 建置腳本
-# 產出：physical_ai/harmonic_drive/dist/20261224_哈默納科個股模型_v0.2.xlsx（LibreOffice 重算後的成品，含公式與快取值）
+# 哈默納科 Harmonic Drive Systems（6324.T）個股模型 v0.3 建置腳本
+# 產出：physical_ai/harmonic_drive/dist/20261231_哈默納科個股模型_v0.3.xlsx（LibreOffice 重算後的成品，含公式與快取值）
 # 結構：命題模組（Thesis：諧波減速機需求＝工業機器人循環＋協作＋人形，另有半導體設備與其他用途）→ 官方分部（日本／中國／北美／歐洲）→ 損益 → FCFF DCF＋同業 P/E。
 # 敏感度：每個案例覆寫 In 頁基準欄後整本重建、LibreOffice 重算（整本重算，不用閉式近似）；反解同法以二分搜尋。
 # 規格：docs/plan/個股模型原則_命題加營收分部.md、docs/plan/個股DCF標準規格.md。實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics 協調檔。
@@ -19,8 +19,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-OUT = os.path.join(HERE, "dist", f"20261224_哈默納科個股模型_{VER}.xlsx")
+VER = "v0.3"
+OUT = os.path.join(HERE, "dist", f"20261231_哈默納科個股模型_{VER}.xlsx")
 TMP = "/tmp/hds_build"
 LO = ["soffice", "-env:UserInstallation=file:///tmp/lo_hds_profile", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML"]
 
@@ -35,7 +35,7 @@ S_Q2 = "公司 2027年3月期 第2四半期（中間期）決算短信〔日本�
 S_REV = "公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）"
 S_Q1 = "公司 2027年3月期 第1四半期 決算短信〔日本基準〕（連結）（2026-08-07；https://www2.jpx.co.jp/disc/63240/140120260804507706.pdf）"
 S_PRES = "公司 2027年3月期 第2四半期 決算説明資料（2026-11；用途別売上高、設備投資頁）"
-S_L2B4 = "線 2b 人形機器人單位經濟 v0.4「下游取數」SHIP_2032（physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx）"
+S_L2B4 = "線 2b 人形機器人單位經濟 v0.5「下游取數」SHIP_2032（physical_ai/lines/humanoid/dist/20261226_人形機器人單位經濟_v0.5.xlsx）"
 S_INV = "Investing.com 日文版報導（2026-11-11 20:09；https://jp.investing.com/news/earnings/article-93CH-1752424）；原文寫「2,630億円」等，與 Q2 營收 194 億對照可知單位多一位數，本模型除以 10"
 S_EDB = "edinetdb.jp（EDINET 有價證券報告書彙整；https://edinetdb.jp/company/E01712 ；2026-11-16 讀取；有報原文未直接讀取，資料商為第二來源）"
 S_ENV = "envalith.com 分部資料（有報彙整；https://envalith.com/en/companies/6324/segments ；2026-11-16 讀取；有報原文未直接讀取）"
@@ -68,12 +68,12 @@ IN = [
     ("frac_0", "FY2026 在評價日後的比例", "年", None, "=(DATE(2027,3,31)-val_date)/365", None, "Derived", "＝(2027-03-31 − 評價日) ÷ 365", "", "期中慣例：FY2026 折現年數＝frac_0 ÷ 2"),
     ("sh_v", "評價日股數（流通股）", "百萬股", None, "=(96315400-1638685)/1e6", None, "Verified", S_Q2 + "：発行済 96,315,400 − 自己株式 1,638,685（2026-09-30）", "", "RSU／選擇權：本輪未取得揭露（董事股票報酬規模小），以 0 計；見 README 限制"),
     ("cash_v", "現金及存款（2026-09-30）", "十億日圓", None, 21.855, None, "Verified", S_Q2, "", "3 月底 21.564"),
-    ("invs_v", "投資有價證券（2026-09-30）", "十億日圓", None, 0.848, None, "Verified", S_Q2, "", "全額計入淨現金"),
+    ("invs_v", "投資有價證券 0.848＋流動有價證券 0.105＋關係企業股份、出資與長期貸款 0.401（2026-09-30）", "十億日圓", None, "=0.848+0.105+0.028+0.073+0.300", None, "Verified", S_Q2 + "：投資有價證券 848、流動資產有價證券 105、關係企業股份 28、關係企業出資 73、對關係企業長期貸款 300（百萬日圓）", "", "全額計入淨現金"),
     ("debt_v", "借款合計（短借＋一年內長借＋長借）", "十億日圓", None, "=0.704+1.890+8.179", None, "Verified", S_Q2 + "：短期借入金 704、1年内返済予定の長期借入金 1,890、長期借入金 8,179（百萬日圓）", "", "有淨值、獲利相關財務約款（Yahoo!ファイナンス 風險欄）"),
     ("lease_v", "租賃負債（流動＋非流動）", "十億日圓", None, "=0.851+3.684", None, "Verified", S_Q2 + "：リース債務 流動 851、固定 3,684（百萬日圓）", "", "日本基準，海外子公司租賃上表"),
     ("int_dps", "中間配當（2026-12-04 支付，在 stub 期內）", "日圓／股", None, 12, None, "Verified", S_REV + "：中間配當 12 円（前回予想 10 円），総額 1,136 百萬日圓，效力發生日 2026-12-04", "", "stub_div＝12 × 股數"),
     ("stub_div", "Stub 期已宣告股利", "十億日圓", None, "=int_dps*sh_v/1000", None, "Derived", "＝中間配當 × 評價日股數 ÷ 1000（≈ 公司揭露総額 1.136）", "", ""),
-    ("dps_tgt", "評價日→目標時點間支付的股利（FY2026 期末配當）", "日圓／股", None, 16, None, "Interested-party", S_REV + "：期末配當予想 16 円（2027-06 支付）", IP_CO, "FY2027 中間配當於 2027-12 支付，在目標時點後，不扣"),
+    ("dps_tgt", "評價日→目標時點間支付的股利（最近一次已發放的年度股利）", "日圓／股", None, 20, None, "Verified", S_EDB + "：FY2025 已發放年度股利 20 日圓", "", "DCF 標準規格第 3a 節取最近一次已發放的年度股利；前版用公司預想期末配當 16 日圓。FY2027 中間配當於 2027-12 支付，在目標時點後，不扣"),
     ("sec", "2. 公司指引（FY2026＝2027年3月期，2026-11-11 上修版）"),
     ("g_rev26", "FY2026 營收指引", "十億日圓", None, 78.0, None, "Interested-party", S_REV + "：売上高 78,000 百萬日圓（前回 74,500；期初 68,000）", IP_CO, "模型 FY2026 營收＝指引（三情境同）"),
     ("g_op26", "FY2026 營業利益指引", "十億日圓", None, 10.2, None, "Interested-party", S_REV + "：営業利益 10,200（前回 8,500）", IP_CO, ""),
@@ -122,9 +122,9 @@ IN = [
     ("shr_hum_A", "情境 A：HDS 占全球人形諧波用量份額", "%", None, 0.10, None, "Assumed", S_L2B + "：中國整機多用國產諧波；候選 A 論點：量增利潤落在中國量產廠", "", ""),
     ("shr_hum_B", "情境 B：HDS 占全球人形諧波用量份額", "%", None, 0.04, None, "Assumed", "同上", "", ""),
     ("shr_hum_C", "情境 C：HDS 占全球人形諧波用量份額", "%", None, 0.015, None, "Assumed", "同上", "", ""),
-    ("tp_wA", "情境權重 A", "", None, 0.25, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "", ""),
-    ("tp_wB", "情境權重 B", "", None, 0.50, None, "Assumed", "同上", "", ""),
-    ("tp_wC", "情境權重 C", "", None, 0.25, None, "Assumed", "同上", "", ""),
+    ("tp_wA", "情境權重 A", "x", None, 0.25, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "", ""),
+    ("tp_wB", "情境權重 B", "x", None, 0.50, None, "Assumed", "同上", "", ""),
+    ("tp_wC", "情境權重 C", "x", None, 0.25, None, "Assumed", "同上", "", ""),
     ("sec", "5. 獲利與現金流"),
     ("inc_m", "增量營業利益率（相對 FY2026 指引）", "%", 0.25, 0.35, 0.45, "Assumed", "FY2025→FY2026 指引：Δ營業利益 7.63 ÷ Δ營收 18.44＝41%（Derived）；景氣下行時同率反向", "", "固定成本高、營運槓桿大"),
     ("nonop", "業外損益（每年）", "十億日圓", None, "=g_ord26-g_op26", None, "Derived", "＝FY2026 經常利益指引 − 營業利益指引", "", ""),
@@ -279,7 +279,7 @@ def make(over=None, sens=None):
         (11, "日本 營收（外部）", ["=D11/1.362", None, 8.090, None], "Verified", S_Q1 + "：8,090（+36.2%）", "", "FY2025Q1 由年增率推得"),
         (12, "中國 營收（外部）", ["=D12/0.817", None, 1.007, None], "Verified", S_Q1 + "：1,007（−18.3%）", "", ""),
         (13, "北美 營收（外部）", ["=D13/1.124", None, 3.035, None], "Verified", S_Q1 + "：3,035（+12.4%）", "", ""),
-        (14, "歐洲 營收（外部）", ["=D14/1.255", None, 4.547, None], "Verified", S_Q1 + "：4,547（+25.5%）", "", "上半年分部數字：英文版決算短信未含，本輪未取得"),
+        (14, "歐洲 營收（外部）", ["=D14/1.255", None, 4.547, None], "Verified", S_Q1 + "：4,547（+25.5%）", "", "上半年分部外部營收（同一份決算短信的分部附註，百萬日圓）：日本 17,206、中國 2,245、北美 7,139、歐洲 9,534"),
         (15, "檢查：分部合計 − 合併營收", [None, None, "=SUM(D11:D14)-D9", None], "Derived", "四捨五入誤差", "", ""),
         (16, "減速裝置 營收", [None, None, 12.791, None], "Verified", S_Q1 + "：+18.4%", "", ""),
         (17, "メカトロニクス 營收", [None, None, 3.889, None], "Verified", S_Q1 + "：+44.5%", "", ""),

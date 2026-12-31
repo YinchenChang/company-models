@@ -2,7 +2,7 @@
 # 用法：python3 physical_ai/geekplus/build_geekplus.py   → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json
 # 會計年度＝曆年（12 月決算，IFRS）。金額：百萬人民幣（RMB m）；股數：百萬股；EPS：人民幣元；股價與目標價：港元（HK$）。
 # 結構：README、In、Hist、Q（半年度產品線，含分部對帳）、PL（三情境：命題模組→產品線→標準損益表→現金流）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
-# 線層級變數讀 physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx「下游取數」頁（建置時讀值，寫明儲存格）。
+# 線層級變數讀 physical_ai/lines/warehouse/dist/20261226_倉儲物流單位經濟_v0.2.xlsx「下游取數」頁（建置時讀值，寫明儲存格）。
 # 不讀 Siliconomics／Tokenomics／Wattonomics（實體 AI 線）。DCF 為本檔自寫，公式同 docs/plan/個股DCF標準規格.md。
 import sys, os, json, subprocess, shutil, hashlib, tempfile, statistics
 import openpyxl
@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261224"
+VER = "v0.3"
+DATE = "20261231"
 NAME = f"{DATE}_極智嘉個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -21,7 +21,7 @@ YRS = list(range(2023, 2033)); COL = {y: "CDEFGHIJKL"[i] for i, y in enumerate(Y
 HISTY = (2023, 2024, 2025)
 
 # ---------------- 線模型（下游取數） ----------------
-LINE_REL = "physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx"
+LINE_REL = "physical_ai/lines/warehouse/dist/20261226_倉儲物流單位經濟_v0.2.xlsx"
 _lw = openpyxl.load_workbook(os.path.join(ROOT, LINE_REL), data_only=True)
 _ld = _lw["下游取數"]
 LINE = {}
@@ -62,7 +62,7 @@ for s, v, lo, hi, note in (("A", 0.31, None, None, "樂觀：資料商共識 FY2
 inp("gimt26", "FY2026 工業搬運營收年增", "%", 0.10, 0.25, 0.40, "Assumed", IR26 + "：上半年工業搬運 82.2（+34.4%）", "FY2025 −34.6%（" + AR25 + "）；波動大")
 inp("oi26", "FY2026 其他收入淨額（含匯兌、利息、補助、財務成本、聯營）", "RMB m", -60, -15, 20, "Assumed",
     IR26 + "：上半年 其他收入及虧損淨額 −55.0（匯兌損失 −104.6、利息收入 42.2）、財務成本 −2.7、聯營 5.2 → −52.5", "下半年假設 +37.5（利息收入約 35、聯營、無匯兌）")
-inp("sh_26", "FY2026 平均股數", "百萬股", None, "=(1337.287-2.62+sh_v)/2", None, "Derived", IR26 + "：已發行 1,337,287 千股、庫存股 2,620 千股（6-30）", "與評價日股數平均（7 月再買回 16.2 百萬股）")
+inp("sh_26", "FY2026 平均股數", "百萬股", None, "=(1337.287-2.62+sh_v)/2", None, "Derived", IR26 + "：已發行 1,337,287 千股、庫存股 2,620 千股（6-30）", "與評價日股數平均（6-30 後再買回 56.6 百萬股）")
 
 sec("B. 命題模組：倉儲履約營收＝行動機器人市場（線 5 下游取數）× 極智嘉份額（相對變化）")
 MKY = (2026, 2028, 2030, 2032)
@@ -106,10 +106,10 @@ inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "
 inp("fx_hk", "美元兌港元（2026-11-20）", "HKD/USD", None, 7.8426, None, "Verified", "Yahoo Finance HKD=X 2026-11-20（physical_ai/data/closes2_20261109_20261120.csv）", "")
 inp("fx_cn", "美元兌人民幣（2026-11-20）", "CNY/USD", None, 6.6665, None, "Verified", "Yahoo Finance CNY=X 2026-11-20（同檔）", "")
 inp("hkcny", "港元 ÷ 人民幣（每 1 人民幣兌港元）", "HKD/CNY", None, "=fx_hk/fx_cn", None, "Derived", "＝HKD=X ÷ CNY=X", "目標價＝人民幣每股價值 × 本列")
-inp("sh_v", "評價日股數（已發行 − 庫存股 − 7 月買回）", "百萬股", 1289.0, "=1337.287-2.62-16.2166", None, "Derived",
-    IR26 + "：已發行 1,337,287 千股、庫存股 2,620 千股（6-30）、7 月再買回 16,216,600 股", "低＝資料商流通股 1,289 百萬股（" + INV + "；Interested-party，未核對 8–11 月逐筆買回）；RSU／選擇權未取得")
-inp("bb_post", "6-30 後買回付出現金（7 月 16.2 百萬股）", "RMB m", 0.0, "=16.2166*10/hkcny", None, "Assumed", "均價未取得：假設每股 10 港元（7 月股價約 10–11.7，" + "longbridge 2026-07-09 報導 11.20–11.67 買回、收 10.92）", "低＝0")
-inp("cash_v", "現金及約當現金＋以公允價值計量金融資產（2026-06-30）", "RMB m", None, "=2199.917+1.224", None, "Verified", IR26, "定期存款 0（2025 年底 180.6）")
+inp("sh_v", "評價日股數（已發行 − 庫存股，2026-12-11）", "百萬股", None, "=1337.286998-59.2162", None, "Derived",
+    "公司中期報告與港交所股份購回報告：已發行 1,337,286,998 股、12-11 庫存股 59,216,200 股", "中期報告揭露 6-30 後至報告日已買回 41,629,880 股；其餘為第四季買回。RSU／選擇權未取得")
+inp("bb_post", "6-30 後買回付出現金（7 月至 12-11，共 56.6 百萬股）", "RMB m", 332.8, "=(388.96+92.04)/hkcny", None, "Derived", "公司中期報告：7 月起至報告日買回 41,629,880 股、付出 388.96 百萬港元；第四季約 92.04 百萬港元", "第四季金額是用各日買回價區間的中位估計，不是公司揭露數；低＝只計已揭露的 388.96")
+inp("cash_v", "現金及約當現金＋以公允價值計量金融資產＋聯營公司投資（2026-06-30）", "RMB m", None, "=2199.917+1.224+82.660", None, "Verified", IR26, "定期存款 0（2025 年底 180.6）；聯營公司投資 82.7 以帳面值計（DCF 標準規格第 3a 節）")
 inp("debt_v", "銀行借款（2026-06-30，全部流動）", "RMB m", None, 65.4, None, "Verified", IR26, "")
 inp("lease_v", "租賃負債（2026-06-30；流動 16.39＋非流動 16.88）", "RMB m", None, "=16.39+16.876", None, "Verified", IR26, "")
 inp("h1fcf", "2026 上半年實績自由現金流（營業現金流 − 資本支出）", "RMB m", None, "=-285.167-14.939", None, "Verified", IR26 + "：營業活動淨現金 −285.2、購置資產 −14.9", "Stub（下半年）FCFF＝FY2026 模型 FCFF − 本列")
@@ -121,7 +121,7 @@ inp("beta", "β（同業 5 家 5 年 β 中位數，Blume 調整）", "x", "=E{r
 inp("kd", "稅前負債成本", "%", None, "=rf+0.01", None, "Assumed", "rf ＋ 1pt（借款 65.4，占資本很小）", "")
 inp("g_cap", "永續成長率上限", "%", 0.01, 0.03, 0.04, "Assumed", "DCF 標準規格：3%，且不超過 rf → g＝MIN(g_cap, rf)", "")
 inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）；高案 +5pt", "")
-inp("wacc_adj", "WACC 調整（只用於 Sens ±1pt）", "pt", -0.01, 0.0, 0.01, "Assumed", "", "")
+inp("wacc_adj", "WACC 調整（只用於 Sens ±1pt）", "pt", -0.01, 0.0, 0.01, "Assumed", "敏感度用開關，基準 0", "")
 inp("fc_da", "折舊攤銷 ÷ 營收", "%", 0.008, "=(17.347+19.485+3.566)/3171.013", 0.02, "Derived", AR25 + "：FY2025 折舊 17.3＋使用權資產 19.5＋攤銷 3.6 ＝ 40.4 ÷ 3,171.0", "FY2024 62.5 ÷ 2,409.0＝2.6%")
 inp("fc_cx", "資本支出 ÷ 營收", "%", 0.012, 0.025, 0.041, "Assumed", "FY2025 130.1 ÷ 3,171.0＝4.1%（含新廠）；上半年 14.9 ÷ 1,283.9＝1.2%（" + AR25 + "、" + IR26 + "）", "取兩者之間；輕資產（委外製造為主未核對）")
 inp("fc_wc", "營運資金增加 ÷ 營收增量", "%", 0.07, "=((958.208+803.151-1137.519-392.904)-(713.556+1029.457-999.76-610.674))/(3171.013-2409.011)", 0.25, "Derived",
@@ -349,9 +349,9 @@ def build(path, ov=None, sens=None, rev=None):
     D["A7"] = "WACC"; D["B7"] = "=(B4*ke+B5*B6)/(B4+B5)+wacc_adj"; dn("wacc", "DCF!$B$7")
     D["A8"] = "永續成長率 g（上限 3% 與 rf 取小）"; D["B8"] = "=MIN(g_cap,rf)"; dn("g_tv", "DCF!$B$8")
     D["A9"] = "RONIC"; D["B9"] = "=wacc+ronic_sp"; dn("ronic", "DCF!$B$9")
-    D["A10"] = "淨現金（2026-06-30）＝現金 − 借款 − 租賃 − 6-30 後買回"; D["B10"] = "=cash_v-debt_v-lease_v-bb_post"; dn("dcf_nc", "DCF!$B$10")
+    D["A10"] = "淨現金（2026-06-30）＝現金與聯營投資 − 借款 − 租賃 − 6-30 後買回"; D["B10"] = "=cash_v-debt_v-lease_v-bb_post"; dn("dcf_nc", "DCF!$B$10")
     D["A11"] = "檢查：WACC 由 In 頁輸入重算 − WACC（應為 0）"; D["B11"] = "=ROUND(((px*sh_v/hkcny)*(rf+beta*(erp+crp))+(debt_v+lease_v)*kd*(1-tax_w))/((px*sh_v/hkcny)+debt_v+lease_v)+wacc_adj-wacc,9)"
-    D["A12"] = "檢查：淨現金 − 資產負債表重算（應為 0）"; D["B12"] = "=ROUND(dcf_nc-(2199.917+1.224-65.4-16.39-16.876-bb_post),6)"
+    D["A12"] = "檢查：淨現金 − 資產負債表重算（應為 0）"; D["B12"] = "=ROUND(dcf_nc-(2199.917+1.224+82.660-65.4-16.39-16.876-bb_post),6)"
     for rr_ in range(3, 11): D[f"B{rr_}"].number_format = "0.00%" if rr_ in (3, 6, 7, 8, 9) else "#,##0.0"
     DR = {}; rr = 14
     for s in SC:
@@ -402,10 +402,10 @@ def build(path, ov=None, sens=None, rev=None):
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後（港元）", [f"=dcf_{s}" for s in SC], "DCF 頁")
     cf = lambda s, k: f"PL!G{PR[s][k]}"
-    comp_f = [f"=(ev_med*{cf(s,'rev')}+dcf_nc+DCF!B{DR[s]['stub']})/sh_v*hkcny" for s in SC]
+    comp_f = [f"=(ev_med*{cf(s,'rev')}+dcf_nc+DCF!B{DR[s]['stub']}+(PL!G{PR[s]['fcff']}+(1-tax_w)*PL!G{PR[s]['oi']}-PL!G{PR[s]['div']}))/sh_v*hkcny" for s in SC]
     r_cu = vrow("Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2027 營收 ＋ 淨現金（港元）", comp_f,
                 "目標時點（2027-11）的近四季營收約等於 FY2027（1/12 FY2026＋11/12 FY2027 以 FY2027 代）；同業倍數為 2026-11-20 的近四季口徑")
-    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"=(ev_med*rel_k*{cf(s,'rev')}+dcf_nc+DCF!B{DR[s]['stub']})/sh_v*hkcny" for s in SC], "rel_k＝1.00（未調整：缺歷史相對倍數）")
+    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"=(ev_med*rel_k*{cf(s,'rev')}+dcf_nc+DCF!B{DR[s]['stub']}+(PL!G{PR[s]['fcff']}+(1-tax_w)*PL!G{PR[s]['oi']}-PL!G{PR[s]['div']}))/sh_v*hkcny" for s in SC], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ (1 − DCF 權重) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
     def one(lab, f, note="", fmt=None):
@@ -675,7 +675,7 @@ def write_readme(path, VR, PR, DR, sens, revs):
 - FY2026 營收年增 31%／25%／20%（A／B／C；上半年 +25.3%、新簽訂單 +35.5%）；倉儲履約相對市場 +5%／0%／−6% 每年；工業搬運 +20%／+12%／+3%。
 - 行動機器人市場（十億美元）2026／2028／2030／2032：基準 {IV['mk26_B']:.2f}／{IV['mk28_B']:.2f}／{IV['mk30_B']:.2f}／{IV['mk32_B']:.2f}（線 5）。
 - 折現：rf 1.61%（人民幣 10 年期，與中際旭創同值，逾期）、β {IV['beta']:.2f}（同業 5 家 Blume，Analogy）、ERP 5%、CRP 0.91%、g＝MIN(3%, rf)、RONIC＝WACC；所得稅 15%（只對正的稅前）；折舊 1.3%、資本支出 2.5%、營運資金 12.9% × 營收增量。
-- 評價日股數 {IV['sh_v']:.1f} 百萬股（已發行 − 庫存股 − 7 月買回）；淨現金 {f0(wb['DCF']['B10'].value)} 百萬人民幣（6-30 現金 2,201 − 借款 − 租賃 − 7 月買回假設 138）。
+- 評價日股數 {IV['sh_v']:.1f} 百萬股（已發行 − 12-11 庫存股）；淨現金 {f0(wb['DCF']['B10'].value)} 百萬人民幣（6-30 現金 2,201 ＋ 聯營投資 83 − 借款 − 租賃 − 6-30 後買回約 412）。
 
 ## 承重 Assumed 驅動與可證偽指標
 | 驅動 | 公開可觀察指標 |
@@ -709,7 +709,7 @@ def write_readme(path, VR, PR, DR, sens, revs):
 - β 只有一個來源（同業資料商 5 年 β），個股 β 未取得（上市未滿 2 年）。
 - FY2023 為資料商取整值（招股書原文未逐項核對）；FY2023 產品線拆分、銷售與行政分列未取得。
 - 歷史 EPS 用公司公告值，FY2023–FY2024 與年度利潤 ÷ 加權股數不一致（上市前優先股口徑），分母未取得。
-- 7 月買回 16.2 百萬股的金額未取得（假設 10 港元）；8–11 月是否續買未核對（資料商流通股 1,289 百萬股，Sens 低案）。
+- 第四季買回金額（約 92 百萬港元）是用買回價區間中位估計，公司未揭露合計數。
 - 股價 52 週下跌約 84% 的主因未找到（「沒找到」，不是「分不出來」）。
 - 獨立核對（2026-11-24，未參與製作者）：數字一致性通過；結論穩健性見「結論的證據邊界」。未做：check_display（無 display_check.json）。
 
@@ -721,7 +721,8 @@ def write_readme(path, VR, PR, DR, sens, revs):
 ## 版本紀錄
 - v0.1（2026-11-23）：初版；現價 5.405 港元（2026-11-20 收盤）；加權目標價 12.17、上檔 +125.2%、估值評等 強力買進、投資建議 強力買進。
 - v0.1.1（2026-11-24）：獨立核對後 DCF 權重由一半改為七成（Comparable 三成），其餘輸入不變；加權目標價 11.81、上檔 +96.7%、估值評等 強力買進、投資建議 強力買進。
-- v0.2（2026-12-24）：Comparable 的同業倍數由 6 家合併中位數（約 5.0 倍）改為系統整合 4 家中位數（約 2.1 倍），6 家合併值改放敏感度高端；README 的權重說明更正為 DCF 七成、Comparable 三成（原文誤寫各半）。加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.3（2026-12-31）：依外部稽核修正，營運假設未改。股數改用 12 月 11 日庫存股後的 1,278 百萬股（原 1,318）；6 月底後的買回支出改為約 481 百萬港元（原假設 162）；加計聯營公司投資 82.7 百萬人民幣；港元與人民幣匯率接上每週換價；倉儲物流線改讀 v0.2。前版加權目標價 8.23。加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。同業法的淨現金同時推到 FY2027 年底（標準規格 v1.1.5）。
+- v0.2（2026-12-24）：Comparable 的同業倍數由 6 家合併中位數（約 5.0 倍）改為系統整合 4 家中位數（約 2.1 倍），6 家合併值改放敏感度高端；README 的權重說明更正為 DCF 七成、Comparable 三成（原文誤寫各半）。加權目標價 8.23、上檔 +32.5%、估值評等 買進、投資建議 買進。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

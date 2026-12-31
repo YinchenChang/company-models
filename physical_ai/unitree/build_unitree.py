@@ -13,8 +13,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261123"
+VER = "v0.2"
+DATE = "20261231"
 NAME = f"{DATE}_宇樹個股模型_{VER}.xlsx"
 LINE_X = os.path.join(ROOT, "physical_ai", "lines", "humanoid", "dist", "20261116_人形機器人單位經濟_v0.1.xlsx")
 LINE_REL = "physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx"
@@ -431,7 +431,7 @@ def build(path, ov=None, sens=None, rev=None):
                  ("終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）", f"=MAX(0,(B{t}+G{b+5}*(1+g_tv)/(wacc-g_tv)/(1+wacc)^6)+B{t+5}+B{t+6})/sh_v*100*(1+ke)^t_tgt-dps_tgt")]
         for i, (l, f) in enumerate(items):
             D.cell(t + i, 1, l); D.cell(t + i, 2, f)
-        DR[s] = dict(v12=t + 9, ps=t + 8, ev=t + 4, tvs=t + 10, alt=t + 13, chk=b + 6)
+        DR[s] = dict(v12=t + 9, ps=t + 8, ev=t + 4, tvs=t + 10, alt=t + 13, chk=b + 6, stub=t + 6)
         dn(f"dcf_{s}", f"DCF!$B${t+9}")
         rr = t + len(items) + 2
     D.column_dimensions["A"].width = 60
@@ -448,8 +448,8 @@ def build(path, ov=None, sens=None, rev=None):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_cu = vrow("Comparable（未調整）：同業 EV／營收 TTM 中位數 × FY2027 營收 ＋ 淨現金，÷ 股數", [f"=(ev_med*PL!G{PR[s]['rev']}+dcf_nc)/sh_v*100" for s in SC],
-                "6 家同業（人形整機 1、機器人整機 2、零組件 3）；目標時點 2027-11 的 TTM 營收以 FY2027 代；淨現金以 2026-09-30 計（未加 FY2027 累積現金）")
+    r_cu = vrow("Comparable（未調整）：同業 EV／營收 TTM 中位數 × FY2027 營收 ＋ 淨現金，÷ 股數", [f"=(ev_med*PL!G{PR[s]['rev']}+dcf_nc+DCF!B{DR[s]['stub']}+(PL!G{PR[s]['fcff']}+(1-tax_w)*PL!G{PR[s]['nonop']}-PL!G{PR[s]['div']}))/sh_v*100" for s in SC],
+                "6 家同業（人形整機 1、機器人整機 2、零組件 3）；目標時點 2027-11 的 TTM 營收以 FY2027 代；淨現金推到 FY2027 年底：評價日淨現金＋第四季與 FY2027 自由現金流＋稅後業外 − 股利")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -750,6 +750,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
+- v0.2（2026-12-31）：同業法的淨現金推到目標時點，和所乘營收（或 EBITDA）同一時點（標準規格 v1.1.5）：加第四季與 FY2027 的模型自由現金流與稅後業外、扣股利；原本停在評價日。營運假設與現金流折現未改。
 - v0.1（2026-11-23）：初版。2026-12-24 以 2026-12-23 收盤重建並更正股價來源的說明，假設與公式未改。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

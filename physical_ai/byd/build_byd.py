@@ -15,8 +15,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.3"
-DATE = "20261230"
+VER = "v0.4"
+DATE = "20261231"
 NAME = f"{DATE}_比亞迪個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -489,8 +489,8 @@ def build(path, ov=None, sens=None, rev=None):
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後（港元）", [f"=dcf_{s}" for s in SC], "DCF 頁")
     r_cu = vrow("Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2027 營收＋淨現金（港元）",
-                [f"=MAX(0,evs_med*PL!G{PR[s]['rev']}+cmp_nc+DCF!B{DR[s]['stub']})/sh_v*fx_hk" for s in SC], "加第四季模型現金流；不另推 12 個月")
-    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"=MAX(0,evs_med*rel_k*PL!G{PR[s]['rev']}+cmp_nc+DCF!B{DR[s]['stub']})/sh_v*fx_hk" for s in SC], "相對倍數係數 1.00（未調整：缺同期歷史相對倍數）")
+                [f"=MAX(0,evs_med*PL!G{PR[s]['rev']}+cmp_nc+DCF!B{DR[s]['stub']}+(PL!G{PR[s]['fcff']}+(1-tax_w)*PL!G{PR[s]['nonop']}-PL!G{PR[s]['div']}))/sh_v*fx_hk" for s in SC], "淨現金推到 FY2027 年底：評價日淨現金＋第四季與 FY2027 自由現金流＋稅後業外 − 股利")
+    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"=MAX(0,evs_med*rel_k*PL!G{PR[s]['rev']}+cmp_nc+DCF!B{DR[s]['stub']}+(PL!G{PR[s]['fcff']}+(1-tax_w)*PL!G{PR[s]['nonop']}-PL!G{PR[s]['div']}))/sh_v*fx_hk" for s in SC], "相對倍數係數 1.00（未調整：缺同期歷史相對倍數）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ (1 − DCF 權重) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
     def one(lab, f, note=""):
@@ -948,7 +948,8 @@ python3 tools/model_governance/excel_names.py --check physical_ai/byd/dist/{NAME
 ```
 
 ## 版本紀錄
-- {VER}（2026-12-30）：依外部稽核修正淨現金，營運假設未改。資產端補計定期存款與大額存單 27,559（2026-06-30）、其他非流動金融資產 4,241，並排除受限資金 1,206；負債端補計超短期融資券 5,022、永續債 17,081。兩端合計淨現金增加 {(inv("cd_v")+4241.125-1206.478-5022.189-inv("perp_v")):,.0f} 百萬人民幣。FY2025 折舊攤銷改用年報 80,526（原 78,571）。加權目標價 {f2(base_tp)}、上檔 {pc(g(f"B{VR['up']}"))}、估值評等 {base_rt}；同一收盤下前版為 68.06、+19.4%、中立。永續債若改列有息負債，評等不變；若只補資產不補負債，會誤升為買進。
+- v0.4（2026-12-31）：同業法的淨現金推到目標時點，和所乘營收（或 EBITDA）同一時點（標準規格 v1.1.5）：加第四季與 FY2027 的模型自由現金流與稅後業外、扣股利；原本停在評價日。營運假設與現金流折現未改。
+- v0.3（2026-12-30）：依外部稽核修正淨現金，營運假設未改。資產端補計定期存款與大額存單 27,559（2026-06-30）、其他非流動金融資產 4,241，並排除受限資金 1,206；負債端補計超短期融資券 5,022、永續債 17,081。兩端合計淨現金增加 8,491 百萬人民幣。FY2025 折舊攤銷改用年報 80,526（原 78,571）。加權目標價 69.15、上檔 +24.1%、估值評等 中立；同一收盤下前版為 68.06、+19.4%、中立。永續債若改列有息負債，評等不變；若只補資產不補負債，會誤升為買進。
 - v0.2（2026-12-24）：同業改為 5 家中國車廠（移除 Tesla、小米），EV ÷ 營收中位數 0.86 → 0.26 倍（報價換到 12 月；第一輪曾用 0.31）；2027 年海外銷量改用月銷年化與公司目標的中點 228 萬台（原約 209 萬台）；β 第二來源由 2024 年的過期頁面改為同業中位數（0.638 → 0.648）。加權目標價 68.06、上檔 +19.4%、估值評等 中立。
 - v0.1（2026-12-07）：初版（以 12 月 23 日收盤 56.55 計：加權目標價 100.69、上檔 +78.1%、強力買進）。
 """

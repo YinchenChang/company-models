@@ -361,49 +361,49 @@
   "fig": "圖4",
   "label": "Anthropic 2025 營收",
   "value": 4.585,
-  "source": "20261228_Anthropic_v0.3.2.xlsx REV_Gross［2025］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx REV_Gross［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2025 營收（扣平台抽成或分成）",
   "value": 4.234,
-  "source": "20261228_Anthropic_v0.3.2.xlsx REV_Net［2025］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx REV_Net［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2025 平均供給 GW",
   "value": 0.879682997118156,
-  "source": "20261228_Anthropic_v0.3.2.xlsx CMP_SupplyGW［2025］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx CMP_SupplyGW［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2025 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 7.326,
-  "source": "20261228_Anthropic_v0.3.2.xlsx COST_ComputeEcon［2025］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx COST_ComputeEcon［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2025 供應商持有成本",
   "value": 5.92373478817302,
-  "source": "20261228_Anthropic_v0.3.2.xlsx COST_SupplierHold［2025］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx COST_SupplierHold［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2025 持有成本 低",
   "value": 4.14595107581794,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!D71"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!D71"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2025 持有成本 高",
   "value": 9.19460817603502,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!D72"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!D72"
  },
  {
   "page": "Tokenomics",
@@ -445,7 +445,7 @@
   "fig": "圖4",
   "label": "Anthropic 2025 推論 GW",
   "value": 0.387367915465898,
-  "source": "20261228_Anthropic_v0.3.2.xlsx CMP_InfGW［2025］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx CMP_InfGW［2025］"
  },
  {
   "page": "Tokenomics",
@@ -459,49 +459,49 @@
   "fig": "圖4",
   "label": "Anthropic 2026 營收",
   "value": 53.492,
-  "source": "20261228_Anthropic_v0.3.2.xlsx REV_Gross［2026］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx REV_Gross［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2026 營收（扣平台抽成或分成）",
   "value": 49.6504724993802,
-  "source": "20261228_Anthropic_v0.3.2.xlsx REV_Net［2026］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx REV_Net［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2026 平均供給 GW",
   "value": 2.61286172937862,
-  "source": "20261228_Anthropic_v0.3.2.xlsx CMP_SupplyGW［2026］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx CMP_SupplyGW［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2026 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 31.6885583605844,
-  "source": "20261228_Anthropic_v0.3.2.xlsx COST_ComputeEcon［2026］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx COST_ComputeEcon［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2026 供應商持有成本",
   "value": 21.8768303029004,
-  "source": "20261228_Anthropic_v0.3.2.xlsx COST_SupplierHold［2026］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx COST_SupplierHold［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2026 持有成本 低",
   "value": 16.1546702870307,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!E71"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!E71"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2026 持有成本 高",
   "value": 32.3943435489628,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!E72"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!E72"
  },
  {
   "page": "Tokenomics",
@@ -543,7 +543,7 @@
   "fig": "圖4",
   "label": "Anthropic 2026 推論 GW",
   "value": 1.12757542015174,
-  "source": "20261228_Anthropic_v0.3.2.xlsx CMP_InfGW［2026］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx CMP_InfGW［2026］"
  },
  {
   "page": "Tokenomics",
@@ -557,49 +557,49 @@
   "fig": "圖4",
   "label": "Anthropic 2027 營收",
   "value": 114.213935042171,
-  "source": "20261228_Anthropic_v0.3.2.xlsx REV_Gross［2027］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx REV_Gross［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2027 營收（扣平台抽成或分成）",
   "value": 105.49953199644,
-  "source": "20261228_Anthropic_v0.3.2.xlsx REV_Net［2027］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx REV_Net［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2027 平均供給 GW",
   "value": 9.58645850910255,
-  "source": "20261228_Anthropic_v0.3.2.xlsx CMP_SupplyGW［2027］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx CMP_SupplyGW［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2027 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 119.784977578724,
-  "source": "20261228_Anthropic_v0.3.2.xlsx COST_ComputeEcon［2027］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx COST_ComputeEcon［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2027 供應商持有成本",
   "value": 90.974833551158,
-  "source": "20261228_Anthropic_v0.3.2.xlsx COST_SupplierHold［2027］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx COST_SupplierHold［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2027 持有成本 低",
   "value": 68.0777328348661,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!F71"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!F71"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2027 持有成本 高",
   "value": 133.660512547416,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!F72"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!F72"
  },
  {
   "page": "Tokenomics",
@@ -641,7 +641,7 @@
   "fig": "圖4",
   "label": "Anthropic 2027 推論 GW",
   "value": 1.98056194850996,
-  "source": "20261228_Anthropic_v0.3.2.xlsx CMP_InfGW［2027］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx CMP_InfGW［2027］"
  },
  {
   "page": "Tokenomics",
@@ -984,7 +984,7 @@
   "fig": "圖2",
   "label": "Anthropic 牌價年變動（2027 起，假設）",
   "value": -0.15,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Inputs!E109（INP_098）"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Inputs!E109（INP_098）"
  },
  {
   "page": "Tokenomics",
@@ -1054,14 +1054,14 @@
   "fig": "圖2",
   "label": "Anthropic 牌價年變動 低",
   "value": -0.35,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Inputs!F109（INP_098）"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Inputs!F109（INP_098）"
  },
  {
   "page": "Tokenomics",
   "fig": "圖2",
   "label": "Anthropic 牌價年變動 高",
   "value": 0,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Inputs!G109（INP_098）"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Inputs!G109（INP_098）"
  },
  {
   "page": "Tokenomics",
@@ -1152,7 +1152,7 @@
   "fig": "圖3",
   "label": "Anthropic 2025 推論算力成本",
   "value": 3.226,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!D323"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!D323"
  },
  {
   "page": "Tokenomics",
@@ -1166,14 +1166,14 @@
   "fig": "圖3",
   "label": "Anthropic 2025 營收 ÷ 推論 VR 等值 GW",
   "value": 207.107667423228,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!D274"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!D274"
  },
  {
   "page": "Tokenomics",
   "fig": "圖3",
   "label": "Anthropic 2025 營收 ÷ 付費推論 VR 等值 GW",
   "value": 212.044260631162,
-  "source": "20261228_Anthropic_v0.3.2.xlsx Cost!D273"
+  "source": "20261231_Anthropic_v0.3.3.xlsx Cost!D273"
  },
  {
   "page": "Tokenomics",
@@ -1369,7 +1369,7 @@
   "fig": "圖4",
   "label": "Anthropic 2026 算力現金支出（合約付款＋自有資本支出）",
   "value": 31.6885583605844,
-  "source": "20261228_Anthropic_v0.3.2.xlsx COST_Compute［2026］"
+  "source": "20261231_Anthropic_v0.3.3.xlsx COST_Compute［2026］"
  },
  {
   "page": "Tokenomics",
@@ -1481,14 +1481,14 @@
   "fig": "圖4",
   "label": "Anthropic 2027 營收總額估計 低情境（2027）",
   "value": 83.2880713458012,
-  "source": "20261228_Anthropic_v0.3.2.xlsx RevEst!F20"
+  "source": "20261231_Anthropic_v0.3.3.xlsx RevEst!F20"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "Anthropic 2026 Q4 年化營收",
   "value": 83.6,
-  "source": "20261228_Anthropic_v0.3.2.xlsx RevEst!D8（V01）"
+  "source": "20261231_Anthropic_v0.3.3.xlsx RevEst!D8（V01）"
  },
  {
   "page": "Tokenomics",
@@ -2160,14 +2160,14 @@
   "fig": "表2",
   "label": "Anthropic 2026 前三季營收（S-1/A）",
   "value": 33.242,
-  "source": "20261228_Anthropic_v0.3.2.xlsx SRC_ANT!E551（pros_rev_9m26）"
+  "source": "20261231_Anthropic_v0.3.3.xlsx SRC_ANT!E551（pros_rev_9m26）"
  },
  {
   "page": "Tokenomics",
   "fig": "表2",
   "label": "Anthropic 2026 前三季算力支出（推算）",
   "value": 18.8823529411765,
-  "source": "20261228_Anthropic_v0.3.2.xlsx SRC_ANT!E413（cmp_s1_spend_2026_9m_derived）"
+  "source": "20261231_Anthropic_v0.3.3.xlsx SRC_ANT!E413（cmp_s1_spend_2026_9m_derived）"
  },
  {
   "page": "Tokenomics",
@@ -2999,14 +2999,14 @@
   "page": "Tokenomics",
   "fig": "頁首",
   "label": "Anthropic 模型版本與日期",
-  "value": "v0.3.2｜2026-12-28",
-  "source": "20261228_Anthropic_v0.3.2.xlsx"
+  "value": "v0.3.3｜2026-12-31",
+  "source": "20261231_Anthropic_v0.3.3.xlsx"
  },
  {
   "page": "Tokenomics",
   "fig": "頁首",
   "label": "本頁最後更新",
-  "value": "2026-12-28",
+  "value": "2026-12-31",
   "source": "lib.UPDATED"
  }
 ]

@@ -53,7 +53,7 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 DB = find(D, "情境 B（基準）"); DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
 DK = {k: find(D, t, exact=False) for k, t in dict(ke="ke（股權成本）", e="股權市值 E", dd="負債 D", kd="稅後 kd", wacc="WACC", g="永續成長率 g", ronic="RONIC", nc="淨現金（").items()}
 DBR = {k: find(D, t, DB, exact=False) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日",
-                                                       d12="DCF 情境價值推到", tvsh="終值占 EV").items()}
+                                                       d12="DCF 情境價值推到", tvsh="終值占 EV", cons="檢查：終值假設是否自洽").items()}
 def dsc(k):
     t = D.cell(DBR[k], 1).value
     return [f"@DCF!B{find(D, t, DA)}", f"@DCF!B{DBR[k]}", f"@DCF!B{find(D, t, DC)}"]
@@ -162,7 +162,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "kv", "items": [[f"@DCF!A{DK['ke']}", f"@DCF!B{DK['ke']}|p2"], [f"@DCF!A{DK['kd']}", f"@DCF!B{DK['kd']}|p2"], [f"@DCF!A{DK['wacc']}", f"@DCF!B{DK['wacc']}|p2"],
                              [f"@DCF!A{DK['ronic']}", f"@DCF!B{DK['ronic']}|p2"], [f"@DCF!A{DK['g']}", f"@DCF!B{DK['g']}|p2"]]},
     {"type": "table", "caption": "DCF 彙總（十億韓元；每股為韓元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n1"), ("eq", "n1"), ("psv", "n0"), ("d12", "n0"), ("tvsh", "p1"))]},
+     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n1"), ("eq", "n1"), ("psv", "n0"), ("d12", "n0"), ("tvsh", "p1"))] + [[f"@DCF!A{DBR['cons']}"] + dsc("cons")]},
     {"type": "note", "parts": ["DCF 每股價值以零為下限：情境 B 與情境 C 的明確期營業利益全為負、終值為負，股權價值為負，依有限責任取零；情境 A 的企業價值也為負，每股價值來自淨現金扣掉轉盈前的現金消耗。原始 β 取自上市未滿五年的樣本，折現率偏高，另列敏感度。"]},
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n1"), ("tv", "n1"), ("pvtv", "n1"))]

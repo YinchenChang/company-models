@@ -14,6 +14,10 @@ Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不�
 - 交接：`docs/handoff/Anthropic_handoff.md`；進度：`docs/reports/20261008_anthropic_進度.md`
 - 工作規範：`CLAUDE.md`
 
+## v0.3.3：同業法改乘 12 個月後起算一年的營收（2026-12-31）
+
+工作單 `docs/workorders/20261231_v0.3.3.md`、報告 `docs/reports/20261231_v0.3.3.md`。新增 `val_ntm_fwd_switch`；加權目標價 90.45 → 131.42，評等放空 → 中立。設 0 回到 v0.3.2。
+
 ## v0.3.2：SpaceX 合約改成每月 31 億美元（2026-12-28）
 
 工作單 `docs/workorders/20261228_v0.3.2.md`、報告 `docs/reports/20261228_v0.3.2.md`。`s1f_spacex_fee_switch` 0 → 1、新增 `spacex_gw_price`；加權目標價 91.15 → 90.45，評等放空不變。設 0 回到 v0.3.1。

@@ -71,12 +71,12 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 **讀法：** 現價 {inv('px'):.2f} 元是模型 FY2026 EPS 的 {g(f"B{VR['pe0']}"):.1f} 倍、FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍、每股淨值的 {g(f"B{VR['pb']}"):.2f} 倍；股價由 2026-10-16 的 69.70 元跌到 2026-11-20 的 51.90 元（第 3 季營業利益率 8.8%、年減 2.4 個百分點）。**結論主要建立在 Assumed 與 Derived 輸入上**：事業群成長率、毛利率路徑與費用彈性、長期投資計入比例、同業倍數（本專案模型 EPS 口徑）與由 CAPM 得到的低 WACC；法說數字是 Interested-party 的轉述。機器人關節模組（線 6 市場 × 份額）不是承重項。
 
 ## 估值（評價日 2026-06-30；目標時點 2027-11-20；元）
-| 情境 | DCF（推到目標時點） | Comparable（P/E × FY2027 EPS） | 情境目標價 | 收支關卡（FY2026–FY2030 股東自由現金流扣股利，百萬元） |
+| 情境 | DCF（推到目標時點） | Comparable（P/E × 目標時點起 12 個月 EPS） | 情境目標價 | 收支關卡（FY2026–FY2030 股東自由現金流扣股利，百萬元） |
 |---|---|---|---|---|
 {scn}
 
 - 加權目標價 **{f1(tp)} 元**（DCF {f1(dcf)}、Comparable {f1(cmp_)}），現價 {inv('px'):.2f}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {g(f"C{VR['gate']}"):,.0f} 百萬元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）{inv('w_dcf'):.0%}＋Comparable（同業 6 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2027 EPS）。相對倍數係數 1.00（未調整：缺歷史相對倍數）。業外收入（股利收入等）不進 FCFF，長期投資另加在股權價值；Comparable 的 EPS 含業外常態值，但不另計長期投資的資產價值。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）{inv('w_dcf'):.0%}＋Comparable（同業 6 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境目標時點起 12 個月 EPS）。相對倍數係數 1.00（未調整：缺歷史相對倍數）。業外收入（股利收入等）不進 FCFF，長期投資另加在股權價值；Comparable 的 EPS 含業外常態值，但不另計長期投資的資產價值。
 - 收支關卡口徑：股東自由現金流＝FCFF＋稅後業外現金收支常態值 − 非控制權益淨利，再扣當年發放的現金股利。發放率約 {inv('pay_r'):.0%}，成長期營運資金增加時，股利接近或超過股東自由現金流（FY2026、FY2027 為負）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2027 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現價 ÷ 法人 FY2027 EPS 預估區間中點 {g(f"B{VR['pec']}"):.1f} 倍。
 
@@ -159,6 +159,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/teco`、`python3 tools/company_html/check_company_html.py physical_ai/teco`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`。
 
 ## 版本紀錄
-- v0.1（2026-11-29）：初版；現價 {inv('px'):.2f}（2026-11-20 收盤）；加權目標價 {f1(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（2026-12-31）：同業法改乘目標時點起 12 個月 EPS（FY2027、FY2028 依日數加權；原乘 FY2027，倍數是往後 12 個月口徑、目標時點在 12 個月後，少算約一年）。
+- v0.1（2026-11-29）：初版；現價 51.90（2026-11-20 收盤）；加權目標價 62.1、上檔 +19.6%、估值評等 中立、投資建議 中立。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

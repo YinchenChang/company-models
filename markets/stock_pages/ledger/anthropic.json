@@ -3,7 +3,7 @@
   "page": "Anthropic",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "Anthropic 收支模型 v0.3.2（v0.3.2；2026-12-28）",
+  "value": "Anthropic 收支模型 v0.3.3（v0.3.3；2026-12-28）",
   "source": "README!A1"
  },
  {
@@ -24,7 +24,7 @@
   "page": "Anthropic",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 90.4493018441944,
+  "value": 131.418464898815,
   "source": "Val!C10"
  },
  {
@@ -38,28 +38,28 @@
   "page": "Anthropic",
   "fig": "橫幅",
   "label": "同業比較目標價（調整後，進加權）",
-  "value": 130.131206986146,
+  "value": 212.069533095386,
   "source": "Val!C9"
  },
  {
   "page": "Anthropic",
   "fig": "橫幅",
   "label": "同業比較目標價（未調整）",
-  "value": 238.782768363056,
+  "value": 370.765408110988,
   "source": "Val!C8"
  },
  {
   "page": "Anthropic",
   "fig": "橫幅",
   "label": "上檔（對模型用現價）",
-  "value": -0.4240732243462969,
+  "value": -0.16320622484282932,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "橫幅",
   "label": "模型評等",
-  "value": "放空",
+  "value": "中立",
   "source": "Val!C15"
  },
  {
@@ -122,22 +122,22 @@
   "page": "Anthropic",
   "fig": "表2",
   "label": "情境目標價 樂觀",
-  "value": 147.946412336541,
-  "source": "Val!C170"
+  "value": 237.508702063189,
+  "source": "Val!C175"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "情境目標價 基準",
-  "value": 99.9152006383858,
-  "source": "Val!D170"
+  "value": 137.072381884302,
+  "source": "Val!D175"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "情境目標價 保守",
   "value": 14.0203937634648,
-  "source": "Val!E170"
+  "source": "Val!E175"
  },
  {
   "page": "Anthropic",
@@ -164,43 +164,43 @@
   "page": "Anthropic",
   "fig": "表2",
   "label": "調整後同業比較每股 樂觀",
-  "value": 205.390565693669,
-  "source": "Val!C169"
+  "value": 384.515145146964,
+  "source": "Val!C174"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "調整後同業比較每股 基準",
-  "value": 150.925526686098,
-  "source": "Val!D169"
+  "value": 225.239889177931,
+  "source": "Val!D174"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "調整後同業比較每股 保守",
   "value": 13.2832088787181,
-  "source": "Val!E169"
+  "source": "Val!E174"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "採用的營收倍數 樂觀",
   "value": 27.0739716711782,
-  "source": "Val!C167"
+  "source": "Val!C172"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "採用的營收倍數 基準",
   "value": 23.7628395003684,
-  "source": "Val!D167"
+  "source": "Val!D172"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "採用的營收倍數 保守",
   "value": 0.0,
-  "source": "Val!E167"
+  "source": "Val!E172"
  },
  {
   "page": "Anthropic",
@@ -220,7 +220,7 @@
   "page": "Anthropic",
   "fig": "表2",
   "label": "企業價值 保守",
-  "value": -386.315766471731,
+  "value": -424.792897534702,
   "source": "Val!E152"
  },
  {
@@ -240,37 +240,44 @@
  {
   "page": "Anthropic",
   "fig": "表2",
-  "label": "未來 12 個月營收總額 樂觀",
-  "value": 129.740988492849,
-  "source": "Val!C160"
+  "label": "12 個月後起算一年的營收總額 樂觀",
+  "value": 250.976744509068,
+  "source": "Val!C166"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
-  "label": "未來 12 個月營收總額 基準",
+  "label": "12 個月後起算一年的營收總額 基準",
+  "value": 164.395703696528,
+  "source": "Val!D166"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表2",
+  "label": "12 個月後起算一年的營收總額 保守",
+  "value": 96.0498215224599,
+  "source": "Val!E166"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "圖2b",
+  "label": "現在起算 12 個月營收總額（基準）",
   "value": 105.910451281628,
   "source": "Val!D160"
- },
- {
-  "page": "Anthropic",
-  "fig": "表2",
-  "label": "未來 12 個月營收總額 保守",
-  "value": 82.7160535093509,
-  "source": "Val!E160"
  },
  {
   "page": "Anthropic",
   "fig": "圖2b",
   "label": "一致口徑的營收倍數（基準情境）",
   "value": 23.7628395003684,
-  "source": "Val!D167"
+  "source": "Val!D172"
  },
  {
   "page": "Anthropic",
   "fig": "圖2b",
   "label": "同業 企業價值 ÷ 自由現金流 中位數",
   "value": 73.5564356769703,
-  "source": "Val!C166"
+  "source": "Val!C171"
  },
  {
   "page": "Anthropic",
@@ -283,14 +290,14 @@
   "page": "Anthropic",
   "fig": "表2",
   "label": "情境目標價相對現價 樂觀",
-  "value": -0.05796619222897448,
+  "value": 0.5123126235355053,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "表2",
   "label": "情境目標價相對現價 基準",
-  "value": -0.3638000717619484,
+  "value": -0.12720548063725934,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
@@ -345,29 +352,29 @@
  {
   "page": "Anthropic",
   "fig": "圖3",
-  "label": "升到中立所需的目標價",
+  "label": "升到買進所需的目標價",
+  "value": 196.31250375000002,
+  "source": "本頁計算：現價 × 1.25"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "圖3",
+  "label": "降到放空的目標價",
   "value": 117.78750225,
   "source": "本頁計算：現價 × 0.75"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
-  "label": "降到強力放空的目標價",
-  "value": 78.5250015,
-  "source": "本頁計算：現價 × 0.5"
- },
- {
-  "page": "Anthropic",
-  "fig": "圖3",
-  "label": "升到中立所需變動",
-  "value": 0.3022488825054468,
+  "label": "升到買進所需變動",
+  "value": 0.4937969630154322,
   "source": "本頁計算：門檻目標價 ÷ 加權目標價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
-  "label": "降到強力放空所需變動",
-  "value": -0.13183407832970206,
+  "label": "降到放空所需變動",
+  "value": -0.10372182219074066,
   "source": "本頁計算：門檻目標價 ÷ 加權目標價 − 1"
  },
  {
@@ -375,503 +382,510 @@
   "fig": "圖3",
   "label": "營收只用「每月淨增」估計 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F174"
+  "source": "Val!F179"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營收只用「每月淨增」估計 高值：相對基準",
-  "value": 0.249280038337187,
-  "source": "Val!G174"
+  "value": 0.288096098679299,
+  "source": "Val!G179"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營收只用「客戶拆解」估計 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F175"
+  "source": "Val!F180"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營收只用「客戶拆解」估計 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G175"
+  "source": "Val!G180"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營收只用「歷史同類公司」估計 低值：相對基準",
-  "value": -0.437470902160967,
-  "source": "Val!F176"
+  "value": -0.485125942798336,
+  "source": "Val!F181"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營收只用「歷史同類公司」估計 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G176"
+  "source": "Val!G181"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "回到舊的營收做法（成長率借自 OpenAI 模型） 低值：相對基準",
-  "value": -0.18143467133363,
-  "source": "Val!F177"
+  "value": -0.177096695218823,
+  "source": "Val!F182"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "回到舊的營收做法（成長率借自 OpenAI 模型） 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G177"
+  "source": "Val!G182"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "2029、2030 年營收成長放慢為 20%、10% 低值：相對基準",
-  "value": -0.209011438661861,
-  "source": "Val!F178"
+  "value": -0.185804282218687,
+  "source": "Val!F183"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "2029、2030 年營收成長放慢為 20%、10% 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G178"
+  "source": "Val!G183"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "算力成本占營收的下限 58%／45% 低值：相對基準",
-  "value": -0.256749308681692,
-  "source": "Val!F179"
+  "value": -0.272821117679958,
+  "source": "Val!F184"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "算力成本占營收的下限 58%／45% 高值：相對基準",
-  "value": 0.075934616228893,
-  "source": "Val!G179"
+  "value": 0.074477894918344,
+  "source": "Val!G184"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "算力以外的費用占營收：高端／低端 低值：相對基準",
-  "value": -0.0818296322779242,
-  "source": "Val!F180"
+  "value": -0.0851367522156157,
+  "source": "Val!F185"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "算力以外的費用占營收：高端／低端 高值：相對基準",
-  "value": 0.0398849270092676,
-  "source": "Val!G180"
+  "value": 0.0422141698741685,
+  "source": "Val!G185"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "API 牌價每年降 35%／25%（基準降 15%） 低值：相對基準",
-  "value": -0.844991686197689,
-  "source": "Val!F181"
+  "value": -0.893314887110729,
+  "source": "Val!F186"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "API 牌價每年降 35%／25%（基準降 15%） 高值：相對基準",
-  "value": -0.209139336511154,
-  "source": "Val!G181"
+  "value": -0.206852655500994,
+  "source": "Val!G186"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "雲端平台抽成率升到 30%（基準 16%） 低值：相對基準",
-  "value": -0.184827218743633,
-  "source": "Val!F182"
+  "value": -0.192671148044907,
+  "source": "Val!F187"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "雲端平台抽成率升到 30%（基準 16%） 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G182"
+  "source": "Val!G187"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "付給 SpaceX 的月費改回 12.5 億美元（舊讀法） 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F183"
+  "source": "Val!F188"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "付給 SpaceX 的月費改回 12.5 億美元（舊讀法） 高值：相對基準",
-  "value": 0.00775693185283588,
-  "source": "Val!G183"
+  "value": 0.00802511542600226,
+  "source": "Val!G188"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "SpaceX 合約每 GW 年付款 500 億／181 億美元（只影響電力換算） 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F184"
+  "source": "Val!F189"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "SpaceX 合約每 GW 年付款 500 億／181 億美元（只影響電力換算） 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G184"
+  "source": "Val!G189"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "折現率（WACC）±1 個百分點 低值：相對基準",
-  "value": -0.0222666105495272,
-  "source": "Val!F185"
+  "value": -0.0153250867767528,
+  "source": "Val!F190"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "折現率（WACC）±1 個百分點 高值：相對基準",
-  "value": 0.02699427445342,
-  "source": "Val!G185"
+  "value": 0.0185789210061305,
+  "source": "Val!G190"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "永續成長率 2%／4%（新投資報酬等於資金成本時不影響價值） 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F186"
+  "source": "Val!F191"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "永續成長率 2%／4%（新投資報酬等於資金成本時不影響價值） 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G186"
+  "source": "Val!G191"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "股價波動係數（β）1.6／1.0 低值：相對基準",
-  "value": -0.0328407708626028,
-  "source": "Val!F187"
+  "value": -0.0226027963333392,
+  "source": "Val!F192"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "股價波動係數（β）1.6／1.0 高值：相對基準",
-  "value": 0.0307865566399232,
-  "source": "Val!G187"
+  "value": 0.0211889749009853,
+  "source": "Val!G192"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "股票風險溢酬 6%／4% 低值：相對基準",
-  "value": -0.0243291583323529,
-  "source": "Val!F188"
+  "value": -0.016744643816326,
+  "source": "Val!F193"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "股票風險溢酬 6%／4% 高值：相對基準",
-  "value": 0.031023460002271,
-  "source": "Val!G188"
+  "value": 0.0213520246196495,
+  "source": "Val!G193"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "永續期新投資報酬高於資金成本 5 個百分點 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F189"
+  "source": "Val!F194"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "永續期新投資報酬高於資金成本 5 個百分點 高值：相對基準",
-  "value": 0.0175277591124674,
-  "source": "Val!G189"
+  "value": 0.0120635526813957,
+  "source": "Val!G194"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "延伸期（2031–2033）營收成長收斂到 5%／15% 低值：相對基準",
-  "value": -0.013923493729101,
-  "source": "Val!F190"
+  "value": -0.00958290212870483,
+  "source": "Val!F195"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "延伸期（2031–2033）營收成長收斂到 5%／15% 高值：相對基準",
-  "value": 0.0146432078310588,
-  "source": "Val!G190"
+  "value": 0.0100782483351771,
+  "source": "Val!G195"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "延伸期營業利益率再加 5／10 個百分點 低值：相對基準",
-  "value": 0.025253193683783,
-  "source": "Val!F191"
+  "value": 0.0173806149675593,
+  "source": "Val!F196"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "延伸期營業利益率再加 5／10 個百分點 高值：相對基準",
-  "value": 0.0505063873675673,
-  "source": "Val!G191"
+  "value": 0.0347612299351185,
+  "source": "Val!G196"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "首次公益發行股數不計入 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F192"
+  "source": "Val!F197"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "首次公益發行股數不計入 高值：相對基準",
-  "value": 0.0485677802335074,
-  "source": "Val!G192"
+  "value": 0.0485664984077709,
+  "source": "Val!G197"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "捐贈配對已歸屬股數不計入 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F193"
+  "source": "Val!F198"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "捐贈配對已歸屬股數不計入 高值：相對基準",
-  "value": 0.0312155436712764,
-  "source": "Val!G193"
+  "value": 0.0312147334422561,
+  "source": "Val!G198"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "Amazon 可轉換票據對應的股數不計入 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F194"
+  "source": "Val!F199"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "Amazon 可轉換票據對應的股數不計入 高值：相對基準",
-  "value": 0.0924789992632817,
-  "source": "Val!G194"
+  "value": 0.0924764563455467,
+  "source": "Val!G199"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "IPO 前累積虧損扣抵視為無限（預測期不繳稅） 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F195"
+  "source": "Val!F200"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "IPO 前累積虧損扣抵視為無限（預測期不繳稅） 高值：相對基準",
-  "value": 0.0129872133157731,
-  "source": "Val!G195"
+  "value": 0.00899756551020015,
+  "source": "Val!G200"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營運資金占營收增量 ±5% 低值：相對基準",
-  "value": -0.00375759743173965,
-  "source": "Val!F196"
+  "value": -0.00318571133400714,
+  "source": "Val!F201"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營運資金占營收增量 ±5% 高值：相對基準",
-  "value": 0.00375759743173987,
-  "source": "Val!G196"
+  "value": 0.00318571133399992,
+  "source": "Val!G201"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "同業倍數法不依自由現金流率調降 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F197"
+  "source": "Val!F202"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "同業倍數法不依自由現金流率調降 高值：相對基準",
-  "value": 0.600621337929571,
-  "source": "Val!G197"
+  "value": 0.603780736359191,
+  "source": "Val!G202"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "承銷商超額配售不計入 低值：相對基準",
-  "value": 0.00025540778878641,
-  "source": "Val!F198"
+  "value": 0.00270239719221688,
+  "source": "Val!F203"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "承銷商超額配售不計入 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G198"
+  "source": "Val!G203"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "同業倍數改回原算法（營收倍數中位數，依獲利率打折） 低值：相對基準",
   "value": 0.0,
-  "source": "Val!F199"
+  "source": "Val!F204"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "同業倍數改回原算法（營收倍數中位數，依獲利率打折） 高值：相對基準",
-  "value": 0.357596964319528,
-  "source": "Val!G199"
+  "value": 0.412463510667364,
+  "source": "Val!G204"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "2026 年第四季營業利益改用調整後營業損益推算 低值：相對基準",
-  "value": -0.00109777785411036,
-  "source": "Val!F200"
+  "value": -0.0015300007118848,
+  "source": "Val!F205"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "2026 年第四季營業利益改用調整後營業損益推算 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G200"
+  "source": "Val!G205"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營業利益照扣全部股權報酬（不加回已計入股數的部分） 低值：相對基準",
-  "value": -0.00730852020771489,
-  "source": "Val!F201"
+  "value": -0.00939420721087825,
+  "source": "Val!F206"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "營業利益照扣全部股權報酬（不加回已計入股數的部分） 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G201"
+  "source": "Val!G206"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
-  "label": "未來 12 個月營收改用舊算法 低值：相對基準",
-  "value": -0.0387753240678763,
-  "source": "Val!F202"
+  "label": "同業法的營收改回早一年的算法 低值：相對基準",
+  "value": -0.311745865287383,
+  "source": "Val!F207"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
-  "label": "未來 12 個月營收改用舊算法 高值：相對基準",
+  "label": "同業法的營收改回早一年的算法 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G202"
+  "source": "Val!G207"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "2026 年第四季營收改用 10 月均值年化 低值：相對基準",
-  "value": -0.00465379667648613,
-  "source": "Val!F203"
+  "value": -0.000215390103322055,
+  "source": "Val!F208"
  },
  {
   "page": "Anthropic",
   "fig": "圖3",
   "label": "2026 年第四季營收改用 10 月均值年化 高值：相對基準",
   "value": 0.0,
-  "source": "Val!G203"
+  "source": "Val!G208"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "同業比較不打折 的加權目標價",
-  "value": 144.77508253265,
-  "source": "Val!C197"
+  "value": 210.766402406616,
+  "source": "Val!C202"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "折現率加 1 個百分點 的加權目標價",
-  "value": 88.4353024655531,
-  "source": "Val!B185"
+  "value": 129.404465520173,
+  "source": "Val!B190"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "Amazon 可轉換票據不計股數 的加權目標價",
-  "value": 98.813962762808,
-  "source": "Val!C194"
- },
- {
-  "page": "Anthropic",
-  "fig": "圖1",
-  "label": "同業倍數用原算法（營收倍數中位數） 的加權目標價",
-  "value": 122.793697608499,
+  "value": 143.571578831029,
   "source": "Val!C199"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
+  "label": "同業倍數用原算法（營收倍數中位數） 的加權目標價",
+  "value": 185.623786297496,
+  "source": "Val!C204"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "圖1",
+  "label": "同業法的營收改回早一年的算法 的加權目標價",
+  "value": 90.4493018441944,
+  "source": "Val!B207"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "圖1",
   "label": "營收只用每月淨增估計 的加權目標價",
-  "value": 112.996507275487,
-  "source": "Val!C174"
+  "value": 169.279611930586,
+  "source": "Val!C179"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "營收只用歷史同類公司估計 的加權目標價",
-  "value": 50.8803641665851,
-  "source": "Val!B176"
+  "value": 67.6639582136673,
+  "source": "Val!B181"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "2029、2030 年營收成長放慢 的加權目標價",
-  "value": 71.5443631397784,
-  "source": "Val!B178"
+  "value": 107.000351358009,
+  "source": "Val!B183"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "算力成本占營收下限 58% 的加權目標價",
-  "value": 67.2265061249558,
-  "source": "Val!B179"
+  "value": 95.564732421336,
+  "source": "Val!B184"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "API 牌價每年降 25% 的加權目標價",
-  "value": 71.5327948686025,
-  "source": "Val!C181"
+  "value": 104.234206452631,
+  "source": "Val!C186"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "API 牌價每年降 35% 的加權目標價",
   "value": 14.0203937634648,
-  "source": "Val!B181"
+  "source": "Val!B186"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.4240732243462969,
+  "value": -0.16320622484282932,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "只看樂觀情境（營收取高端） 上檔",
-  "value": -0.05796619222897448,
+  "value": 0.5123126235355053,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
@@ -892,49 +906,56 @@
   "page": "Anthropic",
   "fig": "圖1",
   "label": "只看同業比較（調整後） 上檔",
-  "value": -0.17140270932598456,
+  "value": 0.3503312896809432,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "同業倍數用原算法（營收倍數中位數） 上檔",
-  "value": -0.21812355770219882,
+  "value": 0.18194067336309439,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "圖1",
+  "label": "同業法的營收改回早一年的算法 上檔",
+  "value": -0.4240732243462969,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "營收只用每月淨增估計 上檔",
-  "value": -0.28050617563192914,
+  "value": 0.07787079717907419,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "營收只用歷史同類公司估計 上檔",
-  "value": -0.676024430470179,
+  "value": -0.5691565939437309,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "2029、2030 年營收成長放慢為 20%、10% 上檔",
-  "value": -0.5444485082895643,
+  "value": -0.3186860916009725,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "算力成本至少占營收 58%（第三季實際） 上檔",
-  "value": -0.571942025846661,
+  "value": -0.3915012378488397,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Anthropic",
   "fig": "圖1",
   "label": "API 牌價每年降 25%（基準降 15%） 上檔",
-  "value": -0.5445221680855206,
+  "value": -0.3362992393407914,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
@@ -2656,15 +2677,8 @@
   "page": "Anthropic",
   "fig": "圖1",
   "label": "現價 ÷ 基準情境目標價 − 1",
-  "value": 0.571832934293923,
+  "value": 0.1457450497399282,
   "source": "本頁計算：現價 ÷ 情境目標價（基準）− 1"
- },
- {
-  "page": "Anthropic",
-  "fig": "圖1",
-  "label": "現價 ÷ 樂觀情境目標價 − 1",
-  "value": 0.061533027531283535,
-  "source": "本頁計算：現價 ÷ 情境目標價（樂觀）− 1"
  },
  {
   "page": "Anthropic",
@@ -2684,7 +2698,7 @@
   "page": "Anthropic",
   "fig": "表3",
   "label": "舊算法（v0.2.6），股價與同業倍數更新到同一天：加權目標價",
-  "value": 96.7261661211027,
+  "value": 96.7261661211028,
   "source": "anthropic/data/val_effects.csv step 0 target"
  },
  {
@@ -2732,8 +2746,15 @@
  {
   "page": "Anthropic",
   "fig": "表3",
+  "label": "同業法改乘 12 個月後起算一年的營收（v0.3.3）：加權目標價",
+  "value": 131.418464898815,
+  "source": "anthropic/data/val_effects.csv step 7 target"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3",
   "label": "營收改以公司自己的數據為起點（三種方法取中位數）：單項影響",
-  "value": 31.52510297216031,
+  "value": 31.525102972160198,
   "source": "本頁計算：本步目標價 − 前一步目標價"
  },
  {
@@ -2774,6 +2795,13 @@
  {
   "page": "Anthropic",
   "fig": "表3",
+  "label": "同業法改乘 12 個月後起算一年的營收（v0.3.3）：單項影響",
+  "value": 40.969163054620594,
+  "source": "本頁計算：本步目標價 − 前一步目標價"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3",
   "label": "逐項影響採用的收盤價",
   "value": 157.050003,
   "source": "anthropic/data/val_effects.csv px"
@@ -2789,7 +2817,7 @@
   "page": "Anthropic",
   "fig": "表3b",
   "label": "會單獨改變評等的假設數",
-  "value": 5.0,
+  "value": 7.0,
   "source": "本頁計算：input_scan.csv 低端或高端評等不同的列數"
  },
  {
@@ -2803,57 +2831,85 @@
   "page": "Anthropic",
   "fig": "表3b",
   "label": "API 牌價年變動率（各層級；2027 起） hi：加權目標價",
-  "value": 90.4493018441944,
+  "value": 131.418464898815,
   "source": "anthropic/data/input_scan.csv price_chg target_hi"
  },
  {
   "page": "Anthropic",
   "fig": "表3b",
   "label": "雲端平台抽成率（每 $1 通路營收） hi：加權目標價",
-  "value": 73.7318089470286,
+  "value": 106.097918392461,
   "source": "anthropic/data/input_scan.csv partner_fee_rate target_hi"
  },
  {
   "page": "Anthropic",
   "fig": "表3b",
-  "label": "個人付費方案組合：Pro 占付費人數 lo：加權目標價",
-  "value": 89.8975238633394,
-  "source": "anthropic/data/input_scan.csv cons_mix_pro_2025 target_lo"
- },
- {
-  "page": "Anthropic",
-  "fig": "表3b",
-  "label": "個人付費方案組合：Pro 占付費人數 hi：加權目標價",
-  "value": 75.2160005727085,
-  "source": "anthropic/data/input_scan.csv cons_mix_pro_2025 target_hi"
- },
- {
-  "page": "Anthropic",
-  "fig": "表3b",
   "label": "每月淨增年化營收 lo：加權目標價",
-  "value": 75.5174733580786,
+  "value": 107.585004766361,
   "source": "anthropic/data/input_scan.csv re_add_m target_lo"
  },
  {
   "page": "Anthropic",
   "fig": "表3b",
   "label": "每月淨增年化營收 hi：加權目標價",
-  "value": 91.3276363506638,
+  "value": 132.243906877835,
   "source": "anthropic/data/input_scan.csv re_add_m target_hi"
  },
  {
   "page": "Anthropic",
   "fig": "表3b",
+  "label": "個人付費方案組合：Pro 占付費人數 lo：加權目標價",
+  "value": 130.633708019635,
+  "source": "anthropic/data/input_scan.csv cons_mix_pro_2025 target_lo"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3b",
+  "label": "個人付費方案組合：Pro 占付費人數 hi：加權目標價",
+  "value": 110.113055918169,
+  "source": "anthropic/data/input_scan.csv cons_mix_pro_2025 target_hi"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3b",
   "label": "算力成本占營收總額的下限（合約金額不足時補到這個比例） lo：加權目標價",
-  "value": 97.3175348679046,
+  "value": 141.206235517879,
   "source": "anthropic/data/input_scan.csv comp_floor target_lo"
  },
  {
   "page": "Anthropic",
   "fig": "表3b",
   "label": "算力成本占營收總額的下限（合約金額不足時補到這個比例） hi：加權目標價",
-  "value": 76.6119549998449,
+  "value": 111.699160614674,
   "source": "anthropic/data/input_scan.csv comp_floor target_hi"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3b",
+  "label": "每季新增大客戶 lo：加權目標價",
+  "value": 112.403274381497,
+  "source": "anthropic/data/input_scan.csv re_cust_add_q target_lo"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3b",
+  "label": "每季新增大客戶 hi：加權目標價",
+  "value": 140.171141452714,
+  "source": "anthropic/data/input_scan.csv re_cust_add_q target_hi"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3b",
+  "label": "每任務 token 年增率（訂閱與席位） lo：加權目標價",
+  "value": 131.418464898815,
+  "source": "anthropic/data/input_scan.csv g_k target_lo"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表3b",
+  "label": "每任務 token 年增率（訂閱與席位） hi：加權目標價",
+  "value": 116.49136628152,
+  "source": "anthropic/data/input_scan.csv g_k target_hi"
  },
  {
   "page": "Anthropic",
@@ -3012,8 +3068,8 @@
  {
   "page": "Anthropic",
   "fig": "表4",
-  "label": "現價隱含的營收倍數（企業價值 ÷ 未來 12 個月營收）",
-  "value": 24.8201810940687,
+  "label": "現價隱含的營收倍數（企業價值 ÷ 12 個月後起算一年的營收）",
+  "value": 16.1785539141522,
   "source": "RevDCF!B115"
  },
  {

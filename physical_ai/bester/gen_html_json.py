@@ -52,7 +52,7 @@ TR = {k: find(TH, t, TB) for k, t in dict(price="滾柱絲杠均價（元／根�
                                        otx="第三梯次及其他（既有）營收", ot="第三梯次及其他營收（既有＋機器人絲杠）", tb="渦輪增壓器等傳統汽車零部件營收", tot="合併營收", scrsh="機器人絲杠占合併營收").items()}
 THDR = 3
 
-VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × FY2027 EPS）",
+VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × 目標時點起 12 個月 EPS）",
                                        cmp3="Comparable（× 相對倍數係數）", wt="情境目標價：DCF × w ＋ Comparable ×（1 − w）", w="情境權重",
                                        ev="企業價值 EV（百萬元）", tvs="終值占 EV",
                                        dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權；同業 P/E × 相對倍數係數）", cmpu="Comparable 未調整（情境加權）",

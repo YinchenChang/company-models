@@ -885,89 +885,89 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "CBRS": {
-  "model": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx",
+  "model": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx",
   "v2": true,
   "tp": {
-   "value": 98.0707331542703,
+   "value": 96.4909761047745,
    "cell": "Val!B41",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "tp_dcf": {
    "value": 35.0062472599628,
    "cell": "Val!B23",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "tp_comp": {
-   "value": 161.135219048578,
+   "value": 157.975704949586,
    "cell": "Val!B42",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "tp_cons": {
    "value": 210.18,
    "cell": "Val!B43",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "up": {
-   "value": -0.253135826304176,
+   "value": -0.265166570905176,
    "cell": "Val!B44",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "up_comp": {
-   "value": 0.227135949302032,
+   "value": 0.203074460100031,
    "cell": "Val!B45",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "tp_comp_adj": {
-   "value": 161.135219048578,
+   "value": 157.975704949586,
    "cell": "Val!B66",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "tier6": {
    "value": "−25%～−50%",
    "cell": "Val!B52",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "rec": {
    "value": "放空",
    "cell": "Val!B53",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "dcf_A": {
    "value": 75.099547669883,
    "cell": "Val!B20",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "dcf_C": {
    "value": 0,
    "cell": "Val!D20",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
   },
   "model_px": {
    "value": 131.309998,
    "cell": "Val!B57",
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx",
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx",
    "date": "2026-12-24"
   },
   "coord": {
    "rec_cur": {
     "value": "放空",
     "cell": "Coord!B16",
-    "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+    "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
    },
    "rec_alt": {
     "value": "放空",
     "cell": "Coord!C16",
-    "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+    "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
    },
    "tp_cur": {
-    "value": 98.0707331542703,
+    "value": 96.4909761047745,
     "cell": "Coord!B12",
-    "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+    "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
    },
    "tp_alt": {
-    "value": 98.0707331542703,
+    "value": 96.4909761047745,
     "cell": "Coord!C12",
-    "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+    "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx"
    },
    "differ": false
   },
@@ -1071,7 +1071,7 @@
      "PL!J96"
     ]
    ],
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx",
+   "file": "cbrs/dist/20261231_Cerebras個股模型_v0.2.1.xlsx",
    "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
@@ -13548,7 +13548,7 @@
    "file": "alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx"
   },
   "up_comp": {
-   "value": 0.0973648866104646,
+   "value": 0.0973648866104648,
    "cell": "Val!B12",
    "file": "alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx"
   },
@@ -13586,7 +13586,7 @@
    "values": [
     [
      "情境 B 五年合計",
-     -40.7687629959571,
+     -40.7687629959569,
      "CF!C6"
     ]
    ]
@@ -14338,7 +14338,7 @@
   }
  },
  "Anthropic": {
-  "model": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx",
+  "model": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx",
   "unlisted": false,
   "cash": {
    "basis": "現金流",
@@ -14370,65 +14370,65 @@
      "Funding!I14"
     ]
    ],
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx",
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx",
    "unit": "$B"
   },
   "v2": true,
   "ipo": false,
   "tp": {
-   "value": 90.4493018441944,
+   "value": 131.418464898815,
    "cell": "Val!C10",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "tp_dcf": {
    "value": 50.7673967022431,
    "cell": "Val!C7",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "tp_comp": {
-   "value": 130.131206986146,
+   "value": 212.069533095386,
    "cell": "Val!C9",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "tp_comp_adj": {
-   "value": 130.131206986146,
+   "value": 212.069533095386,
    "cell": "Val!C9",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "tp_comp_main": {
-   "value": 238.782768363056,
+   "value": 370.765408110988,
    "cell": "Val!C8",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "dcf_A": {
    "value": 90.5022589794135,
    "cell": "Val!C158",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "dcf_C": {
    "value": 14.7575786482115,
    "cell": "Val!E158",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "up": {
-   "value": -0.424073224346297,
+   "value": -0.163206224842832,
    "cell": "Val!C12",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "up_comp": {
-   "value": 0.520425111759191,
+   "value": 1.36081121317131,
    "cell": "Val!C13",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "rec": {
-   "value": "放空",
+   "value": "中立",
    "cell": "Val!C15",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx"
   },
   "model_px": {
    "value": 157.050003,
    "cell": "Val!C46",
-   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx",
+   "file": "anthropic/dist/20261231_Anthropic收支模型_v0_3_3.xlsx",
    "date": "2026-12-24"
   },
   "tp_comp_role": "相對倍數調整後，進加權（未調整值見 tp_comp_main，不進加權）"

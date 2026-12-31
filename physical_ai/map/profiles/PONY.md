@@ -23,11 +23,11 @@ asof: 2026-12-26
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| Robotaxi 服務 | 無人計程車車資與相關服務 | 18.4%（1,661 萬美元） | FY2025 | [本專案：20261226_小馬智行個股模型_v0.3.xlsx PL!E15、E18；Derived] |
-| Robotruck | 自駕卡車貨運 | 45.1%（4,060 萬美元） | FY2025 | [本專案：20261226_小馬智行個股模型_v0.3.xlsx PL!E16、E18；Derived] |
-| 智慧方案（授權與應用） | 對車廠、企業的自駕技術服務 | 36.4%（3,279 萬美元） | FY2025 | [本專案：20261226_小馬智行個股模型_v0.3.xlsx PL!E17、E18；Derived] |
+| Robotaxi 服務 | 無人計程車車資與相關服務 | 18.4%（1,661 萬美元） | FY2025 | [本專案：20261231_小馬智行個股模型_v0.4.xlsx PL!E15、E18；Derived] |
+| Robotruck | 自駕卡車貨運 | 45.1%（4,060 萬美元） | FY2025 | [本專案：20261231_小馬智行個股模型_v0.4.xlsx PL!E16、E18；Derived] |
+| 智慧方案（授權與應用） | 對車廠、企業的自駕技術服務 | 36.4%（3,279 萬美元） | FY2025 | [本專案：20261231_小馬智行個股模型_v0.4.xlsx PL!E17、E18；Derived] |
 
-- 本專案小馬模型：營收 FY2025 實績 9,000 萬美元、情境 B FY2027 2.47 億美元，Robotaxi 車隊擴張是主要驅動 [本專案：20261226_小馬智行個股模型_v0.3.xlsx PL!E18、G75；模型假設]。
+- 本專案小馬模型：營收 FY2025 實績 9,000 萬美元、情境 B FY2027 2.47 億美元，Robotaxi 車隊擴張是主要驅動 [本專案：20261231_小馬智行個股模型_v0.4.xlsx PL!E18、G75；模型假設]。
 
 ## 市場定位與產業位置
 - 車隊台數居中國前段；里程與城市數低於百度 [本專案：產業地位資料（判斷）]。
@@ -81,7 +81,7 @@ asof: 2026-12-26
 - 口徑：Simply Wall St 彙整（內部人申報、13F 與其他持股揭露混合），頁面未註明逐筆資料日；創辦人持有高投票權股，投票權比例未取得。
 
 ## 近期重大事件
-- 2026-11-18｜公布 2026 年第三季財報：營收 44.6 百萬美元，前一年同季 25.4；Robotaxi 服務 17.8 百萬美元，占 40%；毛利率 17.8%；季末 Robotaxi 車隊 2,768 台｜營收成長主要來自 Robotaxi；離年底 3,500 台目標還差約 730 台 [本專案：20261226_小馬智行個股模型_v0.3.xlsx Q!F10、F13、F15、F16、F19；Interested-party：公司 6-K]
+- 2026-11-18｜公布 2026 年第三季財報：營收 44.6 百萬美元，前一年同季 25.4；Robotaxi 服務 17.8 百萬美元，占 40%；毛利率 17.8%；季末 Robotaxi 車隊 2,768 台｜營收成長主要來自 Robotaxi；離年底 3,500 台目標還差約 730 台 [本專案：20261231_小馬智行個股模型_v0.4.xlsx Q!F10、F13、F15、F16、F19；Interested-party：公司 6-K]
 - 2026-08-18｜Q2 財報：Robotaxi 收入首次占總營收約三分之一；公司預期 2026 年 Robotaxi 收入超過 2025 年 3.5 倍；與 Toyota 合作的第三款第七代車型投入一線城市｜Robotaxi 從試營運轉向收費規模化 [外部新聞：Pony.ai 官方部落格]
 - 2026-08-14｜與 Uber 合作在歐洲五城部署 2,000 台以上 Robotaxi，車輛持有與營運由當地夥伴分擔｜輕資產海外擴張 [外部新聞：Panabee]
 - 2026 Q2｜新加坡（ComfortDelGro）、盧森堡（Bolt、Stellantis）里程碑；規劃與潛在海外部署合計 4,000 台以上 [外部新聞：Pony.ai 官方部落格]
@@ -93,7 +93,7 @@ asof: 2026-12-26
 - 價格補貼｜中國每付費英里價格 2026 基準 0.43 美元，2030 年 0.36 [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 下游取數!D193、D197]｜城市牌價
 
 ## 來源
-1. 本專案：`lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx`（追蹤指標、成本輸入、輸入、下游取數）；`lines/components/dist/20261226_共用零組件單位經濟_v0.3.xlsx`（對帳）；`pony/dist/20261226_小馬智行個股模型_v0.3.xlsx`（PL 頁）；產業地位 v0.5（`map/data/positions.csv`）
+1. 本專案：`lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx`（追蹤指標、成本輸入、輸入、下游取數）；`lines/components/dist/20261226_共用零組件單位經濟_v0.3.xlsx`（對帳）；`pony/dist/20261231_小馬智行個股模型_v0.4.xlsx`（PL 頁）；產業地位 v0.5（`map/data/positions.csv`）
 2. [Pony.ai Reports Record Growth in Paid Robotaxi Services](https://blog.pony.ai/pony-ai-reports-record-growth-in-paid-robotaxi-services-joint-deployment-model-to-accelerate-dual-engine-expansion/)（2026-08-18）
 3. [Pony.ai Q3 2026 Earnings Preview（Panabee）](https://www.panabee.com/news/pony-ai-earnings-q3-2026)（2026-11）
 4. [PONY AI Inc. to Report Third Quarter 2026 Financial Results on November 18, 2026（Finviz）](https://finviz.com/news/404319/pony-ai-inc-to-report-third-quarter-2026-financial-results-on-november-18-2026)

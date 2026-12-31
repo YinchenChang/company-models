@@ -449,7 +449,7 @@ for j, s in enumerate(SC):
     V.cell(r, 2 + j, "=" + frev("PL", PR[s])).number_format = "#,##0.000"
 V.cell(r, 5, "目標時點＝現價日＋12 個月；再往後 12 個月的營收，FY2027、FY2028、FY2029 依天數加權（In 頁 fr_27、fr_29；US$B）"); R_FR = r; r += 1
 V.cell(r, 1, "12 個月後的前瞻營收（情境加權）"); V.cell(r, 2, f"=tp_wA*B{R_FR}+tp_wB*C{R_FR}+tp_wC*D{R_FR}").number_format = "#,##0.000"; R_FRW = r; r += 1
-V.cell(r, 1, "評價用稀釋股數"); V.cell(r, 2, "=sh_v").number_format = "0.0000"; R_SH = r; r += 1
+V.cell(r, 1, "目標時點稀釋股數（FY2027）"); V.cell(r, 2, f"=PL!E{PR['B']['sh']}").number_format = "0.0000"; V.cell(r, 5, "評價日股數 ×（1＋稀釋年增 sh_g）：目標價是 12 個月後的價格，每股值要除以那時的股數（標準規格 v1.1.5）"); R_SH = r; dn("sh_tgt", f"Val!$B${r}"); r += 1
 V.cell(r, 1, "Comparable 目標價"); V.cell(r, 2, f"=B{R_MED}*B{R_FRW}/B{R_SH}").number_format = "#,##0.00"
 V.cell(r, 5, "同業前瞻 P/S 中位數 × 12 個月後的前瞻營收（情境加權）÷ 稀釋股數"); R_COMP = r; r += 2
 V.cell(r, 1, "0.3 結論").font = BOLD; R_CON = r; r += 1
@@ -469,7 +469,7 @@ vrow("cons", "市場共識目標價", "=cons_tp", e="TIKR：賣方平均（2026-
 vrow("up", "上檔空間：加權目標價", f"=B{T['tp']}/px-1", fmt="0.0%")
 vrow("upc", "上檔空間：Comparable 目標價", f"=B{T['comp']}/px-1", fmt="0.0%")
 vrow("geps", "與市場共識目標價的差距：EPS 因素", "不適用", e="本模型 Comparable 用營收倍數；共識 FY2027–FY2028 營收與 EPS 未取得（付費），無法拆分")
-vrow("gmul", "與市場共識目標價的差距：倍數因素", f"=C{r}/D{r}-1", f"=cons_tp*sh_v/B{R_FRW}", f"=B{R_MED}", e="C＝市場共識目標價 × 股數 ÷ 本模型前瞻營收（情境加權）隱含的 P/S；D＝同業中位數；B＝C ÷ D − 1", fmt="0.00")
+vrow("gmul", "與市場共識目標價的差距：倍數因素", f"=C{r}/D{r}-1", f"=cons_tp*sh_tgt/B{R_FRW}", f"=B{R_MED}", e="C＝市場共識目標價 × 股數 ÷ 本模型前瞻營收（情境加權）隱含的 P/S；D＝同業中位數；B＝C ÷ D − 1", fmt="0.00")
 vrow("band", "價格帶（DCF 保守～樂觀）", f"=D{SV['v12']}", f"=B{SV['v12']}", e="B＝C 情境 DCF 價值、C＝A 情境 DCF 價值（皆已推到 12 個月後）")
 vrow("ps", "  檢查用：現價隱含 P/S（市值 ÷ 各情境 FY2028 營收）", f"=px*sh_v/PL!F{PR['A']['rev']}", f"=px*sh_v/PL!F{PR['B']['rev']}", f"=px*sh_v/PL!F{PR['C']['rev']}", fmt="0.00")
 vrow("meth", "目標價方法", "DCF（標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（股票薪酬視為費用），以 WACC 折現到 2026 年底，終值 RONIC＝WACC、g＝MIN(3%, rf)；"
@@ -562,7 +562,7 @@ SR = {}
 SR["base"] = 4
 SE.cell(4, 1, "基準（情境 B）"); SE.cell(4, 2, "—")
 SE["C4"] = f"=PL!F{pb['rev']}"; SE["E4"] = f"=PL!F{pb['eps']}"; SE["G4"] = f"=Val!C{SV['v12']}"
-SE["I4"] = f"=tp_w_dcf*G4+(1-tp_w_dcf)*Val!$B${R_MED}*{frev('PL', pb)}/sh_v*Val!$B${T['rmk']}"
+SE["I4"] = f"=tp_w_dcf*G4+(1-tp_w_dcf)*Val!$B${R_MED}*{frev('PL', pb)}/sh_tgt*Val!$B${T['rmk']}"
 rr = 5
 case_rows = []
 for k, lab, lo, hi in CASES:
@@ -585,7 +585,7 @@ for (row_, k, nm, side, lab) in case_rows:
     dcf_r = DCFW.max_row + 3
     vexpr = FD.value_expr(Rd, f"S{row_}")
     SE[f"C{row_}"] = f"=F{Rk['rev']}"; SE[f"E{row_}"] = f"=F{Rk['eps']}"; SE[f"G{row_}"] = f"={vexpr}"
-    SE[f"I{row_}"] = f"=tp_w_dcf*G{row_}+(1-tp_w_dcf)*Val!$B${R_MED}*{frev('Sens', Rk)}/sh_v*Val!$B${T['rmk']}"
+    SE[f"I{row_}"] = f"=tp_w_dcf*G{row_}+(1-tp_w_dcf)*Val!$B${R_MED}*{frev('Sens', Rk)}/Sens!E{Rk['sh']}*Val!$B${T['rmk']}"
 for row_ in [4] + [x[0] for x in case_rows]:
     for c, f in (("C", "#,##0.000"), ("E", "#,##0.00"), ("G", "#,##0.00"), ("I", "#,##0.00")):
         SE[f"{c}{row_}"].number_format = f
@@ -702,6 +702,7 @@ out = sys.argv[1]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.1.5', ver='v0.1.6', built="2026-12-06", note='依 10-Q（2026-09-30）更正（Gemini G-A01 第 17 批 A01-cbrs-01、02）——(1) 受限現金 0.444 不再計入非營業投資（規格 3a）；(2) 評價用股數 0.3153 → 0.3028 十億股：創辦人市值條件 PRSU 9.000 百萬股改只作敏感度，選擇權 19.503 百萬股（履約價 4.97）與 AWS 認股權證 2.697 百萬股（履約價 100）改庫藏股法。以 12 月 4 日收盤 105.36 計加權目標價 89.25 → 92.26，中立不變', short='受限現金不計、評價用股數改規格 3a（Gemini G-A01 第 17 批）'))
 print(_vn.apply(wb, prev='v0.1.6', ver='v0.2', built='2026-12-25', note=v020_post.NOTE, short=v020_post.SHORT))
+print(_vn.apply(wb, prev='v0.2', ver='v0.2.1', built='2026-12-31', note='同業法的每股值改除以目標時點（FY2027）稀釋股數，和 12 個月後的營收同一時點；原本除以評價日股數，漏掉一年約 2% 的新增股數。營運假設與現金流折現未改。', short='同業法改用 12 個月後的稀釋股數'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "cbrs")  # 每週換價（tools/weekly_px/README.md）
 wb.save(out)
 

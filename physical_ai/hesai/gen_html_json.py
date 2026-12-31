@@ -63,7 +63,7 @@ DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 
                                        nc="淨現金（2026-09-30）＝現金準備 − 銀行借款（RMB M）").items()}
 DB = find(D, "情境 B（基準）")
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值（RMB M）", psv="每 ADS 價值（評價日；US$）",
-                                          d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t；US$／ADS）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每 ADS 價值（推到 12 個月後）").items()}
+                                          d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t；US$／ADS）", tvsh="終值占 EV", cons="檢查：終值假設是否自洽（終端年 EBIT 為負時不自洽）", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每 ADS 價值（推到 12 個月後）").items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
 def dsc(k):
     t = D.cell(DBR[k], 1).value
@@ -147,7 +147,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "kv", "items": [[f"@DCF!A{DK['ke']}", f"@DCF!B{DK['ke']}|p2"], [f"@DCF!A{DK['kd']}", f"@DCF!B{DK['kd']}|p2"], [f"@DCF!A{DK['wacc']}", f"@DCF!B{DK['wacc']}|p2"],
                              [f"@DCF!A{DK['ronic']}", f"@DCF!B{DK['ronic']}|p2"], [f"@DCF!A{DK['g']}", f"@DCF!B{DK['g']}|p2"]]},
     {"type": "table", "caption": "DCF 彙總（百萬人民幣；每 ADS 為美元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n0"), ("eq", "n0"), ("psv", "n2"), ("d12", "n2"), ("tvsh", "p1"))]},
+     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n0"), ("eq", "n0"), ("psv", "n2"), ("d12", "n2"), ("tvsh", "p1"))] + [[f"@DCF!A{DBR['cons']}"] + dsc("cons")]},
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("tv", "n0"), ("pvtv", "n0"), ("alt", "n2"))]
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n1"), ("liq_v", "n1"), ("debt_v", "n0"), ("lease_v", "n1"), ("sh_b", "n1"), ("fx", "n4"))]

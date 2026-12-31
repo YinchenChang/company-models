@@ -1,6 +1,6 @@
 # physical_ai/denso — 電裝 Denso（6902.T）個股模型 v0.3
 
-資料截止日 2026-12-07（半期報告書 2026-11-05、決算短信 2026-10-29、有価証券報告書 2026-06-11）；成品日 2026-12-25；股價基準日 2026-12-29（收盤 2,088 日圓）；目標價時點 2027-12-29｜build_id `v0.3-2fc5566e61`｜成品 `dist/20261226_電裝個股模型_v0.3.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026-12-07（半期報告書 2026-11-05、決算短信 2026-10-29、有価証券報告書 2026-06-11）；成品日 2026-12-25；股價基準日 2026-12-29（收盤 2,088 日圓）；目標價時點 2027-12-29｜build_id `v0.3-3fd85f48f9`｜成品 `dist/20261226_電裝個股模型_v0.3.xlsx`（LibreOffice 重算，錯誤值 0）
 
 東證 Prime 上市（亞太掛牌）；3 月決算（IFRS）。FY2026＝2027年3月期（2026-04-01～2027-03-31，公司見通し年度）、FY2025＝2026年3月期（最新實績）。所屬線：線 2 智慧車（`physical_ai/lines/smart_car/`，ADAS Tier 1）。本 README 的數字由 `build_denso.py` 從重算後的成品讀出產生，不手寫。本模型適用 `docs/plan/高不確定性預估工作原則.md`。
 
@@ -137,6 +137,7 @@
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/denso`、`python3 tools/company_html/check_company_html.py physical_ai/denso`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`python3 tools/model_governance/excel_names.py --check <xlsx>`。
 
 ## 版本紀錄
+- v0.3 r1（2026-12-31）：補上 Stub 期年數的出處說明，數值與目標價不變。
 - v0.3（2026-12-26）：上游智慧車線模型（線 1b）升 v0.3，下修線控轉向、線控煞車滲透率並改算增量價值，中國智能內容市場 2030 年基準由 116.9 億改為 81.3 億美元，本模型的 ADAS 年增率隨之下修；同業每股盈餘改讀耐世特、伯特利 v0.3。同一收盤價下目標價 2,672 → 2,666 日圓、上檔 +28.3% → +28.0%，評等不變（買進）。買進仍只靠 DCF 一種方法，同業比較法低於現價。
 - v0.2（2026-12-25）：修正紀錄——(1) β 由只用電裝自身，改為自身與同業倍數同一組五家的中位數；(2) 同業倍數改乘目標時點之後 12 個月的盈餘（原為 FY2027）；(3) 刪去已於 2026 年 4 月取下的羅姆收購提案風險；(4) 同業倍數清單改讀現行收盤，拓普每股盈餘改用其 v0.2 模型的 1.71 元；(5) 敏感度的終值替代法改以現行收盤計上檔（原誤用 11 月 20 日收盤），並新增四案：只用同業 β、只用自身 β、利益率 7.5% 加 β 1.12、終值維持現價隱含倍數。11 月 20 日收盤 1,900 日圓時，舊版目標價 2,732、買進。
 - v0.2（補修，12 月 25 日）：同業每股盈餘改讀摩比斯、舍弗勒、伯特利 v0.2（41,131→42,629 韓元、0.56→0.383 歐元、1.22→1.33 元；耐世特、Mobileye 數值不變）。五家中位數由耐世特的 11.0 倍移到舍弗勒的 14.2 倍，加權目標價由 2,649 日圓上升，評等同為買進；舍弗勒的倍數是重組期低基期撐高的，另加「同業擴到九家」一案（中位數回到約 11 倍）。

@@ -2,36 +2,36 @@
  {
   "page": "LG Energy Solution",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-23）",
-  "value": 349500.0,
-  "source": "Yahoo Finance 日線 373220.KS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-24 抓取）"
+  "label": "最新收盤（2026-12-29）",
+  "value": 354500.0,
+  "source": "Yahoo Finance 日線 373220.KS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-30 抓取）"
  },
  {
   "page": "LG Energy Solution",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 94372.506496831,
+  "value": 95140.4066831444,
   "source": "Val!B10"
  },
  {
   "page": "LG Energy Solution",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 37686.5394144815,
+  "value": 37457.6122106838,
   "source": "Val!B11"
  },
  {
   "page": "LG Energy Solution",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 151058.473579181,
+  "value": 152823.201155605,
   "source": "Val!B12"
  },
  {
   "page": "LG Energy Solution",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 349500.0,
+  "value": 354500.0,
   "source": "In!E104"
  },
  {
@@ -59,35 +59,35 @@
   "page": "LG Energy Solution",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 190526.171748884,
+  "value": 192058.582268708,
   "source": "Val!B8"
  },
  {
   "page": "LG Energy Solution",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 77262.2288762584,
+  "value": 77776.3020392602,
   "source": "Val!C8"
  },
  {
   "page": "LG Energy Solution",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 32439.3964859238,
+  "value": 32950.4403853496,
   "source": "Val!D8"
  },
  {
   "page": "LG Energy Solution",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 139930.848190218,
+  "value": 139450.295183003,
   "source": "Val!B4"
  },
  {
   "page": "LG Energy Solution",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 5407.65473385411,
+  "value": 5190.07682986629,
   "source": "Val!C4"
  },
  {
@@ -100,29 +100,29 @@
  {
   "page": "LG Energy Solution",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
-  "value": 241121.49530755,
+  "label": "同業比較 樂觀（A）",
+  "value": 244666.869354413,
   "source": "Val!B5"
  },
  {
   "page": "LG Energy Solution",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
-  "value": 149116.803018663,
+  "label": "同業比較 基準（B）",
+  "value": 150362.527248654,
   "source": "Val!C5"
  },
  {
   "page": "LG Energy Solution",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
-  "value": 64878.7929718477,
+  "label": "同業比較 保守（C）",
+  "value": 65900.8807706992,
   "source": "Val!D5"
  },
  {
   "page": "LG Energy Solution",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.7299785221836023,
+  "value": -0.7316208556187747,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -710,567 +710,567 @@
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 占 2026 年上半年營收（低）",
-  "value": 92508.9962702113,
+  "value": 93475.5660346012,
   "source": "Sens!D7"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 占 2026 年上半年營收（低）",
-  "value": -0.01974632544789179,
+  "value": -0.01749877582600412,
   "source": "Sens!E7"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 占 2026 年上半年營收（高）",
-  "value": 95490.6126328029,
+  "value": 96139.3110722704,
   "source": "Sens!D8"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 占 2026 年上半年營收（高）",
-  "value": 0.01184779526873592,
+  "value": 0.01049926549560309,
   "source": "Sens!E8"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收 2026 年第三季季增（低）",
-  "value": 92535.8810152351,
+  "value": 93498.8609143384,
   "source": "Sens!D9"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收 2026 年第三季季增（低）",
-  "value": -0.01946144645058856,
+  "value": -0.0172539284414982,
   "source": "Sens!E9"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收 2026 年第三季季增（高）",
-  "value": 95290.819237629,
+  "value": 95961.1795675474,
   "source": "Sens!D10"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收 2026 年第三季季增（高）",
-  "value": 0.00973072322529478,
+  "value": 0.008626964220749045,
   "source": "Sens!E10"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收 2026 年第四季季增（B）（低）",
-  "value": 94012.1173443864,
+  "value": 94827.2037812033,
   "source": "Sens!D11"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收 2026 年第四季季增（B）（低）",
-  "value": -0.003818793903250906,
+  "value": -0.003292007180337175,
   "source": "Sens!E11"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收 2026 年第四季季增（B）（高）",
-  "value": 94492.6362143126,
+  "value": 95244.8076504582,
   "source": "Sens!D12"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收 2026 年第四季季增（B）（高）",
-  "value": 0.001272931301084412,
+  "value": 0.001097335726780058,
   "source": "Sens!E12"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收年增 FY2027（B）（低）",
-  "value": 89837.8676031075,
+  "value": 91314.1032153922,
   "source": "Sens!D13"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收年增 FY2027（B）（低）",
-  "value": -0.04805042339185694,
+  "value": -0.04021743863777383,
   "source": "Sens!E13"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收年增 FY2027（B）（高）",
-  "value": 98000.2176118099,
+  "value": 98201.4494573462,
   "source": "Sens!D14"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收年增 FY2027（B）（高）",
-  "value": 0.03844033871348662,
+  "value": 0.03217395091021924,
   "source": "Sens!E14"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收年增 FY2028–32（B）（低）",
-  "value": 91596.11116816,
+  "value": 92390.5738671601,
   "source": "Sens!D15"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收年增 FY2028–32（B）（低）",
-  "value": -0.02941953574968603,
+  "value": -0.02890289112534861,
   "source": "Sens!E15"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：ESS 營收年增 FY2028–32（B）（高）",
-  "value": 98039.5399306399,
+  "value": 98823.6800498328,
   "source": "Sens!D16"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：ESS 營收年增 FY2028–32（B）（高）",
-  "value": 0.03885701005442765,
+  "value": 0.03871408053735959,
   "source": "Sens!E16"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：合併營收 2026 年第四季季增（B）（低）",
-  "value": 93548.0980431942,
+  "value": 94341.7525929146,
   "source": "Sens!D17"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：合併營收 2026 年第四季季增（B）（低）",
-  "value": -0.008735684620864492,
+  "value": -0.008394478414304407,
   "source": "Sens!E17"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：合併營收 2026 年第四季季增（B）（高）",
-  "value": 94867.1515690132,
+  "value": 95619.5991372824,
   "source": "Sens!D18"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：合併營收 2026 年第四季季增（B）（高）",
-  "value": 0.005241410772519828,
+  "value": 0.005036687048583843,
   "source": "Sens!E18"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：電動車與小型電池營收年增 FY2027（B）（低）",
-  "value": 91354.6057995849,
+  "value": 92630.977084064,
   "source": "Sens!D19"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：電動車與小型電池營收年增 FY2027（B）（低）",
-  "value": -0.03197860064623215,
+  "value": -0.02637606550745375,
   "source": "Sens!E19"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：電動車與小型電池營收年增 FY2027（B）（高）",
-  "value": 96485.0369849033,
+  "value": 96897.0074025007,
   "source": "Sens!D20"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：電動車與小型電池營收年增 FY2027（B）（高）",
-  "value": 0.02238502045236279,
+  "value": 0.01846324585521786,
   "source": "Sens!E20"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：電動車與小型電池營收年增 FY2028–32（B）（低）",
-  "value": 92161.9763939084,
+  "value": 92916.0937556558,
   "source": "Sens!D21"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：電動車與小型電池營收年增 FY2028–32（B）（低）",
-  "value": -0.02342345440403071,
+  "value": -0.02337926654966327,
   "source": "Sens!E21"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：電動車與小型電池營收年增 FY2028–32（B）（高）",
-  "value": 96779.6613700246,
+  "value": 97560.6648643455,
   "source": "Sens!D22"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：電動車與小型電池營收年增 FY2028–32（B）（高）",
-  "value": 0.02550695072695164,
+  "value": 0.02543880424288614,
   "source": "Sens!E22"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：北美生產補助 2026 年第四季（B）（低）",
-  "value": 94477.6893247876,
+  "value": 95227.8677788757,
   "source": "Sens!D23"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：北美生產補助 2026 年第四季（B）（低）",
-  "value": 0.001114549479091398,
+  "value": 0.0009192844426508806,
   "source": "Sens!E23"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：北美生產補助 2026 年第四季（B）（高）",
-  "value": 94252.297550595,
+  "value": 95040.4511451659,
   "source": "Sens!D24"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：北美生產補助 2026 年第四季（B）（高）",
-  "value": -0.001273770833246202,
+  "value": -0.001050610791599738,
   "source": "Sens!E24"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：適用補助的北美出貨量 FY2027（B）（低）",
-  "value": 87156.9388095051,
+  "value": 87464.230584885,
   "source": "Sens!D25"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：適用補助的北美出貨量 FY2027（B）（低）",
-  "value": -0.07645836647952342,
+  "value": -0.08068260758884649,
   "source": "Sens!E25"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：適用補助的北美出貨量 FY2027（B）（高）",
-  "value": 102869.592545923,
+  "value": 104151.650215429,
   "source": "Sens!D26"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：適用補助的北美出貨量 FY2027（B）（高）",
-  "value": 0.09003772777167174,
+  "value": 0.09471520930424071,
   "source": "Sens!E26"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：適用補助的北美出貨量年增 FY2028–29（B）（低）",
-  "value": 91532.923519027,
+  "value": 92265.8905575106,
   "source": "Sens!D27"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：適用補助的北美出貨量年增 FY2028–29（B）（低）",
-  "value": -0.03008909144422645,
+  "value": -0.03021341011508483,
   "source": "Sens!E27"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：適用補助的北美出貨量年增 FY2028–29（B）（高）",
-  "value": 96910.2663366301,
+  "value": 97708.708781738,
   "source": "Sens!D28"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：適用補助的北美出貨量年增 FY2028–29（B）（高）",
-  "value": 0.0268908809779711,
+  "value": 0.02699486146981744,
   "source": "Sens!E28"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：每 kWh 補助（低）",
-  "value": 80453.3673149055,
+  "value": 80321.2161493509,
   "source": "Sens!D29"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：每 kWh 補助（低）",
-  "value": -0.1474914643958609,
+  "value": -0.1557612695849339,
   "source": "Sens!E29"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：尾端事件：北美生產補助 FY2028 起減半（低）",
-  "value": 65530.0035899875,
+  "value": 65873.2032865017,
   "source": "Sens!D30"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：尾端事件：北美生產補助 FY2028 起減半（低）",
-  "value": -0.3056239998013831,
+  "value": -0.3076211718761536,
   "source": "Sens!E30"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：韓元兌美元（補助與人形子列換算）（低）",
-  "value": 90076.2002452945,
+  "value": 90571.7041076073,
   "source": "Sens!D31"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：韓元兌美元（補助與人形子列換算）（低）",
-  "value": -0.04552497767642494,
+  "value": -0.04802063323896355,
   "source": "Sens!E31"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：韓元兌美元（補助與人形子列換算）（高）",
-  "value": 100210.193054674,
+  "value": 101348.216846225,
   "source": "Sens!D32"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：韓元兌美元（補助與人形子列換算）（高）",
-  "value": 0.06185791576955757,
+  "value": 0.06524893449063218,
   "source": "Sens!E32"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：人形機器人每台電池容量（低）",
-  "value": 94358.33957788,
+  "value": 95126.675133073,
   "source": "Sens!D33"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：人形機器人每台電池容量（低）",
-  "value": -0.0001501170147629738,
+  "value": -0.0001443293186367267,
   "source": "Sens!E33"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：人形機器人每台電池容量（高）",
-  "value": 94405.5626410501,
+  "value": 95172.4469666444,
   "source": "Sens!D34"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：人形機器人每台電池容量（高）",
-  "value": 0.00035027303444779,
+  "value": 0.0003367684101529544,
   "source": "Sens!E34"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：人形機器人電池每 kWh 價格（低）",
-  "value": 94347.4419479177,
+  "value": 95116.1124022488,
   "source": "Sens!D35"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：人形機器人電池每 kWh 價格（低）",
-  "value": -0.0002655916415036375,
+  "value": -0.0002553518714348835,
   "source": "Sens!E35"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：人形機器人電池每 kWh 價格（高）",
-  "value": 94430.9904442955,
+  "value": 95197.0933385675,
   "source": "Sens!D36"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：人形機器人電池每 kWh 價格（高）",
-  "value": 0.0006197138301764493,
+  "value": 0.0005958210333478764,
   "source": "Sens!E36"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：人形機器人電池份額（B）（低）",
-  "value": 94354.999253023,
+  "value": 95123.7958096306,
   "source": "Sens!D37"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：人形機器人電池份額（B）（低）",
-  "value": -0.0001855121206153498,
+  "value": -0.0001745932574067632,
   "source": "Sens!E37"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：人形機器人電池份額（B）（高）",
-  "value": 94398.7673625432,
+  "value": 95165.3229934153,
   "source": "Sens!D38"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：人形機器人電池份額（B）（高）",
-  "value": 0.0002782681809250231,
+  "value": 0.0002618898861119767,
   "source": "Sens!E38"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季營業利益（B）（低）",
-  "value": 94326.6541169224,
+  "value": 95052.5451708157,
   "source": "Sens!D39"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 年第四季營業利益（B）（低）",
-  "value": -0.0004858658693159823,
+  "value": -0.0009234931339038299,
   "source": "Sens!E39"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季營業利益（B）（高）",
-  "value": 94406.8957817626,
+  "value": 95206.302817391,
   "source": "Sens!D40"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 年第四季營業利益（B）（高）",
-  "value": 0.0003643994019886243,
+  "value": 0.0006926198504284553,
   "source": "Sens!E40"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：不含補助的營業利益率 FY2027（B）（低）",
-  "value": 90558.6627291934,
+  "value": 90618.3244209368,
   "source": "Sens!D41"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：不含補助的營業利益率 FY2027（B）（低）",
-  "value": -0.04041265734280008,
+  "value": -0.04753061732506514,
   "source": "Sens!E41"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：不含補助的營業利益率 FY2027（B）（高）",
-  "value": 98186.3502644687,
+  "value": 99662.4889453521,
   "source": "Sens!D42"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：不含補助的營業利益率 FY2027（B）（高）",
-  "value": 0.04041265734280097,
+  "value": 0.04753061732506603,
   "source": "Sens!E42"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：不含補助的營業利益率 FY2029 起（B）（低）",
-  "value": 88835.4038874676,
+  "value": 89575.9270330835,
   "source": "Sens!D43"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：不含補助的營業利益率 FY2029 起（B）（低）",
-  "value": -0.05867283613527141,
+  "value": -0.05848702821497131,
   "source": "Sens!E43"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：不含補助的營業利益率 FY2029 起（B）（高）",
-  "value": 114664.724409291,
+  "value": 115483.56463932,
   "source": "Sens!D44"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：不含補助的營業利益率 FY2029 起（B）（高）",
-  "value": 0.2150225597021882,
+  "value": 0.2138224826379651,
   "source": "Sens!E44"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：不含補助的營業利益率加減（三情境同時）（低）",
-  "value": 79966.8093526986,
+  "value": 80695.4325015919,
   "source": "Sens!D45"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：不含補助的營業利益率加減（三情境同時）（低）",
-  "value": -0.1526471816727273,
+  "value": -0.1518279633769072,
   "source": "Sens!E45"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：不含補助的營業利益率加減（三情境同時）（高）",
-  "value": 153852.013459437,
+  "value": 154802.706640995,
   "source": "Sens!D46"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：不含補助的營業利益率加減（三情境同時）（高）",
-  "value": 0.6302630837149938,
+  "value": 0.6270973820466197,
   "source": "Sens!E46"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季業外收支（低）",
-  "value": 94372.506496831,
+  "value": 95140.4066831444,
   "source": "Sens!D47"
  },
  {
@@ -1284,7 +1284,7 @@
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季業外收支（高）",
-  "value": 94372.506496831,
+  "value": 95140.4066831444,
   "source": "Sens!D48"
  },
  {
@@ -1298,63 +1298,63 @@
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：業外收支淨額 FY2027 起（低）",
-  "value": 94372.506496831,
+  "value": 94307.0733498111,
   "source": "Sens!D49"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：業外收支淨額 FY2027 起（低）",
-  "value": 0.0,
+  "value": -0.00875898435150324,
   "source": "Sens!E49"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：業外收支淨額 FY2027 起（高）",
-  "value": 94372.506496831,
+  "value": 95640.4066831444,
   "source": "Sens!D50"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：業外收支淨額 FY2027 起（高）",
-  "value": 0.0,
+  "value": 0.005255390610902078,
   "source": "Sens!E50"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 97975.8309199497,
+  "value": 99010.3337875165,
   "source": "Sens!D51"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.03818192985305213,
+  "value": 0.04067595713838501,
   "source": "Sens!E51"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 91222.9316346935,
+  "value": 91778.8758270701,
   "source": "Sens!D52"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.03337386044995283,
+  "value": -0.03533231539854098,
   "source": "Sens!E52"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：歸屬非控制權益淨利 ÷ 北美生產補助（低）",
-  "value": 94372.506496831,
+  "value": 95140.4066831444,
   "source": "Sens!D53"
  },
  {
@@ -1368,7 +1368,7 @@
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：歸屬非控制權益淨利 ÷ 北美生產補助（高）",
-  "value": 94372.506496831,
+  "value": 95140.4066831444,
   "source": "Sens!D54"
  },
  {
@@ -1382,497 +1382,497 @@
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 2026 年第四季（低）",
-  "value": 94350.4620834134,
+  "value": 95091.4333386883,
   "source": "Sens!D55"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 2026 年第四季（低）",
-  "value": -0.0002335893602480876,
+  "value": -0.0005147481092782069,
   "source": "Sens!E55"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 2026 年第四季（高）",
-  "value": 94394.5509102487,
+  "value": 95189.3800276006,
   "source": "Sens!D56"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 2026 年第四季（高）",
-  "value": 0.0002335893602489758,
+  "value": 0.0005147481092790951,
   "source": "Sens!E56"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026（低）",
-  "value": 94725.2171115132,
+  "value": 95923.9801944429,
   "source": "Sens!D57"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026（低）",
-  "value": 0.003737429763975175,
+  "value": 0.008235969748459304,
   "source": "Sens!E57"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026（高）",
-  "value": 94240.2400163252,
+  "value": 94846.5666164075,
   "source": "Sens!D58"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026（高）",
-  "value": -0.001401536161490413,
+  "value": -0.003088488655672017,
   "source": "Sens!E58"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 81520.5711775148,
+  "value": 80826.1257467487,
   "source": "Sens!D59"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.1361830452150571,
+  "value": -0.1504542752698964,
   "source": "Sens!E59"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 109868.210907858,
+  "value": 112151.399039108,
   "source": "Sens!D60"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.1641972327136116,
+  "value": 0.1787988190193153,
   "source": "Sens!E60"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2027–28（低）",
-  "value": 98804.5163364574,
+  "value": 102256.538564153,
   "source": "Sens!D61"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2027–28（低）",
-  "value": 0.04696293448320366,
+  "value": 0.07479610534678671,
   "source": "Sens!E61"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2027–28（高）",
-  "value": 90869.3124968357,
+  "value": 88112.3103318531,
   "source": "Sens!D62"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2027–28（高）",
-  "value": -0.03712091720392041,
+  "value": -0.0738707831541825,
   "source": "Sens!E62"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2029 起（低）",
-  "value": 100111.518374905,
+  "value": 100876.567878462,
   "source": "Sens!D63"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2029 起（低）",
-  "value": 0.06081232862313257,
+  "value": 0.06029153537698551,
   "source": "Sens!E63"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2029 起（高）",
-  "value": 89584.8909443785,
+  "value": 90408.9079136302,
   "source": "Sens!D64"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2029 起（高）",
-  "value": -0.05073104159433628,
+  "value": -0.04973174841759909,
   "source": "Sens!E64"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 98622.7101672653,
+  "value": 101490.258661942,
   "source": "Sens!D65"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.04503646059858557,
+  "value": 0.06674190493998133,
   "source": "Sens!E65"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 89410.7000006031,
+  "value": 86662.837744806,
   "source": "Sens!D66"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.05257682221669635,
+  "value": -0.08910587240363699,
   "source": "Sens!E66"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：國家風險溢酬（低）",
-  "value": 95590.3038685233,
+  "value": 96358.4325199845,
   "source": "Sens!D67"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：國家風險溢酬（低）",
-  "value": 0.01290415415355306,
+  "value": 0.0128024030935312,
   "source": "Sens!E67"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：國家風險溢酬（高）",
-  "value": 92620.7025181559,
+  "value": 93388.3936686191,
   "source": "Sens!D68"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：國家風險溢酬（高）",
-  "value": -0.01856265181145667,
+  "value": -0.01841502549342899,
   "source": "Sens!E68"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 106842.110383224,
+  "value": 107615.684648552,
   "source": "Sens!D69"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.1321317441834793,
+  "value": 0.1311249173755926,
   "source": "Sens!E69"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 88303.436621573,
+  "value": 89126.2507688129,
   "source": "Sens!D70"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.06430972431003312,
+  "value": -0.06321347704935776,
   "source": "Sens!E70"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 100913.264857534,
+  "value": 101683.209403608,
   "source": "Sens!D71"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.06930788005426813,
+  "value": 0.06876996797221757,
   "source": "Sens!E71"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 90191.1002865118,
+  "value": 91013.4587570825,
   "source": "Sens!D72"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.04430746162771049,
+  "value": -0.04337744676461497,
   "source": "Sens!E72"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 93964.3918811607,
+  "value": 94733.2931251074,
   "source": "Sens!D73"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.00432450753741509,
+  "value": -0.00427908154095713,
   "source": "Sens!E73"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 94711.2416278374,
+  "value": 95478.3109363152,
   "source": "Sens!D74"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.003589341256055034,
+  "value": 0.003551637678995245,
   "source": "Sens!E74"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 104354.816983165,
+  "value": 105060.516394056,
   "source": "Sens!D75"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.1057756210668115,
+  "value": 0.1042681028676862,
   "source": "Sens!E75"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（低）",
-  "value": 104093.901301556,
+  "value": 104826.64343875,
   "source": "Sens!D76"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（低）",
-  "value": 0.1030108785449229,
+  "value": 0.1018099154007681,
   "source": "Sens!E76"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（高）",
-  "value": 89061.6406209034,
+  "value": 89896.7109984802,
   "source": "Sens!D77"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（高）",
-  "value": -0.05627556237584874,
+  "value": -0.05511533813522385,
   "source": "Sens!E77"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 117046.893329771,
+  "value": 118213.524472129,
   "source": "Sens!D78"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": 0.2402647516170549,
+  "value": 0.2425164931849335,
   "source": "Sens!E78"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 71698.1196638912,
+  "value": 72067.2888941602,
   "source": "Sens!D79"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": -0.2402647516170529,
+  "value": -0.2425164931849294,
   "source": "Sens!E79"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：同業 EV/EBITDA 中位數（低）",
-  "value": 67458.084029189,
+  "value": 63565.1610387758,
   "source": "Sens!D80"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 EV/EBITDA 中位數（低）",
-  "value": -0.2851934685929506,
+  "value": -0.3318804989926815,
   "source": "Sens!E80"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：同業 EV/EBITDA 中位數（高）",
-  "value": 125432.068561604,
+  "value": 137987.483999354,
   "source": "Sens!D81"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 EV/EBITDA 中位數（高）",
-  "value": 0.3291166380731443,
+  "value": 0.4503562556644045,
   "source": "Sens!E81"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數（高）",
-  "value": 483019.395641304,
+  "value": 481123.666944631,
   "source": "Sens!D82"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數（高）",
-  "value": 4.118221541117207,
+  "value": 4.05698560388716,
   "source": "Sens!E82"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 190526.171748884,
+  "value": 192058.582268708,
   "source": "Sens!D83"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 1.018873704019738,
+  "value": 1.018685739996255,
   "source": "Sens!E83"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 77262.2288762584,
+  "value": 77776.3020392602,
   "source": "Sens!D84"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": -0.1813057452399779,
+  "value": -0.1825103050243795,
   "source": "Sens!E84"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 32439.3964859238,
+  "value": 32950.4403853496,
   "source": "Sens!D85"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.656262213539776,
+  "value": -0.6536651299474918,
   "source": "Sens!E85"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：補助到 2032 年都不遞減（終值仍不含補助）",
-  "value": 99162.4604094758,
+  "value": 99927.4543491073,
   "source": "Sens!D86"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：補助到 2032 年都不遞減（終值仍不含補助）",
-  "value": 0.05075581957554176,
+  "value": 0.05031561071528401,
   "source": "Sens!E86"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：補助不遞減，且三情境長期不含補助的營業利益率都加 5 個百分點",
-  "value": 159072.8657765,
+  "value": 159995.313805668,
   "source": "Sens!D87"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：補助不遞減，且三情境長期不含補助的營業利益率都加 5 個百分點",
-  "value": 0.6855848348357856,
+  "value": 0.6816757399252704,
   "source": "Sens!E87"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝不含補助的 FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 113525.0742092806,
+  "value": 114182.3275524738,
   "source": "Sens!D88"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝不含補助的 FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 0.2029464769285612,
+  "value": 0.2001454643004275,
   "source": "Sens!E88"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖1",
   "label": "敏感度：WACC 改為 9%",
-  "value": 88705.7212936995,
+  "value": 89588.0850819117,
   "source": "Sens!D89"
  },
  {
   "page": "LG Energy Solution",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 改為 9%",
-  "value": -0.06004699264103774,
+  "value": -0.05835923762365403,
   "source": "Sens!E89"
  },
  {
   "page": "LG Energy Solution",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 57.44309105787076,
+  "value": 58.26488062951412,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
@@ -1893,7 +1893,7 @@
   "page": "LG Energy Solution",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.1933405590310662,
+  "value": 0.1959636529612344,
   "source": "Recon!C14"
  },
  {
@@ -1914,7 +1914,7 @@
   "page": "LG Energy Solution",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 0.06562769411135691,
+  "value": 0.06673745268375175,
   "source": "Recon!C15"
  },
  {
@@ -1956,7 +1956,7 @@
   "page": "LG Energy Solution",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 0.7755638901082611,
+  "value": 0.7832666095204734,
   "source": "Recon!C17"
  },
  {
@@ -1977,7 +1977,7 @@
   "page": "LG Energy Solution",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 2.871416836879562,
+  "value": 2.86600171009494,
   "source": "Recon!C18"
  },
  {
@@ -1998,7 +1998,7 @@
   "page": "LG Energy Solution",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 1.589586769275964,
+  "value": 1.590749852685304,
   "source": "Recon!C19"
  },
  {
@@ -2642,7 +2642,7 @@
   "page": "LG Energy Solution",
   "fig": "表8",
   "label": "同業前瞻 P/E 中位數 × 情境 B FY2027 EPS（韓元）vs 現價 對照",
-  "value": 349500.0,
+  "value": 354500.0,
   "source": "Recon!C9"
  },
  {
@@ -2656,7 +2656,7 @@
   "page": "LG Energy Solution",
   "fig": "表8",
   "label": "加權目標價 vs 賣方平均目標價（韓元） 模型",
-  "value": 94372.506496831,
+  "value": 95140.4066831444,
   "source": "Recon!B10"
  },
  {

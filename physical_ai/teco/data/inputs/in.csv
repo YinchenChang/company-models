@@ -45,7 +45,7 @@ g_adj,0.0,pt,Assumed,-0.01,,Sens 低：−1pt；高＝上限（與基準同，�
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.02,負債成本與 β 都低，WACC 與永續成長率差距小；高案 +2pt 檢驗結論對折現率的依賴,,WACC 調整（基準 0；Sens 用 −1pt／+2pt）,,
 t_tgt,"=(tp_date-DATE(2026,6,30))/365",年,Derived,,,2026-06-30 → 2027-11-20,,評價日到目標時點（年）,期間股利：FY2025 股利已列應付股利；FY2026 股利（2027 年年中發放）在 DCF 頁扣除,
-w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E × FY2027 EPS）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E × 目標時點起 12 個月 EPS）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺東元對同業的歷史前瞻 P/E 比值）,,相對倍數調整係數,第 10 節第 18 條：列為承重輸入,
 cons_tp,95.86,元,Interested-party,,,stockanalysis.com TECO statistics（頁面 2026-10-18；報價日 2026-10-16，收盤 69.70 元）https://stockanalysis.com/quote/tpe/1504/statistics/：95.86 元、共識 Buy（7 位分析師；當時股價 69.70）,,分析師平均目標價（7 位；資料商 2026-10-18 頁面，第 3 季財報前）,只作歷史對照（不進目標價）；財報前,source
 cons_eps,=(2.98+3.67)/2,元,Interested-party,,,優分析「法人估東元 2027 年 EPS 2.98 到 3.67 元」（2026-11-13；6 家法人近三個月 8 份報告的區間，未具名）https://uanalyze.com.tw/articles/2222459325：2027 年 EPS 2.98–3.67 元、營收 763.93–811.07 億元、營業利益率 9.8%–12.1%；2026 年 EPS 2.82–3.27 元,,法人 FY2027 EPS 預估區間中點（區間 2.98–3.67 元；6 家法人）,只作對照（不進目標價）,source

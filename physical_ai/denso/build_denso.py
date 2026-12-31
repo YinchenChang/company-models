@@ -168,7 +168,7 @@ inp("pens_v", "退職給付淨負債（負債 207.8 − 資產 88.8；2026-09-30
     HANKI + "：退職給付に係る負債 207,845、退職給付に係る資産 88,815 百萬日圓", "2026-03-31 為 208.6 − 86.4 ＝ 122.2（" + YUHO + "）")
 inp("pens_k", "退職給付淨負債計入比例（稅後）", "x", 0.0, 0.7, 1.0, "Assumed", "基準 0.7＝扣稅盾約三成", "低案 0＝不計")
 inp("mi_v", "非支配持分（2026-09-30，帳面值）", "¥B", None, 181.482, None, "Verified", HANKI + "：181,482 百萬日圓", "第五批補充第 4 節：以帳面值扣除")
-inp("stub_frac", "Stub 期（2026-09-30 → FY2026 年底 2027-03-31）年數", "年", None, "=(DATE(2027,3,31)-DATE(2026,9,30))/365", None, "Derived", "", "只用於折現年數")
+inp("stub_frac", "Stub 期（2026-09-30 → FY2026 年底 2027-03-31）年數", "年", None, "=(DATE(2027,3,31)-DATE(2026,9,30))/365", None, "Derived", "由資產負債表日 2026-09-30 到 FY2026 年底 2027-03-31 的日數 ÷ 365", "只用於折現年數")
 inp("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.02817, None, "Verified", JGB10, "")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
 inp("crp", "日本國家風險溢酬", "%", None, 0.0091, None, "Verified", "Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與本專案日本個股同值）", "")
@@ -1046,6 +1046,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/denso`、`python3 tools/company_html/check_company_html.py physical_ai/denso`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`python3 tools/model_governance/excel_names.py --check <xlsx>`。
 
 ## 版本紀錄
+- v0.3 r1（2026-12-31）：補上 Stub 期年數的出處說明，數值與目標價不變。
 - v0.3（2026-12-26）：上游智慧車線模型（線 1b）升 v0.3，下修線控轉向、線控煞車滲透率並改算增量價值，中國智能內容市場 2030 年基準由 116.9 億改為 81.3 億美元，本模型的 ADAS 年增率隨之下修；同業每股盈餘改讀耐世特、伯特利 v0.3。同一收盤價下目標價 2,672 → 2,666 日圓、上檔 +28.3% → +28.0%，評等不變（買進）。買進仍只靠 DCF 一種方法，同業比較法低於現價。
 - v0.2（2026-12-25）：修正紀錄——(1) β 由只用電裝自身，改為自身與同業倍數同一組五家的中位數；(2) 同業倍數改乘目標時點之後 12 個月的盈餘（原為 FY2027）；(3) 刪去已於 2026 年 4 月取下的羅姆收購提案風險；(4) 同業倍數清單改讀現行收盤，拓普每股盈餘改用其 v0.2 模型的 1.71 元；(5) 敏感度的終值替代法改以現行收盤計上檔（原誤用 11 月 20 日收盤），並新增四案：只用同業 β、只用自身 β、利益率 7.5% 加 β 1.12、終值維持現價隱含倍數。11 月 20 日收盤 1,900 日圓時，舊版目標價 2,732、買進。
 - v0.2（補修，12 月 25 日）：同業每股盈餘改讀摩比斯、舍弗勒、伯特利 v0.2（41,131→42,629 韓元、0.56→0.383 歐元、1.22→1.33 元；耐世特、Mobileye 數值不變）。五家中位數由耐世特的 11.0 倍移到舍弗勒的 14.2 倍，加權目標價由 2,649 日圓上升，評等同為買進；舍弗勒的倍數是重組期低基期撐高的，另加「同業擴到九家」一案（中位數回到約 11 倍）。
