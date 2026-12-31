@@ -341,7 +341,7 @@
   "model": "amd/dist/20261225_AMD模型_v0.5.xlsx",
   "v2": true,
   "tp": {
-   "value": 382.100119903238,
+   "value": 382.100119903237,
    "cell": "Val!B40",
    "file": "amd/dist/20261225_AMD模型_v0.5.xlsx"
   },
@@ -418,7 +418,7 @@
     "file": "amd/dist/20261225_AMD模型_v0.5.xlsx"
    },
    "tp_cur": {
-    "value": 382.100119903238,
+    "value": 382.100119903237,
     "cell": "Coord!B11",
     "file": "amd/dist/20261225_AMD模型_v0.5.xlsx"
    },
@@ -510,7 +510,7 @@
   "model": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx",
   "v2": true,
   "tp": {
-   "value": 2846.55859911904,
+   "value": 2929.25295361676,
    "cell": "Val!B39",
    "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
   },
@@ -520,7 +520,7 @@
    "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
   },
   "tp_comp": {
-   "value": 4225.52045653046,
+   "value": 4453.06564922597,
    "cell": "Val!B40",
    "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
   },
@@ -530,17 +530,17 @@
    "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
   },
   "up": {
-   "value": -0.190168250606246,
+   "value": -0.166642118458959,
    "cell": "Val!B42",
    "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
   },
   "up_comp": {
-   "value": 0.202139532441098,
+   "value": 0.266875006892168,
    "cell": "Val!B43",
    "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
   },
   "tp_comp_adj": {
-   "value": 3071.27285292519,
+   "value": 3236.66156192061,
    "cell": "Val!B155",
    "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
   },
@@ -582,12 +582,12 @@
     "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
    },
    "tp_cur": {
-    "value": 2846.55859911904,
+    "value": 2929.25295361676,
     "cell": "Coord!B11",
     "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
    },
    "tp_alt": {
-    "value": 2665.03805270986,
+    "value": 2741.0706073615,
     "cell": "Coord!C11",
     "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
    },
@@ -1289,7 +1289,7 @@
   "model": "guc/dist/20261224_創意個股模型_v0.4.xlsx",
   "v2": true,
   "tp": {
-   "value": 4708.73065250347,
+   "value": 4820.02193891254,
    "cell": "Val!B39",
    "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
   },
@@ -1299,7 +1299,7 @@
    "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
   },
   "tp_comp": {
-   "value": 4512.748581669,
+   "value": 4653.28093528165,
    "cell": "Val!B40",
    "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
   },
@@ -1309,17 +1309,17 @@
    "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
   },
   "up": {
-   "value": -0.269397881690695,
+   "value": -0.252130032752127,
    "cell": "Val!B42",
    "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
   },
   "up_comp": {
-   "value": -0.299806271269356,
+   "value": -0.278001406472979,
    "cell": "Val!B43",
    "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
   },
   "tp_comp_adj": {
-   "value": 7147.52983186988,
+   "value": 7370.11240468802,
    "cell": "Val!B154",
    "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
   },
@@ -1361,12 +1361,12 @@
     "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
    },
    "tp_cur": {
-    "value": 4708.73065250347,
+    "value": 4820.02193891254,
     "cell": "Coord!B11",
     "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
    },
    "tp_alt": {
-    "value": 4474.86535711078,
+    "value": 4588.79784851811,
     "cell": "Coord!C11",
     "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
    },
@@ -5071,7 +5071,7 @@
   "model": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx",
   "v2": true,
   "tp": {
-   "value": 303.158047730101,
+   "value": 299.387560982696,
    "cell": "Val!B39",
    "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
   },
@@ -5081,7 +5081,7 @@
    "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
   },
   "tp_comp": {
-   "value": 423.491316891089,
+   "value": 414.992669837374,
    "cell": "Val!B40",
    "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
   },
@@ -5091,17 +5091,17 @@
    "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
   },
   "up": {
-   "value": -0.45961132311925,
+   "value": -0.466332333364179,
    "cell": "Val!B42",
    "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
   },
   "up_comp": {
-   "value": -0.245113517128184,
+   "value": -0.260262620610742,
    "cell": "Val!B43",
    "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
   },
   "tp_comp_adj": {
-   "value": 375.770022660514,
+   "value": 368.229049165703,
    "cell": "Val!B154",
    "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
   },
@@ -5143,12 +5143,12 @@
     "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
    },
    "tp_cur": {
-    "value": 303.158047730101,
+    "value": 299.387560982696,
     "cell": "Coord!B11",
     "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
    },
    "tp_alt": {
-    "value": 270.88909502676,
+    "value": 267.804711822348,
     "cell": "Coord!C11",
     "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
    },
@@ -6295,17 +6295,17 @@
   "model": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx",
   "v2": true,
   "tp": {
-   "value": 97.0568947887113,
+   "value": 98.4939040745725,
    "cell": "Val!B39",
    "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
   },
   "tp_dcf": {
-   "value": 80.4119753695465,
+   "value": 80.4119753695464,
    "cell": "Val!B24",
    "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
   },
   "tp_comp": {
-   "value": 103.636987413176,
+   "value": 106.256599321903,
    "cell": "Val!B40",
    "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
   },
@@ -6315,17 +6315,17 @@
    "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
   },
   "up": {
-   "value": 0.458186564078793,
+   "value": 0.479776247507888,
    "cell": "Val!B42",
    "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
   },
   "up_comp": {
-   "value": 0.557046131719778,
+   "value": 0.596403282973404,
    "cell": "Val!B43",
    "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
   },
   "tp_comp_adj": {
-   "value": 113.701814207876,
+   "value": 116.575832779599,
    "cell": "Val!B138",
    "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
   },
@@ -6367,12 +6367,12 @@
     "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
    },
    "tp_cur": {
-    "value": 97.0568947887113,
+    "value": 98.4939040745725,
     "cell": "Coord!B11",
     "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
    },
    "tp_alt": {
-    "value": 90.9754777328509,
+    "value": 92.0084070361312,
     "cell": "Coord!C11",
     "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
    },
@@ -6451,7 +6451,7 @@
     ],
     [
      "FY2030（收斂）",
-     15.7813214566325,
+     15.7813214566324,
      "PL!H25"
     ],
     [
@@ -8735,17 +8735,17 @@
   "model": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx",
   "v2": true,
   "tp": {
-   "value": 11030.1706044193,
+   "value": 11026.811289798,
    "cell": "Val!B40",
    "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
   },
   "tp_dcf": {
-   "value": 9474.70028885043,
+   "value": 9474.70028885042,
    "cell": "Val!B24",
    "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
   },
   "tp_comp": {
-   "value": 22917.7819560811,
+   "value": 22905.5476899836,
    "cell": "Val!B41",
    "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
   },
@@ -8755,17 +8755,17 @@
    "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
   },
   "up": {
-   "value": -0.192815908933827,
+   "value": -0.193061742422392,
    "cell": "Val!B43",
    "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
   },
   "up_comp": {
-   "value": 0.677115401103633,
+   "value": 0.676220101718524,
    "cell": "Val!B44",
    "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
   },
   "tp_comp_adj": {
-   "value": 12585.6409199881,
+   "value": 12578.9222907456,
    "cell": "Val!B136",
    "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
   },
@@ -8812,12 +8812,12 @@
     "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
    },
    "tp_cur": {
-    "value": 11030.1706044193,
+    "value": 11026.811289798,
     "cell": "Coord!B11",
     "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
    },
    "tp_alt": {
-    "value": 10837.155109058,
+    "value": 10839.1504973309,
     "cell": "Coord!C11",
     "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
    },
@@ -11067,7 +11067,7 @@
   "model": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx",
   "v2": true,
   "tp": {
-   "value": 267.266111746185,
+   "value": 266.333046407096,
    "cell": "Val!B39",
    "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
   },
@@ -11077,7 +11077,7 @@
    "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
   },
   "tp_comp": {
-   "value": 374.232127700303,
+   "value": 372.563391914651,
    "cell": "Val!B40",
    "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
   },
@@ -11087,17 +11087,17 @@
    "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
   },
   "up": {
-   "value": -0.473885606798848,
+   "value": -0.47572234959233,
    "cell": "Val!B42",
    "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
   },
   "up_comp": {
-   "value": -0.263322583267121,
+   "value": -0.266607496231002,
    "cell": "Val!B43",
    "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
   },
   "tp_comp_adj": {
-   "value": 418.500076684404,
+   "value": 416.633946006226,
    "cell": "Val!B152",
    "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
   },
@@ -11139,12 +11139,12 @@
     "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
    },
    "tp_cur": {
-    "value": 267.266111746185,
+    "value": 266.333046407096,
     "cell": "Coord!B11",
     "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
    },
    "tp_alt": {
-    "value": 249.516117872234,
+    "value": 248.818882819735,
     "cell": "Coord!C11",
     "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
    },
@@ -11825,7 +11825,7 @@
   "model": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx",
   "v2": true,
   "tp": {
-   "value": 1694.28275700418,
+   "value": 1700.35899486698,
    "cell": "Val!B39",
    "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
   },
@@ -11835,7 +11835,7 @@
    "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
   },
   "tp_comp": {
-   "value": 2180.8946915655,
+   "value": 2193.0471672911,
    "cell": "Val!B40",
    "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
   },
@@ -11845,17 +11845,17 @@
    "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
   },
   "up": {
-   "value": -0.426638660912291,
+   "value": -0.424582404444338,
    "cell": "Val!B42",
    "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
   },
   "up_comp": {
-   "value": -0.261964571382234,
+   "value": -0.257852058446328,
    "cell": "Val!B43",
    "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
   },
   "tp_comp_adj": {
-   "value": 2180.8946915655,
+   "value": 2193.0471672911,
    "cell": "Val!B151",
    "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
   },
@@ -11897,12 +11897,12 @@
     "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
    },
    "tp_cur": {
-    "value": 1694.28275700418,
+    "value": 1700.35899486698,
     "cell": "Coord!B11",
     "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
    },
    "tp_alt": {
-    "value": 1616.34852380974,
+    "value": 1623.89392022445,
     "cell": "Coord!C11",
     "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
    },
@@ -12243,7 +12243,7 @@
   "model": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx",
   "v2": true,
   "tp": {
-   "value": 30.4302967225563,
+   "value": 30.6647272719799,
    "cell": "Val!B39",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
@@ -12253,7 +12253,7 @@
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "tp_comp": {
-   "value": 45.6934609722351,
+   "value": 46.1623220710824,
    "cell": "Val!B40",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
@@ -12263,17 +12263,17 @@
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "up": {
-   "value": -0.241518008947201,
+   "value": -0.235674774768067,
    "cell": "Val!B42",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "up_comp": {
-   "value": 0.138919793398677,
+   "value": 0.150606261756945,
    "cell": "Val!B43",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "tp_comp_adj": {
-   "value": 45.6934609722351,
+   "value": 46.1623220710824,
    "cell": "Val!B155",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
@@ -12315,12 +12315,12 @@
     "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
    },
    "tp_cur": {
-    "value": 30.4302967225563,
+    "value": 30.6647272719799,
     "cell": "Coord!B11",
     "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
    },
    "tp_alt": {
-    "value": 29.7813059823834,
+    "value": 30.0227002814746,
     "cell": "Coord!C11",
     "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
    },
@@ -13169,7 +13169,7 @@
   "model": "kaori/dist/20261224_高力個股模型_v0.2.xlsx",
   "v2": true,
   "tp": {
-   "value": 589.561740177379,
+   "value": 596.56189851667,
    "cell": "Val!B55",
    "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
   },
@@ -13179,7 +13179,7 @@
    "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
   },
   "tp_comp": {
-   "value": 905.728503255541,
+   "value": 919.728819934123,
    "cell": "Val!B54",
    "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
   },
@@ -13189,17 +13189,17 @@
    "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
   },
   "up": {
-   "value": -0.514763999854009,
+   "value": -0.509002552661177,
    "cell": "Val!B58",
    "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
   },
   "up_comp": {
-   "value": -0.254544441764987,
+   "value": -0.243021547379323,
    "cell": "Val!B59",
    "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
   },
   "tp_comp_adj": {
-   "value": 905.728503255541,
+   "value": 919.728819934123,
    "cell": "Val!B85",
    "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
   },
@@ -13356,12 +13356,12 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 368.28041071019,
+   "value": 368.60088265002,
    "cell": "Val!B37",
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx"
   },
   "tp_dcf": {
-   "value": 334.269517254868,
+   "value": 334.910461134527,
    "cell": "Val!B15",
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx"
   },
@@ -13376,7 +13376,7 @@
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx"
   },
   "up": {
-   "value": -0.210765688524059,
+   "value": -0.210078908984819,
    "cell": "Val!B41",
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx"
   },
@@ -13396,12 +13396,12 @@
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx"
   },
   "dcf_A": {
-   "value": 381.078145039771,
+   "value": 381.71908891943,
    "cell": "Val!B14",
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx"
   },
   "dcf_C": {
-   "value": 285.648122462074,
+   "value": 286.289066341734,
    "cell": "Val!D14",
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx"
   },
