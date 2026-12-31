@@ -22,13 +22,13 @@ asof: 2026-12-26
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| 產品（車用與機器人光達、策略成長業務；公司未拆分營收） | 乘用車 ADAS 光達、機器人光達、致動模組等 | 98.5%（29.8 億元人民幣） | FY2025 | [本專案：20261225_禾賽個股模型_v0.2.xlsx Hist!D3、D5] |
-| 服務 | 服務收入 | 1.5%（0.4 億元人民幣） | FY2025 | [本專案：20261225_禾賽個股模型_v0.2.xlsx Hist!D4、D5] |
+| 產品（車用與機器人光達、策略成長業務；公司未拆分營收） | 乘用車 ADAS 光達、機器人光達、致動模組等 | 98.5%（29.8 億元人民幣） | FY2025 | [本專案：20261231_禾賽個股模型_v0.3.xlsx Hist!D3、D5] |
+| 服務 | 服務收入 | 1.5%（0.4 億元人民幣） | FY2025 | [本專案：20261231_禾賽個股模型_v0.3.xlsx Hist!D4、D5] |
 
 - 出貨：2025 年 162.0 萬顆 [本專案：20261226_共用零組件單位經濟_v0.3.xlsx 份額!C23；Verified 財報經 laserfair]；2026Q2 62.8 萬顆（ADAS 48.6 萬、機器人 14.2 萬）[本專案：同檔 追蹤指標!D8；Verified 經長橋海豚研究]。
 - 單價：2026Q2 綜合 ASP 1,297 人民幣，年減 35%，約 183 美元 [本專案：同檔 輸入!M149、追蹤指標!D8]。
 - 公司 2026 指引出貨 300–350 萬顆、產能 >400 萬顆 [本專案：同檔 追蹤指標!D9；Interested-party 公司指引]。
-- 本專案已建禾賽個股模型：價值取決於光達出貨量（線模型需求 × 禾賽涵蓋率）與單顆售價降幅，機器人（策略成長業務）是第二成長曲線但目前營收占比很小 [本專案：20261225_禾賽個股模型_v0.2.xlsx Hist!D5][本專案：physical_ai/hesai/README.md「命題」]。
+- 本專案已建禾賽個股模型：價值取決於光達出貨量（線模型需求 × 禾賽涵蓋率）與單顆售價降幅，機器人（策略成長業務）是第二成長曲線但目前營收占比很小 [本專案：20261231_禾賽個股模型_v0.3.xlsx Hist!D5][本專案：physical_ai/hesai/README.md「命題」]。
 
 ## 市場定位與產業位置
 - 與速騰聚創兩家 2025 出貨相比，禾賽占 64%、速騰 36%（只算兩家，不是全市場份額）[本專案：20261226_共用零組件單位經濟_v0.3.xlsx 份額!F20、F23；Verified 財報經 laserfair]。
@@ -102,6 +102,6 @@ asof: 2026-12-26
 2. [Hesai targets robotics growth as lidar shipments surge faster than revenue（Business News Today）](https://business-news-today.com/hesai-targets-robotics-growth-as-lidar-shipments-surge-faster-than-revenue/)（2026-11-11）
 3. [Hesai Group 2025 年 20-F](https://investor.hesaitech.com/static-files/b758475b-c739-4f9c-ad06-a763623b413b)（2026-03）
 4. [Simply Wall St：Hesai Group ownership](https://simplywall.st/stocks/us/automobiles/nasdaq-hsai/hesai-group/ownership)（頁面 2025-10-08）
-5. 本專案：`physical_ai/lines/components/dist/20261226_共用零組件單位經濟_v0.3.xlsx`、`physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx`、`physical_ai/hesai/`（個股模型 v0.2）、`physical_ai/map/data/positions.csv`、`segments.csv`
+5. 本專案：`physical_ai/lines/components/dist/20261226_共用零組件單位經濟_v0.3.xlsx`、`physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx`、`physical_ai/hesai/`（個股模型 v0.3）、`physical_ai/map/data/positions.csv`、`segments.csv`
 6. [Hesai inclusion in Hang Seng TECH Index（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1861737/000110465926130777/tm2630456d1_ex99-1.htm)（2026-11-23）
 7. [Hesai share repurchase program（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1861737/000110465926129356/tm2630150d1_ex99-1.htm)（2026-11-18）

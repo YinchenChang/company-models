@@ -42,7 +42,7 @@ B = PR["B"]
 ALL = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VT = dict(dcfr="DCF 情境價值推到", ev="EV（FY2027 營收 × 同業", nct="目標時點淨現金", cu="Comparable（未調整）", ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價",
+VT = dict(dcfr="DCF 情境價值推到", ev="EV（FY2028 營收 × 同業", nct="目標時點淨現金", cu="Comparable（未調整）", ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價",
           tp="加權目標價（港元）", dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權", px="現價（In 頁 px，港元）", up="上檔空間",
           rt="估值評等（只看上檔空間）", gate="收支關卡：", rec="投資建議", cov="收支缺口 ÷", liq="期間流動性：", dist="距最近級距邊界", bnd="翻轉目標價",
           a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻", a3="上檔三段歸因：相對倍數調整貢獻", pd2="期間：持有",
@@ -128,7 +128,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
                {"label": f"@Val!A{VR['tp']}", "value": vv("tp"), "series": 0}, {"label": il("cons_tp"), "value": iv("cons_tp"), "series": 1}],
      "ref": {"label": il("px"), "value": iv("px")}},
     {"type": "note", "parts": ["@Val!A1"]},
-    {"type": "note", "parts": ["賣方共識目標價為資料商彙整（有利害關係方，更新於中期業績後、股價大跌前，多未更新），只作對照。Comparable 不是本益比法：公司虧損，改用 FY2027 營收乘以同業企業價值對營收倍數，再加目標時點淨現金。"]},
+    {"type": "note", "parts": ["賣方共識目標價為資料商彙整（有利害關係方，更新於中期業績後、股價大跌前，多未更新），只作對照。Comparable 不是本益比法：公司虧損，改用 FY2028 營收（目標時點之後的一年）乘以同業企業價值對營收倍數，再加目標時點淨現金。"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n2"), ("cmp", "n2"), ("tp", "n2"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("cov", "n2"), ("liq", "n0"), ("dist", "n1"), ("bnd", ""))]
              + [[il("cons_tp"), iv("cons_tp", "n2")]]},

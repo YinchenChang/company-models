@@ -13,8 +13,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.3"
-DATE = "20261230"
+VER = "v0.4"
+DATE = "20261231"
 NAME = f"{DATE}_寧德時代個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -547,7 +547,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         for i, (l, f) in enumerate(items):
             D.cell(t + i, 1, l)
             if f is not None: D.cell(t + i, 2, f)
-        DR[s] = dict(v12=t + 11, ps=t + 10, ev=t + 4, tvs=t + 12, alt=t + 15, chk=b + 6, self=t + 16, ebit_end=f"G{b}")
+        DR[s] = dict(v12=t + 11, ps=t + 10, ev=t + 4, tvs=t + 12, alt=t + 15, chk=b + 6, stub=t + 7, self=t + 16, ebit_end=f"G{b}")
         dn(f"dcf_{s}", f"DCF!$B${t+11}")
         rr = t + len(items) + 2
     for s in SC:
@@ -568,9 +568,9 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
     EB = lambda s_: f"PL!H{PR[s_]['ebitda']}"
-    CMP = lambda s_, m: f"=MAX(0,{m}*{EB(s_)}+dcf_nc+bridge_x)/sh_v*1000"
+    CMP = lambda s, m: f"=MAX(0,{m}*{EB(s)}+dcf_nc+bridge_x+DCF!B{DR[s]['stub']}+(PL!G{PR[s]['fcff']}+(1-tax_w)*PL!G{PR[s]['nonop']}-PL!G{PR[s]['div']}))/sh_v*1000"
     r_cu = vrow("Comparable（未調整）：（同業 EV/EBITDA 中位數 × 情境 FY2028 EBITDA ＋ 淨現金 ＋ 長期投資 − 非控制權益 − 客戶預收款）÷ 股數", [CMP(s, "ev_med") for s in SC],
-                "取用年度 FY2028（目標價時點是評價日 12 個月後，再往後 12 個月；同業倍數是現在的前瞻倍數）；淨現金沿用評價日，未加 FY2027 自由現金流；EBITDA＝營業利益（核心）＋折舊攤銷，不含投資收益")
+                "取用年度 FY2028（目標價時點是評價日 12 個月後，再往後 12 個月；同業倍數是現在的前瞻倍數）；淨現金推到 FY2027 年底：評價日淨現金＋第四季與 FY2027 自由現金流＋稅後業外 − 股利；EBITDA＝營業利益（核心）＋折舊攤銷，不含投資收益")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [CMP(s, "ev_med*rel_k") for s in SC], "rel_k 基準＝1.00（不調整），與上列相同")
     r_cl = vrow("Comparable（對照：改用 LG Energy Solution 的 EV/EBITDA）", [CMP(s, "evm_lges") for s in SC], "不進加權；同業上緣讀法")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ Comparable 權重 × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
@@ -1093,7 +1093,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt, sel
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- {VER}（2026-12-30）：依外部稽核修正資產負債項目，營運假設未改。補計非受限定期存款與存單 18.6、其他權益工具投資 13.1；補扣融資性長期應付款 1.5；客戶預收款改用第三季底 4.17（原為 2025 年底 4.48）；人民幣兌美元接上每週換價（原停在 11-20）；上半年分部營收與公司半年報核對；三條線模型引用換到最新版（用到的數值相同）。現價 {f2(inv('px'))}；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}；同一收盤下前版為 395.89、+91.8%、強力買進。
+- v0.4（2026-12-31）：同業法的淨現金推到目標時點，和所乘營收（或 EBITDA）同一時點（標準規格 v1.1.5）：加第四季與 FY2027 的模型自由現金流與稅後業外、扣股利；原本停在評價日。營運假設與現金流折現未改。
+- v0.3（2026-12-30）：依外部稽核修正資產負債項目，營運假設未改。補計非受限定期存款與存單 18.6、其他權益工具投資 13.1；補扣融資性長期應付款 1.5；客戶預收款改用第三季底 4.17（原為 2025 年底 4.48）；人民幣兌美元接上每週換價（原停在 11-20）；上半年分部營收與公司半年報核對；三條線模型引用換到最新版（用到的數值相同）。現價 206.71；加權目標價 413.63、上檔 +100.1%、估值評等 強力買進；同一收盤下前版為 395.89、+91.8%、強力買進。
 - v0.2（2026-12-24）：納入電池消費稅與出口退稅取消（v0.1 漏列）；第四季毛利率改用第三季實績 20.7%（原 22.5%）；動力電池毛利率 FY2027 20.5% → 19%、FY2029 起 20% → 19%；營業費用率 8.0% → 7.5%（2026 前三季 7.4%，消費稅另列）；同業比較法改乘 FY2028 EBITDA（與 DCF 同一時點）。加權目標價 395.89、上檔 +91.8%、估值評等 強力買進。
 - v0.1（2026-12-07）：初版（以 12 月 23 日收盤 209.72 計：加權目標價 444.97、上檔 +112.2%、強力買進）。
 """

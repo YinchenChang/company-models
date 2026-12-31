@@ -58,7 +58,7 @@ cons_rev26,=1060/fx,US$M,Interested-party,,,Yahoo Finance 分析頁（2026-11 �
 fix_sh,0.5,x,Interested-party,0.35,0.65,MarketBeat 彙整 Q3 法說重點（2026-11-20；網頁讀取 2026-12-24）https://www.marketbeat.com/instant-alerts/transcript-weride-q3-earnings-call-highlights-2026-11-20/：文遠廣州車隊總成本中，車輛折舊略低於一半,,每英里營運成本中屬每車固定成本的比例（隨稼動率攤薄）,區間為 Assumed,source
 rd_el,0.5,x,Assumed,0.25,1.0,公司未揭露長期研發計畫（未找到）；基準為營收增速的一半,,研發費用增速 ÷ 營收增速（FY2031–FY2035，三情境同）,v0.1 沿用固定年增（樂觀 0%），使樂觀情境 FY2035 研發只占營收約 7%、營業利益率 52%,
 ref_burn27,=-1000/fx,US$M,Interested-party,,,MarketBeat 彙整 Q3 法說重點（2026-11-20；網頁讀取 2026-12-24）https://www.marketbeat.com/instant-alerts/transcript-weride-q3-earnings-call-highlights-2026-11-20/,,對照：公司說 2027 年現金消耗（約人民幣 10 億；不進模型）,公司另稱 2028 年首次單季、2029 年全年自由現金流為正；模型基準情境較保守,source
-sh_b,=sh26,百萬股,Derived,,,＝sh_v 扣除淨稀釋前的加權股數,,基本股數（同業比較的 EV 部分用；與同業市值同為基本股數口徑）,同業市值用基本股數，倍數乘出的 EV 也除以基本股數；淨現金仍除以稀釋股數,
+sh_b,=sh26,百萬股,Derived,,,＝sh_v 扣除淨稀釋前的加權股數,,基本股數（只作現行倍數對照）,目標價的每股值一律除以稀釋股數 sh_v（標準規格 v1.1.5）,
 lease_op,23.1,US$M,Verified,,,公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（IFRS，人民幣；2026-11-20）https://www.sec.gov/Archives/edgar/data/0001867729/000110465926130438/tm2630019d1_ex99-1.htm：租賃負債人民幣 154.8 百萬（US$23.1M）,,其中租賃負債（DCF 加回：租金已在 FCFF 扣除）,IFRS 16：使用權資產折舊留在營業費用、模型的折舊加回只含資本支出，等於租金已在現金流扣除，負債再扣即重複,source
 lease_on,1,x,Assumed,0,,只影響 DCF；同業比較仍扣租賃負債（資料商 EV 同口徑）,,租賃負債是否在 DCF 加回（1＝加回；0＝不加回，租金與負債各扣一次）,,
 ppe25,=378.8/fx,US$M,Verified,,,公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（IFRS，人民幣；2026-11-20）https://www.sec.gov/Archives/edgar/data/0001867729/000110465926130438/tm2630019d1_ex99-1.htm：2025-12-31 不動產及設備人民幣 378.8 百萬,,2025 年底不動產及設備（既有設備分五年攤提，FY2026–FY2030）,FY2024、FY2025 資本支出未取得，原本等於既有設備沒有折舊；五年為 Assumed,source

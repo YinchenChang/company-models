@@ -29,7 +29,7 @@ asof: 2026-12-26
 
 ## 市場定位與產業位置
 - 實體 AI 營收曝險判斷為「高」[本專案：產業地位資料「實體 AI 營收曝險」]。
-- 本專案上銀與哈默納科個股模型都把「Tesla、Figure 等非中國整機改用其他傳動方案」列為失效條件，Figure 的設計選擇會影響上游減速機與絲杠需求 [本專案：20261225_上銀個股模型_v0.2.xlsx README!A10；20261224_哈默納科個股模型_v0.2.xlsx README!A7]。
+- 本專案上銀與哈默納科個股模型都把「Tesla、Figure 等非中國整機改用其他傳動方案」列為失效條件，Figure 的設計選擇會影響上游減速機與絲杠需求 [本專案：20261225_上銀個股模型_v0.2.xlsx README!A10；20261231_哈默納科個股模型_v0.3.xlsx README!A7]。
 - 全尺寸人形 2026 年每台 BOM 基準約 5.36 萬美元（2.5–13.6 萬）、出廠售價約 9.4 萬美元 [本專案：20261226_人形機器人單位經濟_v0.5.xlsx 下游取數!C6:E6、D10]。
 - 本專案判斷首批工廠部署的生產力、MTBF 尚無公開實測，Figure 是預期揭露來源之一 [本專案：20261226_人形機器人單位經濟_v0.5.xlsx 追蹤指標!A14:D14]。
 
@@ -81,7 +81,7 @@ asof: 2026-12-26
 
 ## 來源
 1. 本專案：`physical_ai/lines/humanoid/dist/20261226_人形機器人單位經濟_v0.5.xlsx`（輸入、敏感度、情境、下游取數、追蹤指標頁）
-2. 本專案：`physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx`（README、In 頁）；`physical_ai/harmonic_drive/dist/20261224_哈默納科個股模型_v0.2.xlsx`（README 頁）
+2. 本專案：`physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx`（README、In 頁）；`physical_ai/harmonic_drive/dist/20261231_哈默納科個股模型_v0.3.xlsx`（README 頁）
 3. 本專案：`physical_ai/map/data/positions.csv`
 4. [Repairer Driven News：BMW 導入 Figure 03](https://www.repairerdrivennews.com/2026/07/13/bmw-group-advances-physical-ai-use-in-production-with-figure-03-humanoid-robots/)（2026-07-13）
 5. [RuntimeWire：F.04 手部](https://runtimewire.com/article/figure-f04-hands-mechanical-complexity)（2026-10-03）

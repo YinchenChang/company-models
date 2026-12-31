@@ -2,7 +2,7 @@
  "folder": "physical_ai/doosan_robotics",
  "own_symbol": "454910.KS",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；12-31 補匯率",
  "items": [
   {
    "sheet": "In",
@@ -97,6 +97,75 @@
    "symbol": "4585.TW",
    "anchor": 171.0,
    "anchor_close": 171.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E55",
+   "kind": "value",
+   "symbol": "KRW=X",
+   "anchor": 1334.790039,
+   "anchor_close": 1334.790039
+  },
+  {
+   "sheet": "In",
+   "cell": "B55",
+   "kind": "date",
+   "symbol": "KRW=X",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H55",
+   "kind": "note",
+   "symbol": "KRW=X",
+   "anchor": 1334.790039,
+   "anchor_close": 1334.790039
+  },
+  {
+   "sheet": "In",
+   "cell": "E56",
+   "kind": "value",
+   "symbol": "HKD=X",
+   "anchor": 7.8426,
+   "anchor_close": 7.8426
+  },
+  {
+   "sheet": "In",
+   "cell": "B56",
+   "kind": "date",
+   "symbol": "HKD=X",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H56",
+   "kind": "note",
+   "symbol": "HKD=X",
+   "anchor": 7.8426,
+   "anchor_close": 7.8426
+  },
+  {
+   "sheet": "In",
+   "cell": "E57",
+   "kind": "value",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "B57",
+   "kind": "date",
+   "symbol": "CNY=X",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H57",
+   "kind": "note",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
   }
  ]
 }

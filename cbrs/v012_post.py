@@ -225,9 +225,9 @@ def revdcf(wb):
         RV.cell(r, 4, f"=B{r}/C{r}-1").number_format = "+0.0%;-0.0%"
         A[key] = r; r += 1
     RV.cell(r, 1, "12 個月後前瞻營收（FY2028，情境加權；US$B）"); RV.cell(r, 3, f"={frev}").number_format = "0.00"; A["frev"] = r; r += 1
-    cmp("ps1", "只看 Comparable：支持現價所需的前瞻 P/S（倍）", f"=px*sh_v/{frev}", f"=tp_comp_adj*sh_v/{frev}", "0.00")
+    cmp("ps1", "只看 Comparable：支持現價所需的前瞻 P/S（倍）", f"=px*sh_tgt/{frev}", f"=tp_comp_adj*sh_tgt/{frev}", "0.00")
     cmp("rc1", "只看 Comparable：所需的相對倍數係數（÷ 同業前瞻 P/S 中位數）", f"=B{A['ps1']}/{pmed}", f"={coef}", "0.00")
-    cmp("ps2", "加權（DCF 不變）：支持現價所需的 Comparable 前瞻 P/S（倍）", f"=(px-tp_w_dcf*{dcf_tp})/((1-tp_w_dcf)*{frev}/sh_v)", f"=tp_comp_adj*sh_v/{frev}", "0.00")
+    cmp("ps2", "加權（DCF 不變）：支持現價所需的 Comparable 前瞻 P/S（倍）", f"=(px-tp_w_dcf*{dcf_tp})/((1-tp_w_dcf)*{frev}/sh_tgt)", f"=tp_comp_adj*sh_tgt/{frev}", "0.00")
     RV.cell(r, 1, "同業前瞻 P/S 中位數（倍）"); RV.cell(r, 3, f"={pmed}").number_format = "0.00"; A["pmed"] = r; r += 1
     r += 1
     RV.cell(r, 1, "C. 摘要（HTML 用；公式帶數字）").font = BOLD; r += 1
@@ -297,7 +297,7 @@ def sens_tor(wb):
     first = r
     frame = [
         ("情境權重 全押保守情境 C／全押樂觀情境 A（基準＝A 30%、B 50%、C 20%）",
-         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*Val!$D${r_rv}/sh_v", f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*Val!$B${r_rv}/sh_v", "Val 頁：單一情境的 DCF 價值與 FY2028 營收"),
+         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*Val!$D${r_rv}/sh_tgt", f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*Val!$B${r_rv}/sh_tgt", "Val 頁：單一情境的 DCF 價值與 FY2028 營收"),
         ("DCF 在加權中的權重 100%（只看現金流折現）／0%（只看同業比較法）（基準＝50%）", f"={dcf}", f"={cadj}", "Val 頁：DCF 與 Comparable（調整後）目標價"),
     ]
     for labl, lo, hi, note in frame:

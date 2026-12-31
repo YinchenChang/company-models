@@ -12,8 +12,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1.1"
-DATE = "20261224"
+VER = "v0.1.2"
+DATE = "20261231"
 NAME = f"{DATE}_LG Energy Solution個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -476,7 +476,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                  ("未設下限的每股股權價值（評價日，韓元；可為負）", f"=B{t+8}/sh_v*1000")]
         for i, (l, f) in enumerate(items):
             D.cell(t + i, 1, l); D.cell(t + i, 2, f)
-        DR[s] = dict(v12=t + 10, ps=t + 9, ev=t + 4, tvs=t + 11, alt=t + 14, chk=b + 6, raw=t + 15, eq=t + 8)
+        DR[s] = dict(v12=t + 10, ps=t + 9, ev=t + 4, tvs=t + 11, alt=t + 14, chk=b + 6, stub=t + 6, raw=t + 15, eq=t + 8)
         dn(f"dcf_{s}", f"DCF!$B${t+10}")
         rr = t + len(items) + 2
     D.column_dimensions["A"].width = 60
@@ -492,10 +492,10 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         for j, f in enumerate(fs): V.cell(vr, 2 + j, f)
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
-    CMP = lambda s, m, y="H": f"=MAX(0,{m}*PL!{y}{PR[s]['ebitda']}+dcf_nc-nci_v)/sh_v*1000"
+    CMP = lambda s, m, y="H": f"=MAX(0,{m}*PL!{y}{PR[s]['ebitda']}+dcf_nc-nci_v+DCF!B{DR[s]['stub']}+(PL!G{PR[s]['fcff']}+(1-tax_w)*PL!G{PR[s]['nonop']}-PL!G{PR[s]['div']}))/sh_v*1000"
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁；股權價值為負時以 0 計")
     r_cu = vrow("Comparable（未調整）：（同業 EV/EBITDA 中位數 × 情境 FY2028 EBITDA − 淨負債 − 非控制權益）÷ 股數", [CMP(s, "ev_med") for s in SC],
-                "取用年度 FY2028（目標價時點 2027-12-23 往後 12 個月；北美生產補助接近高點，對看空偏保守）；同業倍數＝股價基準日企業價值 ÷ FY2027 前瞻 EBITDA，見 In 頁 I 節")
+                "淨現金推到 FY2027 年底：評價日淨現金＋第四季與 FY2027 自由現金流＋稅後業外 − 股利；取用年度 FY2028（目標價時點往後 12 個月；北美生產補助接近高點，對看空偏保守）；同業倍數＝股價基準日企業價值 ÷ FY2027 前瞻 EBITDA，見 In 頁 I 節")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [CMP(s, "ev_med*rel_k") for s in SC], "rel_k＝1.00（兩家電池模型統一不調整）")
     r_ch = vrow("Comparable（改用自身 FY2022–25 年底 EV/EBITDA 中位數；不進加權）", [CMP(s, "ev_hist", "G") for s in SC], "顯示用：市場過去四年給的倍數；年底近四季口徑，所以乘目標時點的近四季＝FY2027")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ Comparable 權重 × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
@@ -1026,6 +1026,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
+- v0.1.2（2026-12-31）：同業法的淨現金推到目標時點，和所乘營收（或 EBITDA）同一時點（標準規格 v1.1.5）：加第四季與 FY2027 的模型自由現金流與稅後業外、扣股利；原本停在評價日。營運假設與現金流折現未改。
 - v0.1.1（2026-12-24）：同業比較法改乘 FY2028 EBITDA（與 DCF 同一時點，不改任何輸入值）。論述更正：原論述把「補助歸零」寫成看空的主因；整本重算顯示補助不遞減時上檔只多約 1 個百分點，主因是同業倍數與淨負債。新增兩個敏感度案例。另修正同業倍數與相對倍數係數的低高案：原本沿用舊股價算的倍數，現在跟著同業當週收盤更新。
 - v0.1（2026-11-29；2026-11-30 發布前修正，版本號不變）：與 samsung_sdi 模型統一同業口徑（EV/EBITDA 由近四季倍數 × FY2027 EBITDA 改為同業 2026-11-20 企業價值 ÷ FY2027 前瞻 EBITDA；同業＝寧德時代、Panasonic、Samsung SDI；對方以對方模型 In 頁數字計；相對倍數係數 1.00；非控制權益以帳面值扣除、移除評價係數；新增 WACC 9% 案例）。修正前：加權目標價 109,259 韓元、上檔 −63.5%、強力放空（同業近四季中位數 7.92 倍）。現價 {f0(px)} 韓元（2026-11-20 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
 """

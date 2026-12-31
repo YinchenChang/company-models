@@ -21,8 +21,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-NAME = f"20261230_貝斯特個股模型_{VER}.xlsx"
+VER = "v0.3"
+NAME = f"20261231_貝斯特個股模型_{VER}.xlsx"
 OUT = os.path.join(HERE, "dist", NAME)
 HOMEDIR = os.path.expanduser("~")
 TMP = os.path.join(HOMEDIR, "bs_build")
@@ -108,7 +108,7 @@ LD = line_data()
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源, 來源誘因, 說明)
 IN = [
     ("sec", "1. 市場資料與日期"),
-    ("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", S_PX, "", "資料截止日 2026-11-30（財報、券商預測、同業倍數）；股價 2026-11-20；成品日 2026-12-30"),
+    ("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", S_PX, "", "資料截止日 2026-11-30（財報、券商預測、同業倍數）；股價 2026-11-20；成品日 2026-12-31"),
     ("px", "現價（2026-11-20 收盤）", "元", None, close("300580.SZ"), None, "Verified", S_PX, "", "一律用 11-20 收盤，與地圖上其他模型同一日；11-09 收盤 17.75，期間跌 21%"),
     ("val_date", "評價日", "日期", None, "=DATE(2026,12,31)", None, "Assumed", "本專案慣例：評價日 2026-12-31（會計年度＝日曆年）", "", "折現期間由評價日起算"),
     ("tp_date", "目標時點（px_date 後 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "＝EDATE(px_date,12)（原則第 10 節第 26 條）", "", ""),
@@ -591,8 +591,10 @@ def make(over=None, sens=None):
     row3("ev", "企業價值 EV（百萬元）", [f"=DCF!B{DR[s]['ev']}" for s in SC], "#,##0")
     row3("tvs", "終值占 EV", [f"=DCF!B{DR[s]['tvs']}" for s in SC], "0.0%")
     row3("dcf", "DCF 情境價值推到 12 個月後", [f"=DCF!B{DR[s]['v12']}" for s in SC])
-    row3("eps27", "FY2027 EPS（模型）", [f"=PL!G{PR[s]['eps']}" for s in SC], "0.00", "分母：模型各情境 FY2027 EPS（Comparable 取用年度 FY2027，預設）")
-    row3("cmpu", "Comparable 未調整（同業 P/E × FY2027 EPS）", [f"=MAX(0,{c}{r - 1}*pe_peer)" for c in "BCD"], "#,##0.0", "同業 P/E＝In 頁 pe_peer")
+    row3("eps27", "FY2027 EPS（模型）", [f"=PL!G{PR[s]['eps']}" for s in SC], "0.00", "分母：模型各情境 FY2027 EPS（只作現價倍數對照）")
+    W27 = "MAX(0,DATE(2027,12,31)-tp_date)/365"
+    row3("epsn", "目標時點起 12 個月 EPS（FY2027、FY2028 依日數加權）", [f"={W27}*PL!G{PR[s]['eps']}+(1-{W27})*PL!H{PR[s]['eps']}" for s in SC], "0.00", "FY2027 占比＝（2027-12-31 − 目標時點）÷ 365，其餘為 FY2028")
+    row3("cmpu", "Comparable 未調整（同業 P/E × 目標時點起 12 個月 EPS）", [f"=MAX(0,{c}{r - 1}*pe_peer)" for c in "BCD"], "#,##0.0", "同業 P/E＝In 頁 pe_peer")
     row3("cmp", "Comparable（× 相對倍數係數）", [f"={c}{VR['cmpu']}*rel_k" for c in "BCD"], "#,##0.0", "rel_k＝1.00（統一口徑：缺同期歷史倍數）")
     row3("wt", "情境目標價：DCF × w ＋ Comparable ×（1 − w）", [f"=w_dcf*{c}{VR['dcf']}+(1-w_dcf)*{c}{VR['cmp']}" for c in "BCD"])
     row3("w", "情境權重", ["=tp_wA", "=tp_wB", "=tp_wC"], "0%")
@@ -753,14 +755,14 @@ def make(over=None, sens=None):
     v = lambda k: f"Val!B{VR[k]}"
     SC26 = f"Thesis!E{TB['scrsh']}"; SC30 = f"Thesis!I{TB['scrsh']}"
     lines = [
-        ('="貝斯特 Wuxi Best（300580.SZ）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-11-30（年報、半年報補讀 2026-12-30）｜成品日 2026-12-30｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
+        ('="貝斯特 Wuxi Best（300580.SZ）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-11-30（年報、半年報補讀 2026-12-30）｜成品日 2026-12-31｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
         "命題：貝斯特的營收約四分之三來自渦輪增壓器核心零部件（客戶為海外渦輪大廠），其餘為新能源汽車零部件與工裝、直線運動部件；人形機器人用行星滾柱絲杠仍在樣品階段。股價中的絲杠成分，由線 4 全球人形絲杠需求 × 本公司份額 × 單價（線 6 年降）推得，本業以年報梯次營收分別推估。",
         (f'="結論（條件式）：在 FY2026 以 1–9 月實績為錨、情境 B 傳統汽車零部件年增 "&{S("g_tb_B","0%")}&"、新能源零部件 FY2027 年增 "&{S("g_ev","0%")}&"、FY2030 毛利率 "&{S("gm_fy30_B","0.0%")}&"、線 4 基準人形絲杠需求、情境 B 2030 年份額 "&{S("sh30_B","0.0%")}&"、同業 P/E 不加溢價（相對倍數係數 "&{S("rel_k","0.00")}&"）的假設下，加權目標價約 "&{S(v("tp"),"#,##0.0")}&" 元，相對現價 "&{S("px","#,##0.00")}&" 元 "&{S(v("up"),"+0.0%;-0.0%")}&"，估值評等 "&{v("rating")}&"，投資建議 "&{v("rec")}&"。"'),
         (f'="DCF 目標價 "&{S(v("dcf_tp"),"#,##0.0")}&"、Comparable 目標價 "&{S(v("cmp_tp"),"#,##0.0")}&"（各半）；WACC "&{S("wacc","0.00%")}&"、ke "&{S("ke","0.00%")}&"、g "&{S("g_tv","0.00%")}&"；情境 B 終值占 EV "&{S(f"Val!C{VR['tvs']}","0%")}&"。"'),
         (f'="上檔空間歸因：DCF 貢獻 "&{S(v("att_d"),"+0.0%;-0.0%")}&"、未調整 Comparable 貢獻 "&{S(v("att_c"),"+0.0%;-0.0%")}&"、相對倍數調整貢獻 "&{S(v("att_r"),"+0.0%;-0.0%")}&"。本公司現價對模型 FY2027 EPS 的倍數（"&{S(v("pe_now"),"0.0")}&" 倍）是同業中位數（"&{S("pe_peer","0.0")}&" 倍）的 "&{S(v("relnow"),"0.00")}&" 倍；目標價＝現價需要相對倍數係數 "&{S(v("relreq"),"0.00")}&"。"'),
         (f'="收支關卡：情境 B FY2026–FY2030 FCFF 扣股利合計 "&{S(v("gate_b"),"#,##0.0")}&" 百萬元，"&{v("gate_t")}&"；距最近級距邊界 "&{S(v("dist"),"0.0%")}&"。"'),
         "主要失效條件（可觀察）：(1) 渦輪增壓器核心零部件年增偏離情境 B（3%）或主要客戶轉單；(2) 季度毛利率回到 33% 以上或跌破 29%；(3) 公司揭露人形絲杠定點與量產營收；(4) 同業 P/E 中位數變動（WACC 與同業倍數是目標價最敏感的兩項）。",
-        "方法：DCF（FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，WACC 折現，明確期到 FY2032，RONIC＝WACC）50%＋同業前瞻 P/E × 模型 FY2027 EPS 50%；三情境 25／50／25。",
+        "方法：DCF（FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，WACC 折現，明確期到 FY2032，RONIC＝WACC）50%＋同業前瞻 P/E × 模型目標時點起 12 個月 EPS 50%；三情境 25／50／25。",
         "限制：分梯次營收只有 FY2025（券商轉錄年報），FY2026 各分部為假設；FY2023 損益與各年現金流為資料商標準化口徑；人形絲杠客戶、單價與產能公司未揭露；不讀 Siliconomics／Tokenomics／Wattonomics。詳見 repo README.md。",
         (f'="實體 AI 比重：機器人絲杠占營收 2026 年上半年約 0.03%（公司公告）；情境 B 占 FY2026 營收 "&{S(SC26,"0.0%")}&"、FY2030 "&{S(SC30,"0.0%")}&"。評等主要由渦輪增壓器等傳統汽車零部件與新能源零部件的獲利、WACC 與同業倍數決定。"'),
     ]
@@ -969,9 +971,9 @@ def write_readme(path, meta, sens):
 
 - 成品：`dist/{NAME}`（build_id `{sens['build_id']}`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/{NAME[:-5]}.html`
 - 建置：`python3 physical_ai/bester/build_bester.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/bester/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/bester`，再跑 `tools/company_html/check_company_html.py physical_ai/bester` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
-- 日期：資料截止日 2026-11-30（三季報 2026-10-22、券商點評 2026-11-06）｜成品日 2026-12-30｜股價基準日 2026-11-20（收盤 {I['px']:,.2f} 元）｜評價日 2026-12-31｜目標時點 2027-11-20
+- 日期：資料截止日 2026-11-30（三季報 2026-10-22、券商點評 2026-11-06）｜成品日 2026-12-31｜股價基準日 2026-11-20（收盤 {I['px']:,.2f} 元）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。深圳創業板。股數 {I['sh_v']:,.2f} 百萬股（2026-09-30 股本），歷史 EPS 以同一股本回溯。
-- Comparable 取用年度：FY2027（預設）。同業前瞻 P/E 分母：恒立、拓普、三花、雙環、伯特利、兆威、北特、五洲新春、綠的諧波、中大力德用各自模型 README 的情境 B FY2027 EPS（2.89、1.84、1.17、1.77、1.22、0.78、0.47、0.19、1.07、0.46 元）；前瞻 P/E 逾 100 倍者（五洲新春、綠的諧波、中大力德）不進中位數。
+- Comparable 乘目標時點起 12 個月 EPS（FY2027、FY2028 依日數加權）。同業前瞻 P/E 分母：恒立、拓普、三花、雙環、伯特利、兆威、北特、五洲新春、綠的諧波、中大力德用各自模型 README 的情境 B FY2027 EPS（2.89、1.84、1.17、1.77、1.22、0.78、0.47、0.19、1.07、0.46 元）；前瞻 P/E 逾 100 倍者（五洲新春、綠的諧波、中大力德）不進中位數。
 - 具名儲存格掃描（`^[A-Za-z]{{1,3}}[0-9]+$` 與 `^[RrCc][0-9]`）：{nm_cnt} 個名稱，不合規 {len(nm_bad)} 個。跨頁範圍公式一律寫成 `SUM(PL!F<列>:J<列>)`（第四批補充第 7 點）。
 - 收支關卡：三情境 {gate[0]:,.1f}／{gate[1]:,.1f}／{gate[2]:,.1f}，等於 PL 頁 FY2026–FY2030 五格相加（{gate_chk[0]:,.1f}／{gate_chk[1]:,.1f}／{gate_chk[2]:,.1f}）。
 
@@ -1057,7 +1059,8 @@ def write_readme(path, meta, sens):
 
 ## 版本紀錄
 
-- {VER}（2026-12-30）：依外部稽核改值。(1) 人形絲杠需求改讀人形線 v0.5（2030 年基準 2.1 → {s30_txt(LD)} 百萬根）；(2) 現金扣受限資金 32.7、加長期定期存款 57.2 百萬元；(3) FY2024、FY2025 損益與折舊改用公司年報（FY2025 毛利率 32.6% → 33.2%）；(4) 補限制性股票 378 萬股；重出 HTML（前版 HTML 與活頁簿 build_id 不同）。現價維持 {I['px']:,.2f}（2026-11-20 收盤；觀察名單停止換價）；加權目標價 {g('tp'):,.1f}；上檔空間 {g('up'):+.1%}；{g('rating')}／{g('rec')}；收支關卡 {g('gate_b'):,.1f}（{g('gate_t')}）；WACC 9% 時 {c9['tp']:,.1f}（{c9['rating']}）。
+- v0.3（2026-12-31）：同業法改乘目標時點起 12 個月 EPS（FY2027、FY2028 依日數加權；原乘 FY2027，倍數是往後 12 個月口徑、目標時點在 12 個月後，少算約一年）。
+- v0.2（2026-12-30）：依外部稽核改值。(1) 人形絲杠需求改讀人形線 v0.5（2030 年基準 2.1 → 4.1 百萬根）；(2) 現金扣受限資金 32.7、加長期定期存款 57.2 百萬元；(3) FY2024、FY2025 損益與折舊改用公司年報（FY2025 毛利率 32.6% → 33.2%）；(4) 補限制性股票 378 萬股；重出 HTML（前版 HTML 與活頁簿 build_id 不同）。現價維持 14.00（2026-11-20 收盤；觀察名單停止換價）；加權目標價 15.3；上檔空間 +9.6%；中立／中立；收支關卡 697.9（通過）；WACC 9% 時 13.2（中立）。
 - v0.1（2026-11-29）：首版。現價 14.00（2026-11-20 收盤）；加權目標價 15.0；上檔 +7.3%；中立。
 """
     open(os.path.join(HERE, "README.md"), "w", encoding="utf-8").write(t)

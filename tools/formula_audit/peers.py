@@ -3,8 +3,10 @@
 做法：不看公式寫法。用 tools/textdb/engine.py 把「Comparable 目標價」那一格重算，逐一微調它用到的每個年度數字
 （每股盈餘、營收、EBITDA 等），看目標價跟著動多少，反推出模型實際給各年度的權重；再和日曆另外算出的權重比對：
   往後 12 個月＝目標日（股價日＋12 個月）起算一年；過去 12 個月＝到目標日為止的一年（倍數以近四季營收為分母時用）。
-兩種都差超過 1/12（一個月）列為「年度落後」提醒：多半是權重寫死、股價日往後移；差超過 1/4（三個月）就是不符。會計年度結束月在 fy_end.csv（沒列的是 12 月）。
-用哪一種口徑屬於方法，記在 reviewed.csv，換了會提醒。每股盈餘另外核對反推出的倍數＝同業中位數 × 相對倍數係數。
+用哪一種由同業倍數的分母決定，逐檔登記在 basis.csv，沒登記的一律當「往後 12 個月」。只和登記的口徑比，不可以挑比較像的那一種：
+2026-12-31 以前挑比較像的，越疆用前瞻倍數乘 FY2027（少算一年）看起來就像「過去 12 個月」，只差一個月，被當成年度落後放過。
+差超過 1/12（一個月）列為「年度落後」提醒：多半是權重寫死、股價日往後移；差超過 1/4（三個月）就是不符。會計年度結束月在 fy_end.csv（沒列的是 12 月）。
+每股盈餘另外核對反推出的倍數＝同業中位數 × 相對倍數係數。
 """
 import collections
 import csv
@@ -29,6 +31,13 @@ FLOW = ("DCF", "CF", "Recon")   # 年度格照樣停下來，但那是折現用�
 def fiscal(slug):
     with open(os.path.join(HERE, "fy_end.csv"), encoding="utf-8", newline="") as f: t = {r["模型"]: r["FY2027結束年月"] for r in csv.DictReader(f)}
     y, m = map(int, t.get(slug, "2027-12").split("-")); return datetime.date(y + m // 12, m % 12 + 1, 1) - datetime.timedelta(1)
+
+
+def basis(slug, name):
+    with open(os.path.join(HERE, "basis.csv"), encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["模型"] == slug.split("/")[-1] and re.search(r["列"], name): return r["口徑"]
+    return "往後12個月"
 
 
 def day(v):
@@ -61,6 +70,7 @@ class Probe(engine.Book):
     def year(s, k):
         t, c, r = k; h = s.H.get(t, []); y = h[r - 1].get(c - 1) if t not in CARRY and r - 1 < len(h) else None
         if t == "Val" and y and sum(z[1] >= 2027 for z in h[r - 1].values()) < 4: return None   # Val 頁多數表頭是歷史倍數表
+        if t == "Val" and y and sum(z[1] >= 2027 and j < len(s.d[t][r - 1]) and num(s.d[t][r - 1][j]) for j, z in h[r - 1].items()) < 4: return None   # 情境 A／B／C 並排的列，只是上方剛好有別張表的年度表頭
         if not y or y[0] != "Y" or y[1] < 2025: return None
         return None if CALC.search(" ".join(map(str, s.d[t][r - 1][:2]))) else y[1]
     def get(s, t, c, r):
@@ -119,7 +129,7 @@ def check(path, slug, d, n, cm):
     b = Probe(path, d); v0, g = weights(b, d, at); bad = []; pats = {}
     if abs(v0 - d["Val"][at[1] - 1][at[0] - 1]) > 1e-8 * abs(v0): bad.append(("重算", "Comparable 目標價重算", v0, d["Val"][at[1] - 1][at[0] - 1], None))
     T = datetime.date(P.year + 1, P.month, min(P.day, 28 if P.month == 2 else 31)); end = fiscal(slug)
-    back = datetime.date(T.year - 1, T.month, T.day); win = {"往後12個月": overlap(T, end), "過去12個月": overlap(back, end)}; got = 0; eps = 0
+    back = datetime.date(T.year - 1, T.month, T.day); win = {"往後12個月": overlap(T, end), "過去12個月": overlap(back, end), "本期年度": {2027: 1.0}}; got = 0; eps = 0
     for (s, r, l), w in g.items():
         tot = sum(w.values())
         if abs(tot) < 1e-12 * abs(v0): continue
@@ -127,9 +137,9 @@ def check(path, slug, d, n, cm):
         if min(w.values()) < 0 or max(w) >= 2030 or max(w) <= 2026: continue   # 成長率、折現用的遠年、評價日以前的滾動，都不是倍數乘的年度
         got += 1
         name = re.sub(r"情境 ?[ABC]｜?|（.*|\(.*|[ ｜　]", "", l)[:14]
-        dev = {k: max(abs(w.get(y, 0) - o.get(y, 0)) for y in {*w, *o}) for k, o in win.items()}; k = min(dev, key=dev.get)
+        k = basis(slug, f"{s}!{r} {name}"); dev = max(abs(w.get(y, 0) - win[k].get(y, 0)) for y in {*w, *win[k]})
         sh = lambda o: "、".join(f"FY{y} {x:.0%}" for y, x in sorted(o.items()))
-        if dev[k] > 1 / 12: bad.append(("重算" if dev[k] > 1 / 4 else "年度落後", f"同業倍數乘的年度：{name}", sh(win[k]), sh(w), None))
+        if dev > 1 / 12: bad.append(("重算" if dev > 1 / 4 else "年度落後", f"同業倍數乘的年度：{name}", f"{k}：" + sh(win[k]), sh(w), None))
         else: pats[("同業年度", slug, f"{name}｜{k}")] = f"{s}!{r}"
         if re.search("EPS|每股盈餘", l): eps += tot
     if eps:

@@ -39,7 +39,7 @@ def apply(wb, PR):
     for nm, sh, own, note in (("認股權證讀法甲：本公司與同業都不計尚未歸屬的客戶認股權證", "psh_amd_lo", "(sh_v-w_oai)", "AMD 用 3Q26 稀釋股數、本公司扣掉 OpenAI 尚未歸屬的 2,341 萬股；兩邊同一規則"),
                               ("認股權證讀法乙：AMD 的 3.2 億股全數計入", "psh_amd_hi", "sh_v", "兩邊都全額；採用值只計 AMD 模型估到期前會歸屬的部分"),
                               ("認股權證讀法丙：本公司計入、AMD 不計（不一致，前一輪的算法）", "psh_amd_lo", "sh_v", "只作紀錄")):
-        a = row(f"{nm}：加權目標價", f"=tp_w_dcf*{dcf}*sh_v/{own}+(1-tp_w_dcf)*{med(sh)}*B{r_rev}/{own}", "#,##0.00", note)
+        a = row(f"{nm}：加權目標價", f"=tp_w_dcf*{dcf}*sh_v/{own}+(1-tp_w_dcf)*{med(sh)}*B{r_rev}/({own}*sh_tgt/sh_v)", "#,##0.00", note)
         b = row(f"{nm}：上檔空間", f"=B{a}/px-1", "+0.0%;-0.0%"); row(f"{nm}：評等", "=" + REC5(f"B{b}"), "@")
     a = row("只看現金流折現：上檔空間", f"={dcf}/px-1", "+0.0%;-0.0%"); row("只看現金流折現：評等", "=" + REC5(f"B{a}"), "@")
     a = row("只看同業比較：上檔空間", f"={cadj}/px-1", "+0.0%;-0.0%"); row("只看同業比較：評等", "=" + REC5(f"B{a}"), "@", "上市未滿一年，沒有歷史倍數調整，調整前後相同")

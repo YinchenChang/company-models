@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """v0.3.0 逐項影響：由舊算法（v0.2.6 口徑、同一天股價）開始，一次加入一項改動，三個情境都重算後取加權目標價。
-第 5 項是 v0.3.1 的同業倍數一致算法，第 6 項是 v0.3.2 的 SpaceX 合約。全部假設逐項改成低、高端的檢查在 tools/input_scan.py。
+第 5 項是 v0.3.1 的同業倍數一致算法，第 6 項是 v0.3.2 的 SpaceX 合約，第 7 項是 v0.3.3 的同業法時點。全部假設逐項改成低、高端的檢查在 tools/input_scan.py。
 輸出 data/val_effects.csv（group, step, label, target, dcf, comp, upside, rating, px, px_date）；是當日快照，每週換價不重跑。
 用法：python3 tools/val_effects.py model/<檔>.xlsx"""
 from __future__ import annotations
@@ -21,7 +21,8 @@ from val_snapshots import SCN  # noqa: E402
 
 NAMES = ["VAL_TP_W", "VAL_TP_DCF", "VAL_TP_CompAdj", "VAL_Up_W", "VAL_Rating", "VAL_Px"]
 NEW = {s: SCN[s]["ov"] for s in "AC"}
-SPX = {"s1f_spacex_fee_switch": 0}
+FWD = {"val_ntm_fwd_switch": 0}
+SPX = {"s1f_spacex_fee_switch": 0, **FWD}
 OLDM = {"val_comp_method": 0, **SPX}
 IPO = {"ipo_final_switch": 0, "ipo_px": 74, "p_overallot_switch": 0}
 SUB = {"g_cons_2026": 3, "g_seats_2026": 3}
@@ -31,7 +32,8 @@ STEPS = [("改動", "0", "舊算法（v0.2.6），股價與同業倍數更新到
          ("改動", "3", "上市改用最終招股說明書（83 美元、超額配售全額行使）", {**SUB, **OLDM}, NEW),
          ("改動", "4", "2026 年訂閱改用前九月實績", OLDM, NEW),
          ("改動", "5", "同業倍數與獲利率改取自同一家公司（v0.3.1）", SPX, NEW),
-         ("改動", "6", "SpaceX 合約改依上市文件，每月 31 億美元（v0.3.2）", {}, NEW)]
+         ("改動", "6", "SpaceX 合約改依上市文件，每月 31 億美元（v0.3.2）", FWD, NEW),
+         ("改動", "7", "同業法改乘 12 個月後起算一年的營收（v0.3.3）", {}, NEW)]
 
 
 def _run(a):

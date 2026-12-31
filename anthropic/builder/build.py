@@ -36,8 +36,8 @@ from common import F_BOLD, F_CALC, F_IN, F_NOTE, e6_violations, header, lo_recal
 from oai_link import read_oai  # noqa: E402
 from tk_link import NONNV_STATUS, PENDING_NOTE, V17_NAMES, V19B_NAMES, read_nonnv, read_snapshot  # noqa: E402
 
-VERSION = "v0.3.2"
-STAGE = "v0.3.2"
+VERSION = "v0.3.3"
+STAGE = "v0.3.3"
 REGISTRY_PATH = HERE / "id_registry.json"
 # 輸入表（2026-12-19 起由 CSV 擁有；原 data/anthropic_src.yaml、anthropic_inputs.yaml 搬家而來，格式見 tools/textdb/rows_csv.py）
 SRC_CSV = ROOT / "data" / "inputs" / "src.csv"
@@ -243,6 +243,8 @@ def sheet_readme(ctx, summary):
                         "ipo_px 維持 74（初步招股說明書區間 70–78 中點），淨募資、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值與 v0.2.3 相同（淨募資 80.8）；實際 IPO 價 83 與加碼發行屬正式招股書滾入，不在本版。"
                         "同業 EV／遠期營收五家（DDOG、PLTR、CRWD、NET、SNOW）換到 11-20 收盤（倍數 × 11-20 收盤 ÷ 原報價日收盤；EV 無市值可用，以倍數 × 價格比近似，Derived；新增 SRC_ANT_622–636）。"
                         "加權目標價 82.71 → 83.84、上檔空間 ＋11.8% → −5.7%、評等中立不變（公式重算）；共識、rf、β、ERP、營運假設、情境權重不變；Sens 與 Val 情境快照已重跑；Coord 維持讀 Wattonomics v0.3.5 快照。"),
+        ("v0.3.3 更新", "同業法時點改成和其他模型一致（Andy 2026-12-31 選定）：倍數改乘目標時點（現價日＋12 個月）起算 12 個月的營收，淨現金也推到目標時點；原本乘評價日起算 12 個月的營收，比目標時點早約一年。"
+                        "新增 Inputs val_ntm_fwd_switch（1；設 0 可回到 v0.3.2）。營收、成本、現金流折現不變。詳見 docs/reports/20261231_v0.3.3.md。"),
         ("v0.3.2 更新", "SpaceX 算力合約改依 S-1/A（Andy 2026-12-28 選定）：2026-12 起每月 31 億美元、到 2029 年總額 1,205 億（原本每月 12.5 億、總額 450 億；Inputs s1f_spacex_fee_switch 0 → 1）。"
                         "供給 GW 改用這份合約自己的每 GW 年付款 31.1（新增 Inputs spacex_gw_price）換算，2027 年約 1.2 GW，與原本 1.25 GW 相近；不再把漲價讀成電力變大。設 0 可回到 v0.3.1。詳見 docs/reports/20261228_v0.3.2.md。"),
         ("v0.3.1 更新", "同業倍數改用一致算法（Andy 2026-12-24 選定）：每家同業用自己的 EV ÷ 自由現金流，取中位數後乘 Anthropic FY2030 自由現金流率，取代「營收倍數中位數 × 調整係數」（倍數與利益率可能來自不同公司）。"

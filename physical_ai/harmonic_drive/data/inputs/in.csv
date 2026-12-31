@@ -8,12 +8,12 @@ stub_frac,=(val_date-bs_date)/365,年,Derived,,,＝(評價日 − 資產負債�
 frac_0,"=(DATE(2027,3,31)-val_date)/365",年,Derived,,,＝(2027-03-31 − 評價日) ÷ 365,,FY2026 在評價日後的比例,,
 sh_v,=(96315400-1638685)/1e6,百萬股,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）：発行済 96,315,400 − 自己株式 1,638,685（2026-09-30）",,評價日股數（流通股）,,source
 cash_v,21.855,十億日圓,Verified,,,公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）,,現金及存款（2026-09-30）,,source
-invs_v,0.848,十億日圓,Verified,,,公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）,,投資有價證券（2026-09-30）,,source
+invs_v,=0.848+0.105+0.028+0.073+0.300,十億日圓,Verified,,,公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）,,投資有價證券 0.848＋流動有價證券 0.105＋關係企業股份、出資與長期貸款 0.401（2026-09-30）,,source
 debt_v,=0.704+1.890+8.179,十億日圓,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）：短期借入金 704、1年内返済予定の長期借入金 1,890、長期借入金 8,179（百萬日圓）",,借款合計（短借＋一年內長借＋長借）,,source
 lease_v,=0.851+3.684,十億日圓,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）：リース債務 流動 851、固定 3,684（百萬日圓）",,租賃負債（流動＋非流動）,,source
 int_dps,12,日圓／股,Verified,,,"公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：中間配當 12 円（前回予想 10 円），総額 1,136 百萬日圓，效力發生日 2026-12-04",,中間配當（2026-12-04 支付，在 stub 期內）,,source
 stub_div,=int_dps*sh_v/1000,十億日圓,Derived,,,＝中間配當 × 評價日股數 ÷ 1000（≈ 公司揭露総額 1.136）,,Stub 期已宣告股利,,
-dps_tgt,16,日圓／股,Interested-party,,,公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：期末配當予想 16 円（2027-06 支付）,,評價日→目標時點間支付的股利（FY2026 期末配當）,發行公司：公司預測與政策，有達標與股價誘因,source;source2
+dps_tgt,20,日圓／股,Verified,,,公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：期末配當予想 16 円（2027-06 支付）,,評價日→目標時點間支付的股利（最近一次已發放的年度股利）,,source;source2
 g_rev26,78.0,十億日圓,Interested-party,,,"公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：売上高 78,000 百萬日圓（前回 74,500；期初 68,000）",,FY2026 營收指引,發行公司：公司預測與政策，有達標與股價誘因,source;source2
 g_op26,10.2,十億日圓,Interested-party,,,"公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：営業利益 10,200（前回 8,500）",,FY2026 營業利益指引,發行公司：公司預測與政策，有達標與股價誘因,source;source2
 g_ord26,10.0,十億日圓,Interested-party,,,"公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：経常利益 10,000",,FY2026 經常利益指引,發行公司：公司預測與政策，有達標與股價誘因,source;source2
@@ -59,9 +59,9 @@ hu32_C,380.7,千台,Assumed,,,線 2b 人形機器人單位經濟 v0.4「下游�
 shr_hum_A,0.1,%,Assumed,,,線 2b 人形機器人框架 v0.1（2026-11-16）：中國整機多用國產諧波；候選 A 論點：量增利潤落在中國量產廠,,情境 A：HDS 占全球人形諧波用量份額,,source
 shr_hum_B,0.04,%,Assumed,,,同上,,情境 B：HDS 占全球人形諧波用量份額,,
 shr_hum_C,0.015,%,Assumed,,,同上,,情境 C：HDS 占全球人形諧波用量份額,,
-tp_wA,0.25,,Assumed,,,DCF 標準規格第 3 節預設 25／50／25,,情境權重 A,,
-tp_wB,0.5,,Assumed,,,同上,,情境權重 B,,
-tp_wC,0.25,,Assumed,,,同上,,情境權重 C,,
+tp_wA,0.25,x,Assumed,,,DCF 標準規格第 3 節預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,x,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,x,Assumed,,,同上,,情境權重 C,,
 inc_m,0.35,%,Assumed,0.25,0.45,FY2025→FY2026 指引：Δ營業利益 7.63 ÷ Δ營收 18.44＝41%（Derived）；景氣下行時同率反向,,增量營業利益率（相對 FY2026 指引）,,
 nonop,=g_ord26-g_op26,十億日圓,Derived,,,＝FY2026 經常利益指引 − 營業利益指引,,業外損益（每年）,,
 tax,=1-g_ni26/g_ord26,%,Derived,0.26,0.32,＝1 − 淨利指引 ÷ 經常利益指引（＝28%）；用於淨利、NOPAT 與 WACC,,有效稅率,,

@@ -65,7 +65,7 @@ VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後",
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = {s: find(D, f"情境 {s}") for s in "ABC"}
-DK = {k: t for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", nc="淨現金滾到評價日（現金 − 有息負債 − 少數股東權益 ＋ Stub FCFF）",
+DK = {k: t for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", nc="淨現金與投資滾到評價日（現金＋長期金融投資 − 有息負債 − 類債務 − 少數股東權益 ＋ Stub FCFF）",
                                  eq="股權價值", ps="每股價值（評價日，元）", v12="推到目標時點（×（1＋ke）^t − 期間股利）", tvs="終值占 EV").items()}
 def dsc(k): return [f"@DCF!B{find(D, DK[k], DB[s])}" for s in "ABC"]
 

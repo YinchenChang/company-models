@@ -819,7 +819,7 @@ def make(key, out_html, out_json):
     zero = [r for r in rr if "現價" in r[0] and not r[0].startswith(("升", "降"))]
     if zero:
         txt4 = f"<b>以模型現價 {F(px)}（{pxd}）反解：</b>" + "；".join((f"只改{r[1]}，找不到能讓目標價等於現價的值（模型 {r[2]}）" if r[3] in ("找不到解", "超出可行範圍") else f"{r[1]}要 {r[3]}（模型 {r[2]}）") for r in zero[:3]) + "。"
-        txt4 += " 最新收盤與模型現價相同，所需變動不變。" if abs(mv) < 0.005 else f" 最新收盤比模型現價 {spct(mv, 0)}，所需變動{'更大' if (mv > 0) == (rate in ('放空', '強力放空', '中立')) else '較小'}。"
+        txt4 += " 最新收盤與模型現價相同，所需變動不變。" if abs(mv) < 0.005 else f" 最新收盤比模型現價 {spct(mv, 0)}，所需變動{'更大' if abs(tp / s.px2 - 1) > abs(tp / px - 1) else '較小'}。"
     else:
         has_rev = any("反解" in str(lab(s, "Recon", j) or "") for j in s.idx.get("Recon", {}))
         txt4 = "模型的反解表見下。" if rr else ("模型的反解在 Recon 頁（版式不同，本頁未拆成表；重點見上方「為什麼」）。" if has_rev else "模型沒有反解表。")

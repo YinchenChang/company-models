@@ -8,7 +8,7 @@ M 線規格例外「AI 收支模型不加 DCF 腿」（2026-11-05）因公司掛
   明確期現值到 2032；終值＝NOPAT(2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)，以 2032 年底折現。
 - 情境 A／B／C（25／50／25）：B＝活公式；A、C＝情境快照值（tools/val_snapshots.py 以 LibreOffice 重算整本活頁簿後讀出，寫入 data/val_scenarios.yaml；
   只快照營運輸出〔營收、EBIT、資本支出、自由現金流率〕，折現率、股數、淨現金、倍數一律活公式）。Checks 比對快照 B 與活公式 B，過期立 WARN。
-- Comparable：同業 EV／NTM 營收中位數 × NTM 營收總額（0.25 × FY2026＋0.75 × FY2027）；調整後＝倍數 × MIN(1, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)。
+- Comparable：同業 EV／NTM 營收中位數 × 目標時點起算 12 個月營收總額（v0.3.3；之前為 0.25 × FY2026＋0.75 × FY2027）；調整後＝倍數 × MIN(1, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)。
 - 敏感度表（龍捲風）：tools/val_sens.py 逐案改 Inputs、LibreOffice 重算，讀加權目標價寫入 data/val_sens.yaml（建置快照；Checks 比對基準值）。
 中位數以 LARGE(範圍,(COUNT＋1)/2)（同業 5 家，奇數；pycel 不支援 MEDIAN）。數值一律引用 SRC_ANT／Inputs／既有具名範圍。
 """
@@ -277,8 +277,23 @@ def build(ctx):
     row("mult", "同業 EV／遠期營收中位數（PLTR、CRWD、NET、SNOW、DDOG）", "倍", [f"=LARGE($C${P['peer0']}:$C${P['peer1']},(COUNT($C${P['peer0']}:$C${P['peer1']})+1)/2)"], fmt="0.00", name="VAL_PeerMult",
         note="stockanalysis.com，2026-11-06 收盤（px1120 起五家皆換算到 11-20 收盤：DDOG 由 10-30、其餘四家由 11-06 倍數 × 價格比近似）；EV／遠期營收＝遠期 P/S × EV／市值（chat 端推得）")
     row("pfcf", "同業 TTM FCF 利益率中位數", "比例", [f"=LARGE($D${P['peer0']}:$D${P['peer1']},(COUNT($D${P['peer0']}:$D${P['peer1']})+1)/2)"], fmt="0.0%", name="VAL_PeerFCFm")
-    row("cmev", "市場主流 Comparable EV＝倍數 × NTM 營收總額（未調整）", "$B", s3(lambda s: f"={c('mult')}*{X[s]}{P['ntm']}"))
-    row("cmps", "市場主流 Comparable 每股＝(EV ＋ 淨現金) ÷ 股數", "$/股", s3(lambda s: f"=MAX({X[s]}{P['ncps']},({X[s]}{P['cmev']}+{c('netcash')})/{c('shares')})"), fmt="#,##0.00")
+    # v0.3.3（Andy 2026-12-31 選「改成和其他模型一致」）：目標價是 12 個月後的價格，倍數改乘目標時點起算 12 個月的營收，淨現金也推到目標時點
+    fsw = I("val_ntm_fwd_switch")
+    pxd = f"$A${P['px']}"
+    at = f"FIND(\"（\",{pxd})"
+    row("elap", "現價日已過 2026 年底的年數（負值＝還沒到；每週換價自動跟著變）", "年",
+        [f"=(DATE(VALUE(MID({pxd},{at}+1,4)),VALUE(MID({pxd},{at}+6,2)),VALUE(MID({pxd},{at}+9,2)))-DATE(2026,12,31))/{I('days_per_year')}"], fmt="0.0000", note="現價日取自本頁「現價＝mkt_px」列名括號內的日期")
+    row("w27", "目標時點起算 12 個月：FY2027 占比", "比例", [f"=MAX(0,-{c('elap')})"], fmt="0.0%")
+    row("w29", "目標時點起算 12 個月：FY2029 占比", "比例", [f"=MAX(0,{c('elap')})"], fmt="0.0%")
+    row("ntmT", "目標時點起算 12 個月營收總額＝FY2027、FY2028、FY2029 依日數加權（val_ntm_fwd_switch＝0：改回上面的評價日起算）", "$B",
+        s3(lambda s: f"={fsw}*({c('w27')}*$D${P[s + '_gross']}+(1-{c('w27')}-{c('w29')})*$E${P[s + '_gross']}+{c('w29')}*$F${P[s + '_gross']})+(1-{fsw})*{X[s]}{P['ntm']}"),
+        note="目標時點＝現價日＋12 個月；同業倍數的分母是現價日起算 12 個月營收，推到 12 個月後要乘那時起算的 12 個月")
+    nm(wb, "VAL_NTMRevT", f"Val!$D${P['ntmT']}")
+    row("ncT", "目標時點淨現金＝評價日淨現金 ＋ 2026Q4 與 2027 年 FCFF（val_ntm_fwd_switch＝0：不推）", "$B",
+        s3(lambda s: f"={c('netcash')}+{fsw}*($C${P['d' + s + '_fcff']}+$D${P['d' + s + '_fcff']})"), note="扣掉到目標時點前模型自己估的燒錢；不計利息收入")
+    nm(wb, "VAL_NetCashT", f"Val!$D${P['ncT']}")
+    row("cmev", "市場主流 Comparable EV＝倍數 × 目標時點起算 12 個月營收總額（未調整）", "$B", s3(lambda s: f"={c('mult')}*{X[s]}{P['ntmT']}"))
+    row("cmps", "市場主流 Comparable 每股＝(EV ＋ 目標時點淨現金) ÷ 股數", "$/股", s3(lambda s: f"=MAX({X[s]}{P['ncps']},({X[s]}{P['cmev']}+{X[s]}{P['ncT']})/{c('shares')})"), fmt="#,##0.00")
     row("adj", "調整係數＝MIN(上限, MAX(0, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數))（val_comp_adj_switch＝0 時 1）", "倍",
         s3(lambda s: f"=IF({I('val_comp_adj_switch')}=1,MIN({I('val_comp_cap')},MAX(0,$G${P[s + '_fcfm']}/{c('pfcf')})),1)"), fmt="0.000")
     nm(wb, "VAL_AdjFactor", f"Val!$D${P['adj']}")
@@ -288,9 +303,9 @@ def build(ctx):
         note="舊做法的倍數中位數與利益率中位數來自不同公司；本列兩者同一家")
     row("multc", "一致口徑的營收倍數＝EV ÷ 自由現金流中位數 × FY2030 自由現金流率（v0.3.1 起採用）", "倍",
         s3(lambda s: f"={c('evfcf')}*MAX(0,$G${P[s + '_fcfm']})"), fmt="0.00", name="VAL_MultConsistent", name_span=("D", "D"))
-    row("caev", "調整後 Comparable EV＝營收倍數 × NTM 營收總額（val_comp_method：0＝倍數中位數 × 調整係數；1＝一致口徑）", "$B",
-        s3(lambda s: f"=((1-{msw})*{c('mult')}*{X[s]}{P['adj']}+{msw}*{X[s]}{P['multc']})*{X[s]}{P['ntm']}"))
-    row("caps", "調整後 Comparable 每股", "$/股", s3(lambda s: f"=MAX({X[s]}{P['ncps']},({X[s]}{P['caev']}+{c('netcash')})/{c('shares')})"), fmt="#,##0.00", bold=True)
+    row("caev", "調整後 Comparable EV＝營收倍數 × 目標時點起算 12 個月營收總額（val_comp_method：0＝倍數中位數 × 調整係數；1＝一致口徑）", "$B",
+        s3(lambda s: f"=((1-{msw})*{c('mult')}*{X[s]}{P['adj']}+{msw}*{X[s]}{P['multc']})*{X[s]}{P['ntmT']}"))
+    row("caps", "調整後 Comparable 每股", "$/股", s3(lambda s: f"=MAX({X[s]}{P['ncps']},({X[s]}{P['caev']}+{X[s]}{P['ncT']})/{c('shares')})"), fmt="#,##0.00", bold=True)
     row("scen", "情境目標價＝DCF × 權重 ＋ 調整後 Comparable ×（1 − 權重）", "$/股", s3(lambda s: f"={I('val_w_dcf')}*{X[s]}{P['dcf']}+(1-{I('val_w_dcf')})*{X[s]}{P['caps']}"), fmt="#,##0.00")
     row("scenup", "情境上檔空間", "比例", s3(lambda s: f"={X[s]}{P['scen']}/{c('px')}-1"), fmt="0.0%")
 
@@ -357,7 +372,7 @@ def build(ctx):
     row("rnote", "評等說明（含距邊界揭露）", "—", [note_f], fmt="@", name="VAL_RatingNote")
     row("pricez", "對照：若股價為初步招股說明書的價格區間 70／78，上檔空間（加權目標價不變；實際發行價 83）", "比例", [f"={c('tpw')}/{c('pxlo')}-1", f"={c('tpw')}/{c('pxhi')}-1"], fmt="0.0%")
     row("meth", "方法", "—", ["DCF（FCFF；EBIT＝Funding F06 現金口徑、股權報酬只扣未來新授；稅 21% 扣自身 NOL；WACC≈ke；終值 RONIC＝WACC、g 3%）50%＋調整後 Comparable"
-                              "（v0.3.1 起：同業 EV ÷ 自由現金流中位數 × FY2030 自由現金流率 × NTM 營收；val_comp_method＝0 時為 EV／NTM 營收中位數 × MIN(1, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)）50%；情境 A／B／C 25／50／25；現價＝2026-11-20 收盤（px1120；v0.2.3 為 IPO 區間中點 74，J8）；"
+                              "（v0.3.1 起：同業 EV ÷ 自由現金流中位數 × FY2030 自由現金流率 × 目標時點起算 12 個月營收（v0.3.3）；val_comp_method＝0 時為 EV／NTM 營收中位數 × MIN(1, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)）50%；情境 A／B／C 25／50／25；現價＝2026-11-20 收盤（px1120；v0.2.3 為 IPO 區間中點 74，J8）；"
                               "判斷題 J5 DCF＋Comparable、J6 FCF 利益率調整、J7 API 任務數高／低端＋Q4 讀法、J8 區間中點"], fmt="@", name="VAL_Method")
     row("wsum", "檢查：情境權重合計 − 1", "—", [f"={I('val_w_a')}+{I('val_w_b')}+{I('val_w_c')}-1"], fmt="0.000000")
     row("tvmax", "檢查：三情境終值占 EV 最大值", "比例", [f"=MAX($C${P['tvsh']}:$E${P['tvsh']})"], fmt="0.0%")

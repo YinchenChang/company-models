@@ -49,7 +49,7 @@ VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到 12 個月後",
                                        vg="入不敷出判定用：情境 B 合計", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）", bnd="翻轉目標價：升一級／降一級",
                                        a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻", a3="上檔三段歸因：相對倍數調整貢獻",
                                        pd2="期間：持有（股價日 → 目標價時點，年）", wk="WACC／ke／g／RONIC", pe="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS",
-                                       pe1="現價 ÷ 情境 B FY2027 EPS", pe0="現價 ÷ 情境 B FY2026 EPS", pec="現價 ÷ 資料商 NTM 共識 EPS（隱含）", ncs="淨現金占市值（推算）",
+                                       pe1="現價 ÷ 情境 B FY2027 EPS", pe0="現價 ÷ 情境 B FY2026 EPS", pec="現價 ÷ 資料商 NTM 共識 EPS（隱含）", ncs="淨現金占市值",
                                        pai="實體 AI 子列（機器人與 Robotaxi 鏡頭）占 FY2026 合併營收（情境 B）", paiv="實體 AI 子列占估值比重（以 FY2030 營收占比代；情境 B）",
                                        hum="實體 AI 子列占 FY2030 合併營收（情境 B）", its="手機鏡頭占 FY2027 合併營收（情境 B）", ocs="光通訊占 FY2028 合併營收（情境 B）",
                                        tvs="終值占企業價值（情境 B）").items()}
@@ -60,7 +60,7 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（新台幣百萬元）", dd="負債 D（有息借款含租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(上限, 無風險利率)＋加減", ronic="RONIC",
-                                       nc="淨現金（負值＝淨負債；推算至 2026-09-30，含私募股款）").items()}
+                                       nc="淨現金（負值＝淨負債；2026-09-30，含 10 月私募股款）").items()}
 DT = dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）",
           stub="＋Stub 期 FCFF（FY2026 FCFF × Stub 比例）", oth="＋長期投資（帳面）− 非控制權益（帳面）")
@@ -150,9 +150,9 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
                              [f"@DCF!A{DK['ronic']}", f"@DCF!B{DK['ronic']}|p2"], [f"@DCF!A{DK['g']}", f"@DCF!B{DK['g']}|p2"]]},
     {"type": "table", "caption": "DCF 彙總（新台幣百萬元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("pvtv", "n0"), ("ev", "n0"), ("tvsh", "p1"))]},
-    {"type": "table", "collapse": True, "summary": "展開：折現率組成、淨現金與股數（淨現金為推算）", "head": ["項目", "數值"],
+    {"type": "table", "collapse": True, "summary": "展開：折現率組成、淨現金與股數", "head": ["項目", "數值"],
      "rows": [[il(k), iv(k, f)] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("kd", "p1"), ("sh_v", "n2"), ("nd_v", "n0"), ("debt_w", "n0"), ("pp_sh", "n2"),
-                                            ("pp_px", "n1"), ("fcf_q3", "n0"), ("lt_inv", "n0"), ("mi_bv", "n1"))]
+                                            ("pp_px", "n1"), ("lt_inv", "n0"), ("mi_bv", "n1"))]
              + [[f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0"], [f"@DCF!A{DBR['stub']}", f"@DCF!B{DBR['stub']}|n0"], [f"@DCF!A{DBR['oth']}", f"@DCF!B{DBR['oth']}|n0"]]},
     {"type": "table", "caption": "上檔歸因、倍數與實體 AI 比重", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe0", "x1"), ("pe1", "x1"), ("pec", "x1"), ("pe2", "n2"), ("wk", ""),
@@ -219,10 +219,10 @@ drivers = {"id": "drivers", "title": "驅動因子：手機鏡頭、光通訊、
                              ("lens_k", "p0"), ("rshr_B", "p0"), ("fx", "n2"))),
     {"type": "h3", "text": "三、利潤結構與全公司（現金流、資產負債、折現）"},
     ptab("有敏感度區間的參數", (("gm_fy27_B", "p1"), ("gm_lt_B", "p1"), ("gm_adj", "p1"), ("opx_r", "p1"), ("nonop_x", "n0"), ("tax_w", "p1"), ("da_est", "n0"), ("cx_est", "n0"), ("cx_27", "n0"),
-                             ("fc_cx", "p1"), ("fc_cx_lt", "p1"), ("da_life", "n0"), ("fc_wc", "p0"), ("fcf_q3", "n0"), ("beta", "n3"), ("erp", "p1"), ("kd", "p1"),
+                             ("fc_cx", "p1"), ("fc_cx_lt", "p1"), ("da_life", "n0"), ("fc_wc", "p0"), ("beta", "n3"), ("erp", "p1"), ("kd", "p1"),
                              ("g_adj", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
-    {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、私募、推算的淨現金與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["oct_rev", "cash_base", "debt_base", "lt_inv", "mi_bv", "sh_base", "pp_sh", "pp_px", "div_q3", "nd_v", "debt_w", "sh_v", "payout"]]}]}
+    {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、私募、淨現金與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["oct_rev", "cash_base", "debt_base", "lt_inv", "mi_bv", "sh_base", "pp_sh", "pp_px", "nd_v", "debt_w", "sh_v", "payout"]]}]}
 
 RE = wb["對帳"]
 RC_END = find(RC, "機器人與 Robotaxi 鏡頭營收 FY2030", exact=False)

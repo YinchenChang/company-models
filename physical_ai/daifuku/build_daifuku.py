@@ -1,4 +1,4 @@
-# 大福（6383.T）個股模型 v0.2 — AI實體應用 Project（線 5 倉儲物流自動化；並說明線 5 未涵蓋之半導體無塵室搬運）
+# 大福（6383.T）個股模型 v0.3 — AI實體應用 Project（線 5 倉儲物流自動化；並說明線 5 未涵蓋之半導體無塵室搬運）
 # 用法：python3 physical_ai/daifuku/build_daifuku.py   → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json
 # 會計年度＝曆年（12 月決算；2025 年起由 3 月決算改 12 月決算）。日本基準（J-GAAP），2026 年底起預定改採 IFRS。金額：十億日圓（¥B）；股數：百萬股；EPS、股價：日圓。
 # 結構：README、In、Hist、Q（官方報告分部＋客戶產業別）、PL（三情境：產業營收→標準損益表→現金流）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
@@ -10,8 +10,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261225"
+VER = "v0.3"
+DATE = "20261231"
 NAME = f"{DATE}_Daifuku大福個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -30,7 +30,7 @@ YCL = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_2026110
 JGB10 = "日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 physical_ai/nabtesco、thk 同一取值，跨模型一致；逾期）"
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方）"
-L5 = "physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx"
+L5 = "physical_ai/lines/warehouse/dist/20261226_倉儲物流單位經濟_v0.2.xlsx"
 THX = "physical_ai/thk/dist/20261224_THK個股模型_v0.2.xlsx"
 KGS = "stockanalysis.com KION statistics（2026-11-23 價 30.66 歐元、前瞻 P/E 8.17）https://stockanalysis.com/quote/etr/KGX/statistics/"
 ATS = "stockanalysis.com AutoStore statistics（2026-11-23 價 15.55 挪威克朗、前瞻 P/E 24.04）https://stockanalysis.com/quote/osl/AUTO/statistics/"
@@ -127,12 +127,12 @@ inp("px", "股價（2026-11-20 收盤）", "¥", None, 4129, None, "Verified", Y
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同上", "")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
 inp("sh_out", "流通股數（2026-09-30；發行 379.830231 − 自己株式 7.604739）", "百萬股", None, "=379.830231-7.604739", None, "Derived", TS3Q + "：期末發行済株式数、自己株式数（Verified）", "含董事報酬信託 0.375 在自己株式內（未另調）；可轉債 449.58 億日圓視為負債，未計稀釋")
-inp("sh_v", "評價日股數（流通股數 − 庫藏股買回，視為全數執行）", "百萬股", None, "=sh_out-MIN(bb_sh,bb_cap/px*1000)", None, "Derived", "買回上限見 H 節 bb_sh、bb_cap；股數與金額兩個上限取先到者", "DCF 標準規格第 3 節；買回金額同時自股權價值扣除")
+inp("sh_v", "評價日股數（流通股數 − 已完成的庫藏股買回）", "百萬股", None, "=sh_out-MIN(bb_sh,bb_cap/px*1000)", None, "Derived", "買回上限見 H 節 bb_sh、bb_cap；股數與金額兩個上限取先到者", "DCF 標準規格第 3 節；買回金額同時自股權價值扣除")
 inp("cash_v", "現金及銀行存款（2026-09-30）", "¥B", None, 256.621, None, "Verified", TS3Q + "：256,621", "")
 inp("debt_v", "借款及附新股預約權可轉債（2026-09-30；短期借款 1.844＋可轉債 44.958）", "¥B", None, "=1.844+44.958", None, "Verified", TS3Q + "（原值相加）；與資料商總負債 46.8 一致（" + SAS + "）", "可轉債轉換則減債增股；稀釋 EPS 約 −4%（9M 164.07 vs 171.15）")
 inp("lease_v", "租賃負債代理（其他非流動負債 15.514 − 2025 年底 8.052）", "¥B", 0.0, "=15.514-8.052", 15.514, "Derived", TS3Q + "：2026 年起適用新租賃會計準則，租賃負債併入「其他」；增加數為代理", "低案 0；高案＝其他非流動負債全額")
 inp("mi_v", "非支配股東權益（2026-09-30）", "¥B", None, 0.09, None, "Verified", TS3Q + "：90 百萬日圓", "")
-inp("stub_frac", "Stub 期（2026-09-30 → 評價日 2026-12-31）", "年", None, "=(DATE(2026,12,31)-DATE(2026,9,30))/365", None, "Derived", "", "Stub FCFF＝FY2026 FCFF × stub_frac")
+inp("stub_frac", "Stub 期（2026-09-30 → 評價日 2026-12-31）", "年", None, "=(DATE(2026,12,31)-DATE(2026,9,30))/365", None, "Derived", "＝(評價日 − 資產負債表日) ÷ 365", "Stub FCFF＝FY2026 FCFF × stub_frac")
 inp("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.02817, None, "Verified", JGB10, "")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
 inp("crp", "日本國家風險溢酬", "%", None, 0.0091, None, "Verified", "Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 physical_ai/nabtesco、thk 同值）", "")
@@ -140,8 +140,8 @@ inp("beta", "β（5 年，Blume 調整 0.67β＋0.33）", "x", "=E{r}-0.3", "=0.
 inp("kd", "稅前負債成本", "%", None, "=rf+0.005", None, "Assumed", "rf ＋ 0.5pt（可轉債與借款）", "")
 inp("g_cap", "永續成長率上限", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)", "")
 inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）；高案 +5pt", "")
-inp("wacc_adj", "WACC 調整（只用於 Sens ±1pt）", "pt", -0.01, 0.0, 0.01, "Assumed", "", "")
-inp("dps_tgt", "評價日到目標時點之每股股利", "¥", None, "=dps_q4+45", None, "Assumed", "FY2026 期末 50（2027-03 支付）＋FY2027 中間（假設 45）", "")
+inp("wacc_adj", "WACC 調整（只用於 Sens ±1pt）", "pt", -0.01, 0.0, 0.01, "Assumed", "敏感度用開關，基準 0", "")
+inp("dps_tgt", "評價日到目標時點之每股股利", "¥", None, 78, None, "Verified", "公司 FY2025 已發放年度股利 78 日圓（決算短信股利欄）", "DCF 標準規格第 3a 節：取最近一次已發放的年度股利，不用公司預想或自行假設；前版 95（期末 50＋中間 45）")
 inp("t_tgt", "評價日到目標時點（年）", "年", None, 1.0, None, "Derived", "2026-12-31 → 2027-12-31", "")
 inp("w_dcf", "DCF 權重（其餘為 Comparable：同業前瞻 P/E）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺大福對同業 10 年前瞻 P/E 比值歷史）", "第 10 節第 18、47 條：列為承重輸入")
@@ -163,7 +163,7 @@ inp("pe_self", "大福現行前瞻 P/E（換算至 2026-11-20）", "x", None, "=
 inp("cons_tp", "賣方平均目標價（15 位；資料商 2026-11-24 頁面，第 3 季決算後）", "¥", None, 7328.67, None, "Interested-party", SAS, "只作對照，不進模型", DV)
 
 sec("H. v0.2 新增：庫藏股買回、電子訂單與受注殘（公司自己的數據）")
-inp("bb_sh", "庫藏股買回上限：股數", "百萬股", None, 6.6, None, "Interested-party", TB9 + "：上限 660 萬股（占流通 1.77%）、400 億日圓，2026-11-12 至 2027-01-31 市場買進", "視為全數執行（Assumed）；設 0 即還原前版", CO)
+inp("bb_sh", "庫藏股買回：已完成並計入的股數", "百萬股", None, 0, None, "Assumed", TB9 + "：上限 660 萬股（占流通 1.77%）、400 億日圓，2026-11-12 至 2027-01-31 市場買進", "期末資產負債表日後的買回只計已完成且有公告原文的部分；11 月實際買回公告未讀到原文，故計 0。前版視為全數執行（6.6），但同業比較那一腿只減股數、沒有扣現金；設 6.6 即還原前版", CO)
 inp("bb_cap", "庫藏股買回上限：金額", "¥B", None, 40.0, None, "Interested-party", TB9, "", CO)
 inp("o9_el", "電子訂單 9M'26", "¥B", None, 412.7, None, "Interested-party", TB9 + "：4,127 億（前年同期 1,706 億）", "上半年 203.2（" + PR2Q + "）→ 第 3 季單季約 209.5（Derived）；只作 Recon 對照", CO)
 inp("bl_9", "受注殘（2026-09-30）", "¥B", None, 929.4, None, "Interested-party", TB9 + "：9,294 億", "2026-06-30 逾 7,400 億（" + PR2Q + "）；只作 Recon 對照", CO)
@@ -403,7 +403,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                  ("企業價值 EV", f"=B{t}+B{t+3}"),
                  ("＋淨現金（2026-09-30）", "=dcf_nc"),
                  ("＋Stub 期 FCFF（FY2026 FCFF × stub_frac）", f"=PL!F{R['fcff']}*stub_frac"),
-                 ("− 庫藏股買回金額（2026-11-12 起；視為全數執行）", "=-MIN(bb_sh*px/1000,bb_cap)"),
+                 ("− 庫藏股買回金額（只計已完成部分；In 頁 bb_sh）", "=-MIN(bb_sh*px/1000,bb_cap)"),
                  ("股權價值", f"=B{t+4}+B{t+5}+B{t+6}+B{t+7}"),
                  ("每股價值（評價日）", f"=MAX(0,B{t+8})/sh_v*1000"),
                  ("DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", f"=B{t+9}*(1+ke)^t_tgt-dps_tgt"),
@@ -819,7 +819,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 ## 版本紀錄
 - v0.1（2026-11-24）：初版；估值評等 中立。
-- {VER}（12 月 25 日）修正紀錄：FY2027 電子營收年增改用公司自己的電子訂單推估（20% → 30%）；Eisenmann 全年化 8pt → 20pt；銷管費用彈性 0.7 → 1.0；計入庫藏股買回；同業加入 SMC；修正敏感度中同業本益比的高低案與終值替代法評等沿用舊股價的錯誤；新增只看單一估值方法、WACC 加 2 個百分點、同業不計 SMC、只看同業比較且不計 SMC 五案（最後一案會單獨變成買進）；電子訂單與 9 月底受注殘取自媒體轉述，標記由 Verified 改為 Interested-party（數值不變）；安川電機的前瞻 P/E 改讀上銀模型 v0.2（資料商 12 月 15 日頁面 16.95 倍，原用 9 月 16 日頁面），Fanuc 改用同一來源的 11 月 27 日頁面。
+- v0.3（2026-12-31）：依外部稽核修正，營運假設未改。期間股利改用最近一次已發放的年度股利 78 日圓（原用預想 95）；未完成的庫藏股買回不再先扣股數（原視為全數執行，但同業比較那一腿沒有扣現金）；倉儲物流線改讀 v0.2（本模型讀的四列數值相同）。加權目標價 4,966 → 4,931 日圓，評等中立不變。
+- v0.2（12 月 25 日）修正紀錄：FY2027 電子營收年增改用公司自己的電子訂單推估（20% → 30%）；Eisenmann 全年化 8pt → 20pt；銷管費用彈性 0.7 → 1.0；計入庫藏股買回；同業加入 SMC；修正敏感度中同業本益比的高低案與終值替代法評等沿用舊股價的錯誤；新增只看單一估值方法、WACC 加 2 個百分點、同業不計 SMC、只看同業比較且不計 SMC 五案（最後一案會單獨變成買進）；電子訂單與 9 月底受注殘取自媒體轉述，標記由 Verified 改為 Interested-party（數值不變）；安川電機的前瞻 P/E 改讀上銀模型 v0.2（資料商 12 月 15 日頁面 16.95 倍，原用 9 月 16 日頁面），Fanuc 改用同一來源的 11 月 27 日頁面。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

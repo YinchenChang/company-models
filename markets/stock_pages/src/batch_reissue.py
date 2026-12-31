@@ -77,7 +77,7 @@ def facts(t, L):
     """頁面與登錄清單 → 現價、目標價、評等、模型版本、現價日。"""
     mv, d = SUB.search(t).groups()
     lead = t[t.index("重點觀察</h3>"):]
-    return {"px": head(L, "最新收盤", "現價"), "tp": head(L, "加權目標價"), "r": RATE.search(lead)[1].strip(), "mver": mv, "d": d}
+    return {"px": head(L, "最新收盤", "現價", "模型現價"), "tp": head(L, "加權目標價"), "r": RATE.search(lead)[1].strip(), "mver": mv, "d": d}
 
 
 def old_record(old, d0, ver0):
@@ -206,6 +206,12 @@ def hide_tp(t):
             b = b.replace('<th class="n">目標價</th>', "", 1)
             b = re.sub(r'(<tr><td class="">[^<]*</td><td class="n">[^<]*</td>)<td class="n">[^<]*</td>(<td class="n">[^<]*</td><td class="">[^<]*</td></tr>)', r"\1\2", b)
         return b
+    t = re.sub(r"加權目標價由 [\d,.]+ 變成 [\d,.]+，|加權目標價 [\d,.]+、(?=上檔)", "", t)   # 觀察名單說明框（2026-12-31）
+    def prev(m):   # 供同一批重跑用的前次值：只留比例（現價＝1），不留目標價
+        q = '&quot;' if '&quot;' in m[0] else '"'
+        px, tp = (float(re.search(rf"{q}{k}{q}: ([\d.]+)", m[0])[1]) for k in ("px", "tp"))
+        return re.sub(rf"({q}tp{q}: )[\d.]+", rf"\g<1>{tp / px:.6f}", re.sub(rf"({q}px{q}: )[\d.]+", r"\g<1>1.0", m[0]))
+    t = re.sub(r'data-prev="[^"]*"|<!--batch:.*?-->', prev, t)
     return re.sub(r"<!--(RERATE|FIXNOTE)-->.*?<!--/\1-->", box, t, flags=re.S)
 
 

@@ -964,7 +964,8 @@
 "sbc_ratio_2029": "INP_314",
 "sbc_ratio_2030": "INP_315",
 "val_comp_method": "INP_316",
-"spacex_gw_price": "INP_317"
+"spacex_gw_price": "INP_317",
+"val_ntm_fwd_switch": "INP_318"
 },
 "CHK": {
 "src_rows": "C01",
