@@ -13,8 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))   # 公司檔案解析程式三張地圖共用同一份（唯讀引用，不複製）
 from profiles_md import load_all, public_text  # noqa: E402
 CSS = os.path.join(ROOT, "markets", "invest_map", "template.html")   # 版面樣式沿用 AI 算力地圖（同一套 CSS 變數與元件）
-BUILT = "2026-12-30"
-CLOSE_DATE = "2026-12-29"
+BUILT = "2027-01-01"
+CLOSE_DATE = "2026-12-30"
 ALIAS = {"TSLA-EV": "TSLA", "300124-M": "300124", "1810-EV": "1810"}   # 同一公司多列：讀同一份模型（v0.7 起含匯川伺服列、小米汽車列）
 PKEY = {"TSLA-EV": "TSLA", "TSLA-RT": "TSLA", "1810-EV": "1810", "300124-M": "300124"}   # 同一公司多列：讀同一份公司檔案
 
