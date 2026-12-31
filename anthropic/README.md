@@ -1,5 +1,7 @@
 # Anthropic 收支模型
 
+> **2026-12-31 算式修正（同版重建，股價與其他輸入不變）：** 終值基期在虧損時原本仍乘（1−稅率），等於認列一筆拿不到的稅負抵減；改為 EBIT−MAX(0,EBIT)×稅率（個股DCF標準規格 v1.1）。只影響終值與企業價值的顯示數字（負得更多），目標價與評等不變。
+
 > **2026-12-19 輸入改由 CSV 擁有、不再讀前一版 xlsx（優先於本檔其餘各節）**
 > - 依據：規則檔《範圍_AI供應鏈》第 28 條（資料以 CSV 儲存、計算由程式執行；Excel 只是成品）。
 > - 輸入的唯一來源：data/inputs/src.csv（SRC_ANT）、data/inputs/src_not_found.csv、data/inputs/inp.csv（Inputs）；原 `data/anthropic_src.yaml`、`anthropic_inputs.yaml` 已刪除（git 歷史可查）。格式見 `../tools/textdb/rows_csv.py`。改輸入一律改 CSV。

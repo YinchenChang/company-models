@@ -101,6 +101,7 @@ if os.environ.get("KAORI_ROWMAP"):
 sys.path.insert(0, os.path.join(ROOT, "tools", "in_layout")); import apply_in_layout  # noqa: E402
 apply_in_layout.apply(wb, f"v{VER}", BUILT)  # In 頁版面（個股模型原則第 8 節；數值不變）
 out = sys.argv[1]
+import sys as _s, os as _o0; _s.path.insert(0, _o0.path.join(_o0.path.dirname(_o0.path.dirname(_o0.path.abspath(__file__))), "tools")); import ntm_weights as _nw; _nw.add(wb)   # 同業法年度權重隨股價日自動算（2026-12-31）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "kaori")  # 每週換價（tools/weekly_px/README.md）
 wb.save(out)
 print("saved", out, BUILD_ID)

@@ -984,9 +984,9 @@ def engine(b, val=True, ops=True):
         b.row(v, "df", "折現因子", "x", lambda y: f"1/(1+{W})^{R('tm', y)}", fmt="0.000", years=FCY)
         b.row(v, "q1fcfv", "減：評價日前的 FY27Q1 實績（營業現金流 − 股票薪酬 − 公司口徑資本支出）", "US$B",
               lambda y: f"{q1('ocf')}-{q1('sbc')}-{q1('capex_co')}" if Q1ON else "0", years=[2027], note="v0.3.1：評價日 2026-09-30，FY2027 只折現第二至第四季")
-        b.row(v, "fcf_val", "評價用自由現金流＝營業現金流 − 股票薪酬 − 資本支出＋影子效益 ×（1 − 稅率）（FY2027 為評價日後部分）", "US$B",
-              lambda y: f"{R('ocf', y)}-{R('sbc', y)}-{R('capex', y)}+{R('shadow', y)}*(1-tax_f)" + (f"*(1-v_off)-{R('q1fcfv', y)}" if y == 2027 else ""), years=FCY,
-              note="修正一：F2 股票薪酬視為現金成本；F1 讀法 2 影子效益；在帳融資租賃本金不扣，改在權益橋減負債（F6）；FY2027 影子效益只計評價日後的比例")
+        b.row(v, "fcf_val", "評價用自由現金流＝營業現金流 − 股票薪酬 − 資本支出 − 稅後業外收支＋影子效益 ×（1 − 稅率）（FY2027 為評價日後部分）", "US$B",
+              lambda y: f"{R('ocf', y)}-{R('sbc', y)}-{R('capex', y)}-" + (f"({R('oie', y)}-{q1('oie')})" if (y == 2027 and Q1ON) else R("oie", y)) + f"*(1-tax_f)+{R('shadow', y)}*(1-tax_f)" + (f"*(1-v_off)-{R('q1fcfv', y)}" if y == 2027 else ""), years=FCY,
+              note="業外收支主要是利息，負債已在權益橋扣除，不再從現金流重複扣（2026-12-31 更正）；修正一：F2 股票薪酬視為現金成本；F1 讀法 2 影子效益；在帳融資租賃本金不扣，改在權益橋減負債（F6）；FY2027 影子效益只計評價日後的比例")
         b.row(v, "pv", "評價用自由現金流現值", "US$B", lambda y: f"{R('fcf_val', y)}*{R('df', y)}", years=FCY)
         b.row(v, "sum_pv", "明確期現值合計（FY2027–FY2032）", "US$B", lambda y: f"SUM({RG('pv', 2027, 2032)})", scalar=True)
         b.row(v, "nopat", "永續起點 NOPAT（FY2032 評價口徑營業利益 ×（1＋g）×（1 − 稅率））", "US$B", lambda y: f"{R('oi_val', 2032)}*(1+{V['g']})*(1-tax_f)", scalar=True)
@@ -1034,8 +1034,8 @@ def engine(b, val=True, ops=True):
             b.row(v, "n" + ek, f"分部加總：{lab}（NTM EBITDA × 倍數）", "US$B",
                   (lambda ek_, m_: lambda y: f"({V['w_ntm']}*{R(ek_, 2028)}+(1-{V['w_ntm']})*{R(ek_, 2029)})*{m_}{mm}")(ek, m), scalar=True)
         b.row(v, "sev", "分部加總 EV（目標價時點）", "US$B", lambda y: R("ne_aimod") + "+" + "+".join(R("n" + ek) for ek, _, _ in SOTP), scalar=True)
-        b.row(v, "stub", "加：FY2027 年底 → 目標價時點的非 AI 自由現金流（FY2028 評價用自由現金流 − AI 模組自由現金流）× t_stub", "US$B",
-              lambda y: f"({R('fcf_val', 2028)}-{R('ai_fcf', 2028)})*{V['t_stub']}", scalar=True,
+        b.row(v, "stub", "加：FY2027 年底 → 目標價時點的非 AI 自由現金流（FY2028 評價用自由現金流＋稅後業外收支 − AI 模組自由現金流）× t_stub", "US$B",
+              lambda y: f"({R('fcf_val', 2028)}+{R('oie', 2028)}*(1-tax_f)-{R('ai_fcf', 2028)})*{V['t_stub']}", scalar=True,
               note="修正三：非 AI 各線用目標價時點 NTM EBITDA，此段現金流不在 EV 也不在淨現金；AI 模組已含 FY2028 全年")
         b.row(v, "sbr", "加：淨現金（FY2027 年底）＋OpenAI 持股 − 在帳融資租賃負債＋期間非 AI 自由現金流", "US$B", lambda y: f"{R('netcash', 2027)}-rst_sti+{V['oai']}+inv_oth-{R('fl_bal', 2027)}+{R('stub')}", scalar=True,
               note="同業 EV 含租賃；Microsoft EBITDA 已扣營業租金、未扣融資租賃折舊 → 減融資租賃負債")
@@ -1202,7 +1202,7 @@ vset("band", "價格帶（DCF 不如預期～順利）", [f"=D{r_dcf12}", f"=B{r
 vset("pe28", "現價 ÷ FY2028 EPS（模型）", [f"=px/{BL[s].ref('eps', 2028)}" for s in SC], "0.0", "A／B／C；評價口徑 EPS（讀法 2）")
 vset("tpe28", "加權目標價 ÷ FY2028 EPS（基準）", [f"={B3('tp')}/{BL['B'].ref('eps', 2028)}"], "0.0")
 vset("meth", "目標價方法", None, "@")
-VW[f"B{VR_['meth']}"] = ("DCF：評價用自由現金流（營業現金流 − 股票薪酬 − 公司口徑資本支出＋自用 AI 影子效益稅後），WACC（CAPM：rf 5.00%（2026-10-26，沿用 v0.3）、Blume β、ERP 5%；kd＝rf＋10 年期 AAA 利差；負債含融資租賃），"
+VW[f"B{VR_['meth']}"] = ("DCF：評價用自由現金流（營業現金流 − 股票薪酬 − 公司口徑資本支出 − 稅後業外收支＋自用 AI 影子效益稅後），WACC（CAPM：rf 5.00%（2026-10-26，沿用 v0.3）、Blume β、ERP 5%；kd＝rf＋10 年期 AAA 利差；負債含融資租賃），"
                          "FY2027–FY2032 明確期（FY2029 後 MW 新增速度收斂），永續期 NOPAT ×（1 − g ÷ WACC）÷（WACC − g），g 3%；評價日 2026-09-30（FY2027 只計第二至第四季），以股東權益成本 ke 推到目標價時點（股價日＋12 個月）並扣期間股利（v0.3.12 起；淨現金扣受限短期投資 4.0、加 OpenAI 以外非營業投資 16.685）。"
                          f"SOTP：AI 基礎設施模組 DCF；Azure 其他 {PXC['median']['value']}×（非 AI 雲端 8 家）、M365 cloud／授權／產業／Frontier {PXP['medians']['sw']}×（企業軟體 5 家，不含 MSFT）、搜尋與廣告 {PXA['median']['value']}×（6 家）、"
                          f"XBOX {PXP['medians']['game']}×（遊戲 3 家 TTM）、Windows {PXP['medians']['pc']}×（PC 3 家 TTM；同業倍數為 2026-11-20 換價：企業軟體的 ORCL、CRM 已分離淨負債，其餘同業 repo 內無市值，仍為倍數 × 收盤比的整體縮放〔近似〕），乘目標價時點 NTM EBITDA（股票薪酬加回）；加 FY2027 年底淨現金、FY2027 年底到目標價時點的非 AI 自由現金流與 OpenAI 持股（24% × 852 ×（1 − 20%）；10-Q FY27Q1）、減在帳融資租賃負債。")

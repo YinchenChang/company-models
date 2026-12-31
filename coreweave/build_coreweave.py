@@ -899,7 +899,7 @@ for y in range(2026, 2033):
 V.cell(r, 1, "  永續期 NOPAT 基礎（FY2032 調整後 EBITDA − SBC − 穩態汰換與機房折舊；稅後）")
 for j, s in enumerate(SC):
     T = TR[s]
-    V.cell(r, 3 + j, f"=(K{T['ebitda']}-K{T['sbc']}-K{T['conn']}*(cx_vr200/life_ai+own_share*fac_cx/fac_life)/1000)*(1-tax_lt)".replace("K", "Thesis!K")).number_format = "#,##0.00"
+    V.cell(r, 3 + j, f"=(K{T['ebitda']}-K{T['sbc']}-K{T['conn']}*(cx_vr200/life_ai+own_share*fac_cx/fac_life)/1000)-MAX(0,(K{T['ebitda']}-K{T['sbc']}-K{T['conn']}*(cx_vr200/life_ai+own_share*fac_cx/fac_life)/1000))*tax_lt".replace("K", "Thesis!K")).number_format = "#,##0.00"
 V.cell(r, 6, "穩態折舊＝在役 MW × VR200 每 MW 資本支出 ÷ 年限（＝穩態汰換資本支出）"); DC["tvb"] = r; r += 1
 V.cell(r, 1, "  永續價值（FY2032 年底；NOPAT ×(1＋g)×(1 − g ÷ RONIC) ÷ (WACC − g)）"); V.cell(r, 2, 6.25)
 for j in range(3):

@@ -244,7 +244,7 @@ def build(ctx):
     X = dict(zip(SCN, "CDE"))
     s3 = lambda f: [f(s) for s in SCN]  # noqa: E731
     row("pvx", "明確期現值合計（2026Q4–2032）", "$B", s3(lambda s: f"=SUM(C{P['d' + s + '_pv']}:I{P['d' + s + '_pv']})"))
-    row("tvn", "終值 NOPAT(2033)＝EBIT(2033) ×（1 − 稅率）（不抵 NOL）", "$B", s3(lambda s: f"=J{P['d' + s + '_ebit']}*(1-{tax})"))
+    row("tvn", "終值 NOPAT(2033)＝EBIT(2033) − MAX(0, EBIT) × 稅率（不抵 NOL）", "$B", s3(lambda s: f"=J{P['d' + s + '_ebit']}-MAX(0,J{P['d' + s + '_ebit']})*{tax}"))
     row("tv", "終值（2032 年底）＝NOPAT(2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)", "$B", s3(lambda s: f"={X[s]}{P['tvn']}*(1-{c('g')}/{c('ronic')})/({c('wacc')}-{c('g')})"))
     row("pvtv", "終值現值（折現年數＝2032 期中＋0.5）", "$B", s3(lambda s: f"={X[s]}{P['tv']}/(1+{c('wacc')})^($I${P['t']}+{c('mid')})"))
     row("ev", "企業價值 EV", "$B", s3(lambda s: f"={X[s]}{P['pvx']}+{X[s]}{P['pvtv']}"), bold=True)

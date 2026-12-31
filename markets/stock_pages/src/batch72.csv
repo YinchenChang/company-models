@@ -71,3 +71,4 @@ ibiden,Ibiden,4062,Ibiden,simple.py ibiden
 intc,英特爾,INTC,Intel,simple.py intc
 arm,Arm,ARM,Arm,simple.py arm
 hanmi,韓美半導體,042700,韓美半導體,simple.py hanmi
+microsoft,Microsoft,MSFT,Microsoft,hyper.py msft

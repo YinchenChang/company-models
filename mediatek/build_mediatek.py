@@ -677,8 +677,8 @@ for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
     V.cell(i, 4, dt); V.cell(i, 5, src); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "手機 SoC（高通）＋ASIC 設計（博通、邁威爾、世芯、創意）；不含 A 股（非 A 股公司，Andy 2026-10-25 11:53）")
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "#,##0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(ntm_w27*{_PE(c, 2027)}+ntm_w28*{_PE(c, 2028)}+ntm_w29*{_PE(c, 2029)})" for c in "BCD"), None, None], "#,##0.00",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")')
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "#,##0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -785,7 +785,7 @@ rec("FY2027 EPS vs Citi", "=citi_eps27", pl("eps", 2027), "經濟日報 2026-08-
 rec("FY2028 EPS vs 凱基", "=kgi_eps28", pl("eps", 2028), "凱基 2026-07-23", "差距 >30%：見 README", fmt="#,##0.00")
 rec("FY2028 EPS vs Citi", "=citi_eps28", pl("eps", 2028), "經濟日報 2026-08-03", "", fmt="#,##0.00")
 rec("FY2027 營收 vs 凱基", "=kgi_rev27", pl("rev", 2027), "凱基 2026-07-23", "", fmt="#,##0.0")
-rec("共識前瞻 12 月 EPS vs 模型（情境加權 2／12 × FY2027＋10／12 × FY2028）", "=cons_feps", lambda s: f"=Val!B{T['feps']}", "stockanalysis 前瞻 P/E 推得", "三欄同值（情境加權）", fmt="#,##0.00")
+rec("共識前瞻 12 月 EPS vs 模型（情境加權；年度權重依目標時點）", "=cons_feps", lambda s: f"=Val!B{T['feps']}", "stockanalysis 前瞻 P/E 推得", "三欄同值（情境加權）", fmt="#,##0.00")
 RC.cell(rr_, 1, "D. 校準與份額").font = BOLD; rr_ += 1
 rec("k_x（ASIC 校準係數）", None, lambda s: f"=PL!D{PB[s]['kx']}", "公司 FY2026 資料中心 ÷ 未校準", "1＝市場層 TPU 顆數 × 5% × Broadcom 模型單價與公司說法一致；> 1＝公司說法高於市場層推算（現值見本列 C 欄）", fmt="0.000")
 rec("非 ASIC 毛利率（FY2026 殘差）", None, lambda s: f"=PL!D{PB[s]['gmx']}", "FY2026 毛利殘差", "FY2025 47.5%（全部非 ASIC）", fmt="0.00%")
@@ -957,7 +957,7 @@ SB_W = engine(SE, _t0 + 6, "案例區塊：Wattonomics 錨定（情境 B × wta�
 for _y in FADE:   # 淨利率收斂目標：情境 B 規則（FY2029 淨利率 × 0.9）套用在本案例自己的 FY2029
     _c = SE[f"{FC[_y]}{SB_W['nim']}"]; assert "fade_mB" in _c.value; _c.value = _c.value.replace("fade_mB", f"($G{SB_W['nim']}*0.9)")
 _ew = lambda y: f"{FC[y]}{SB_W['eps']}"; _eb = lambda y: f"PL!{FC[y]}{SUMR[('B', 'eps')]}"
-_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, T, [(2027, "2/12"), (2028, "10/12")], "#,##0.00")
+_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, T, [(2027, "ntm_w27"), (2028, "ntm_w28"), (2029, "ntm_w29")], "#,##0.00")
 # v0.3：DCF 改為標準版（FCFF＋WACC）：本路徑在 DCF 頁另寫一個明細區塊（與三情境同式），覆寫 _wta_tp_t 的舊股東現金流 DCF 列
 _RW = ddetail(dpaths({"B": SB_W}, "Sens!", lab="Wattonomics 錨定 × 情境", names=("B",)), "Sens 案例路徑：Wattonomics 錨定（情境 B × wta）FCFF 明細（未進基準）")
 _wr = int(_W["tp_w"][1:]) - 3
@@ -1210,6 +1210,7 @@ if os.environ.get("COORD_RUN") != "1":
     _a2 = str(wb["README"]["A2"].value)
     if _a2.startswith("版本：v0.3.8（"):
         wb["README"]["A2"].value = "版本：v0.4（2026-12-24：ASIC 毛利率與第二顆 ASIC 單價改用公司說法；前版 v0.3.8，2026-12-07）；" + _a2[3:]
+import sys as _s, os as _o0; _s.path.insert(0, _o0.path.join(_o0.path.dirname(_o0.path.dirname(_o0.path.abspath(__file__))), "tools")); import ntm_weights as _nw; _nw.add(wb)   # 同業法年度權重隨股價日自動算（2026-12-31）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mediatek")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("MTK_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

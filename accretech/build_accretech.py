@@ -471,8 +471,8 @@ p1 = q + 2; pl_ = q + 1 + len(PEERS)
 V.cell(pl_ + 1, 1, "並列參考（不進目標價）：東京精密自身前瞻 P/E"); V.cell(pl_ + 1, 3, "=sa_fpe").number_format = "0.0"; V.cell(pl_ + 1, 4, "2026-09-29"); V.cell(pl_ + 1, 5, "stockanalysis.com；本公司長期低於同業（見第 2 節十年 P/E）")
 q = pl_ + 2
 tset(q, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{p1}:C{pl_})", None, None], "0.0", "日本半導體設備同業：Disco（研削／切割同業）、東京威力科創（探針台同業）、Advantest（測試）、Lasertec、Kokusai Electric")
-tset(q + 1, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(5/12*{c}{EPSR[2027]}+7/12*{c}{EPSR[2028]})" for s, c in zip(SC, "BCD")), None, None], "#,##0",
-     "約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 5／12 × FY2027（2027-04～2028-03）＋7／12 × FY2028（會計年度 4–3 月，依月份調整）")
+tset(q + 1, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(ntm_w27*{c}{EPSR[2027]}+ntm_w28*{c}{EPSR[2028]}+ntm_w29*{c}{EPSR[2029]})" for s, c in zip(SC, "BCD")), None, None], "#,##0",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")')
 tset(q + 2, "comptp", "Comparable 目標價", [f"=B{q}*B{q + 1}", None, None], "#,##0", "同業中位數 × 上列 EPS")
 q += 4
 V.cell(q, 1, "0.3 結論").font = BOLD; T["h03"] = q
@@ -1260,5 +1260,6 @@ print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='依�
 _c = next((c for row in wb["Val"].iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith("現價＝In 頁 px（2026-11-20 收盤")), None)
 if _c is not None: _c.value = "現價＝In 頁 px（收盤日見 In 頁）"   # 原寫死 2026-11-20 收盤 11,185
 print(_vn.apply(wb, prev='v0.3.9', ver='v0.3.10', built="2026-12-25", note='上游重建——設備市場模型 v0.2（2027 年設備支出上修、三情境不再相同）與 2029 年保守顆數係數 0.60 → 0.512；本模型的輸入、公式、股價與同業倍數都沒有改（觀察名單，價格凍結在 12 月 18 日）。加權目標價 10,468 → 11,060，中立不變；同版更正 Val 頁一處寫死的現價日期', short='上游重建（設備市場 v0.2、2029 年保守顆數係數），中立不變'))
+import sys as _s, os as _o0; _s.path.insert(0, _o0.path.join(_o0.path.dirname(_o0.path.dirname(_o0.path.abspath(__file__))), "tools")); import ntm_weights as _nw; _nw.add(wb, (2028, 3, 31))   # 同業法年度權重隨股價日自動算（2026-12-31）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "accretech")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

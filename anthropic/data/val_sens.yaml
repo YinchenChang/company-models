@@ -1,6 +1,6 @@
 note: tools/val_sens.py 產生；LibreOffice 重算整本活頁簿後的 VAL_TP_W；勿手改
 model: 20261228_Anthropic_v0.3.2.xlsx
-date: '2026-12-28'
+date: '2026-12-31'
 base_tp: 90.4493018441944
 base_rating: 放空
 cases:
@@ -28,7 +28,7 @@ cases:
   three_scenarios: true
 - key: m3
   name: 營收估計只用方法三（歷史同類公司）
-  tp_lo: 50.8803641665851
+  tp_lo: 50.880364166585
   tp_hi: 90.4493018441944
   lo_label: 只用方法三
   hi_label: 基準（三法中位數）
@@ -39,7 +39,7 @@ cases:
   three_scenarios: true
 - key: oldrev
   name: 回到舊營收做法（成長率沿用 OpenAI 模型；成本不隨營收放大）
-  tp_lo: 74.0386624917367
+  tp_lo: 74.0386624917366
   tp_hi: 90.4493018441944
   lo_label: 舊做法
   hi_label: 基準
@@ -61,13 +61,13 @@ cases:
   three_scenarios: true
 - key: floor
   name: 算力成本占營收下限：三情境一律 58%／45%
-  tp_lo: 67.2265061249558
+  tp_lo: 67.2265061249557
   tp_hi: 97.3175348679046
   lo_label: 58%（Q3 實際）
   hi_label: 45%
   rating_lo: 強力放空
   rating_hi: 放空
-  up_lo: -0.571942025846661
+  up_lo: -0.571942025846662
   up_hi: -0.380340445661089
   three_scenarios: true
 - key: ncr
@@ -84,7 +84,7 @@ cases:
 - key: price
   name: API 牌價每年降 35%／25%（基準 15%）
   tp_lo: 14.0203937634648
-  tp_hi: 71.5327948686025
+  tp_hi: 71.5327948686024
   lo_label: 每年降 35%
   hi_label: 每年降 25%
   rating_lo: 強力放空
@@ -112,7 +112,7 @@ cases:
   rating_lo: 放空
   rating_hi: 放空
   up_lo: -0.424073224346297
-  up_hi: -0.419605799595327
+  up_hi: -0.419605799595328
   three_scenarios: true
 - key: spxgw
   name: SpaceX 合約每 GW 年付款 50／18.1（十億美元；只影響換算電力）
@@ -127,7 +127,7 @@ cases:
   three_scenarios: true
 - key: wacc
   name: WACC ±1pt
-  tp_lo: 88.4353024655531
+  tp_lo: 88.435302465553
   tp_hi: 92.8909151222968
   lo_label: WACC＋1pt
   hi_label: WACC−1pt
@@ -175,7 +175,7 @@ cases:
   hi_label: ERP 4%
   rating_lo: 放空
   rating_hi: 放空
-  up_lo: -0.438085038059017
+  up_lo: -0.438085038059018
   up_hi: -0.406205983057568
   overrides_lo:
     val_erp: 0.06
@@ -184,7 +184,7 @@ cases:
 - key: ronic
   name: RONIC＝WACC＋5pt
   tp_lo: 90.4493018441944
-  tp_hi: 92.0346754188103
+  tp_hi: 92.0346754188102
   lo_label: 基準（RONIC＝WACC）
   hi_label: RONIC＝WACC＋5pt
   rating_lo: 放空
@@ -196,7 +196,7 @@ cases:
     val_ronic_add: 0.05
 - key: extg
   name: 延伸期 2033 營收年增 5%／15%
-  tp_lo: 89.1899315571652
+  tp_lo: 89.1899315571651
   tp_hi: 91.7737697692731
   lo_label: ext_g33 5%
   hi_label: ext_g33 15%
@@ -211,7 +211,7 @@ cases:
 - key: extm
   name: 延伸期 EBIT 利益率加碼 +5pt／+10pt（至 2033）
   tp_lo: 92.7334355822288
-  tp_hi: 95.0175693202633
+  tp_hi: 95.0175693202632
   lo_label: +5pt
   hi_label: +10pt
   rating_lo: 放空
@@ -251,7 +251,7 @@ cases:
 - key: roll
   name: Amazon 滾存可轉換票據 1,547.68M 股不計（v0.2.4 以前口徑）
   tp_lo: 90.4493018441944
-  tp_hi: 98.813962762808
+  tp_hi: 98.8139627628079
   lo_label: 基準（計入）
   hi_label: 不計
   rating_lo: 放空
@@ -264,7 +264,7 @@ cases:
 - key: nol
   name: 2026Q4 以前 NOL 視為無限（明確期不繳稅）
   tp_lo: 90.4493018441944
-  tp_hi: 91.6239862215077
+  tp_hi: 91.6239862215076
   lo_label: 基準
   hi_label: NOL 無限
   rating_lo: 放空
@@ -304,7 +304,7 @@ cases:
     val_comp_method: 0
 - key: oa
   name: 超額配售不計（現金 −12.2、股數 −147M）
-  tp_lo: 90.4724033003757
+  tp_lo: 90.4724033003756
   tp_hi: 90.4493018441944
   lo_label: 不計
   hi_label: 基準（計入）
@@ -343,13 +343,13 @@ cases:
   overrides_hi: {}
 - key: sbcadd
   name: EBIT 照扣全部股權報酬（舊讀法：不加回 14.2 與既有獎酬攤銷）
-  tp_lo: 89.7882512938924
+  tp_lo: 89.7882512938923
   tp_hi: 90.4493018441944
   lo_label: 舊讀法
   hi_label: 基準（只扣未來新授）
   rating_lo: 放空
   rating_hi: 放空
-  up_lo: -0.428282396824326
+  up_lo: -0.428282396824327
   up_hi: -0.424073224346297
   overrides_lo:
     val_sbc_addback_switch: 0

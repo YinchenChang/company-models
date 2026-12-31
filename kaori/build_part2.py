@@ -84,8 +84,8 @@ for nm, tk, pe, src in PEERS:
     V.cell(r_, 4, "2026-11-20"); V.cell(r_, 5, "P/E＝2026-11-20 收盤（價格檔）÷ 資料商前瞻 EPS；" + src); V.cell(r_, 6, "Interested-party（賣方共識）"); r_ += 1
 P2 = r_ - 1; T["p1"], T["p2"] = P1, P2
 tset(r_, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{P1}:C{P2})", None, None], "0.0", "8 家同業；高力自身不入中位數；中國 A 股不列（結構性溢價）"); r_ += 1
-tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(0.16666666666666666*PL!{FC[2027]}{PB[s]['eps']}+0.8333333333333334*PL!{FC[2028]}{PB[s]['eps']})" for s in SC), None, None], "0.00",
-     "1/6 × FY2027 EPS＋5/6 × FY2028 EPS（評價日 2026-12-31 後 12 個月；同其他模型）"); r_ += 1
+tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(ntm_w27*PL!{FC[2027]}{PB[s]['eps']}+ntm_w28*PL!{FC[2028]}{PB[s]['eps']}+ntm_w29*PL!{FC[2029]}{PB[s]['eps']})" for s in SC), None, None], "0.00",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")'); r_ += 1
 tset(r_, "comptp", "Comparable 目標價", [f"=B{T['pmed']}*B{T['feps']}", None, None], "#,##0.00", "同業中位數 × 上列 EPS"); r_ += 2
 V.cell(r_, 1, "0.3 結論").font = BOLD; r_ += 1
 hdr(V, r_, ["項目", "數值", "上檔空間", "", "說明"]); T["h3"] = r_; r_ += 1

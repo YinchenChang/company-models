@@ -55,7 +55,7 @@ bofa_gm28,0.3,%,Interested-party,,,同上：2026 29%、2027 約 30%（低段）�
 px,572.0,NT$,Verified,,,Yahoo Finance 日線收盤 2026-11-05（3711.TW；第 35 點統一價格日）,,股價（2026-11-05 收盤）,v0.2.3 為 2026-11-04 收盤 627.00；v0.2.1 為 2026-10-30 收盤 668.00（富邦）,
 pe_ttm,47.32,x,Interested-party,,,https://tw.stock.yahoo.com/quote/3711,,近 12 月 P/E（Yahoo 奇摩股市，10-27 盤中）,stockanalysis ADR 49.19（10-26）,
 fpe,26.99,x,Interested-party,,,https://stockanalysis.com/stocks/asx/,,前瞻 P/E（stockanalysis，ADR，10-26）,3Q26 財報前,source
-cons_feps,=2/12*bofa_eps27+10/12*bofa_eps28,NT$,Derived,,,BofA 2026-10-14（單一券商；與本模型 12 個月後前瞻 EPS 同口徑）,,共識前瞻 12 月 EPS（BofA：2／12 × FY2027＋10／12 × FY2028；單一券商）,賣方共識前瞻 EPS：未找到,
+cons_feps,=ntm_w27*bofa_eps27+(1-ntm_w27)*bofa_eps28,NT$,Derived,,,BofA 2026-10-14（單一券商；與本模型 12 個月後前瞻 EPS 同口徑）,,共識前瞻 12 月 EPS（BofA FY2027、FY2028，年度權重同模型；單一券商）,賣方共識前瞻 EPS：未找到,
 cons_tp,900.0,NT$,Interested-party,,,https://finance.technews.tw/2026/10/14/ase-technology-holding-co-ltd-reported-better-than-expected-results-for-the-third-quarter-of-2026/：BofA 目標價 800 → 900（20 倍目標 P/E；2026-10-14）,,市場共識目標價（以 BofA 單一券商代替）,賣方平均目標價：未找到；經濟日報 2026-10-16：法人目標價調升近一成（無數字）,source
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
