@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-31",
+ "source": "data/relmult_hist/peer_ps.d/20261231/kuaishou.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "kuaishou": {
+   "ticker": "KUAISHOU",
+   "own_ps": 0.58,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.8716,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "META": 7.4538,
+      "PINS": 2.3994,
+      "RDDT": 6.554,
+      "TENCENT": 3.3438,
+      "BIDU": 1.0118,
+      "WB": 0.7166
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 3.2199999999999998,
+      "n_peers": 6
+     },
+     "change_vs_db": -0.10819875776397514,
+     "note": ""
+    }
+   }
+  }
+ }
+}

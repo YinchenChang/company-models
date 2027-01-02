@@ -1,0 +1,38 @@
+{
+ "as_of": "2026-12-30",
+ "source": "data/relmult_hist/peer_ps.d/20261231/nri.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "nri": {
+   "ticker": "NRI",
+   "own_ps": 5.0805,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.92055,
+     "n_peers": 8,
+     "n_listed": 8,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "TIS": 1.5438,
+      "BIPROGY": 1.2656,
+      "FUJITSU": 2.0954,
+      "NSSOL": 1.9947,
+      "OBIC": 21.7265,
+      "ACN": 1.8464,
+      "CTSH": 1.2571,
+      "INFY": 2.3682
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 1.565,
+      "n_peers": 8
+     },
+     "change_vs_db": 0.22718849840255584,
+     "note": ""
+    }
+   }
+  }
+ }
+}

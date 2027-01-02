@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-12-31",
+ "source": "data/relmult_hist/peer_ps.d/20261231/atlassian.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "atlassian": {
+   "ticker": "TEAM",
+   "own_ps": 4.6583,
+   "groups": {
+    "all": {
+     "peer_median_ps": 4.4507,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "MNDY": 2.1096,
+      "ZM": 5.095,
+      "DOCU": 4.4507,
+      "HUBS": 2.1691,
+      "NOW": 5.491,
+      "ADSK": 5.6117,
+      "WDAY": 3.8208
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 7.710000000000001,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.4227367055771726,
+     "note": ""
+    }
+   }
+  }
+ }
+}

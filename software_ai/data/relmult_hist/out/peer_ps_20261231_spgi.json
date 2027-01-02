@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-31",
+ "source": "data/relmult_hist/peer_ps.d/20261231/spgi.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "spgi": {
+   "ticker": "SPGI",
+   "own_ps": 9.3025,
+   "groups": {
+    "all": {
+     "peer_median_ps": 8.90945,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "MCO": 9.9993,
+      "MSCI": 13.4986,
+      "ICE": 9.2061,
+      "LSEG": 5.4889,
+      "FDS": 4.408,
+      "VRSK": 8.6128
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 8.719999999999999,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.021725917431192787,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "as_of": "2026-12-31",
+ "source": "data/relmult_hist/peer_ps.d/20261231/spotify.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "spotify": {
+   "ticker": "SPOT",
+   "own_ps": 6.354,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.2409,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "NFLX": 5.1473,
+      "DIS": 2.2243,
+      "GOOGL": 7.3345,
+      "META": 7.4538
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 6.74,
+      "n_peers": 4
+     },
+     "change_vs_db": -0.07405044510385761,
+     "note": ""
+    }
+   }
+  }
+ }
+}

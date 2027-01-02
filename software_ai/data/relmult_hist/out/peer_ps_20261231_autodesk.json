@@ -1,0 +1,35 @@
+{
+ "as_of": "2026-12-31",
+ "source": "data/relmult_hist/peer_ps.d/20261231/autodesk.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "autodesk": {
+   "ticker": "ADSK",
+   "own_ps": 5.6117,
+   "groups": {
+    "all": {
+     "peer_median_ps": 5.2455,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "ADBE": 2.9538,
+      "PTC": 7.8594,
+      "BSY": 6.7739,
+      "TRMB": 3.4071,
+      "FIG": 5.2455
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 5.57,
+      "n_peers": 5
+     },
+     "change_vs_db": -0.05825852782764818,
+     "note": ""
+    }
+   }
+  }
+ }
+}

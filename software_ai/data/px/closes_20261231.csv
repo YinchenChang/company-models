@@ -1,0 +1,147 @@
+﻿代號,Yahoo 代號,幣別,價格日,收盤價,來源,備註
+ACN,ACN,USD,2026-12-31,234.039993,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ADBE,ADBE,USD,2026-12-31,202.199997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ADSK,ADSK,USD,2026-12-31,218.449997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ALIBABA,9988.HK,HKD,2026-12-31,81.050003,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,港股普通股；ADS（BABA）1 ADS＝8 股
+APP,APP,USD,2026-12-31,493.23999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+BAH,BAH,USD,2026-12-31,109.919998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+BANDAINAMCO,7832.T,JPY,2026-12-30,7293.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+BIDU,BIDU,USD,2026-12-31,58.009998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+BIPROGY,8056.T,JPY,2026-12-30,5626.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+BZ,BZ,USD,2026-12-31,14.7,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CACI,CACI,USD,2026-12-31,719.450012,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CAPCOM,9697.T,JPY,2026-12-30,4708.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CHKP,CHKP,USD,2026-12-31,192.570007,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CRM,CRM,USD,2026-12-31,152.529999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CRWD,CRWD,USD,2026-12-31,269.570007,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CTSH,CTSH,USD,2026-12-31,61.560001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CYBERAGENT,4751.T,JPY,2026-12-30,1247.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+DDOG,DDOG,USD,2026-12-31,200.729996,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+DOCU,DOCU,USD,2026-12-31,82.629997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+DT,DT,USD,2026-12-31,54.869999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+EPAM,EPAM,USD,2026-12-31,159.619995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ESTC,ESTC,USD,2026-12-31,80.669998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+FDS,FDS,USD,2026-12-31,310.119995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+FTNT,FTNT,USD,2026-12-31,213.669998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+FUJITSU,6702.T,JPY,2026-12-30,4308.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+GEN,GEN,USD,2026-12-31,34.59,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+GIB,GIB,USD,2026-12-31,85.769997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+GLOB,GLOB,USD,2026-12-31,40.900002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+GOOGL,GOOGL,USD,2026-12-31,281.25,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+HITACHI,6501.T,JPY,2026-12-30,6008.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+HUBS,HUBS,USD,2026-12-31,159.320007,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+INFY,INFY,USD,2026-12-31,11.92,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+INTU,INTU,USD,2026-12-31,274.98999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+KAKAO,035720.KS,KRW,2026-12-30,31600.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+KOEITECMO,3635.T,JPY,2026-12-30,2107.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+KONAMI,9766.T,JPY,2026-12-30,32650.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+KUAISHOU,1024.HK,HKD,2026-12-31,22.120001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+LDOS,LDOS,USD,2026-12-31,140.020004,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+LYCORP,4689.T,JPY,2026-12-30,528.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+MAN,MAN,USD,2026-12-31,43.419998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+MCO,MCO,USD,2026-12-31,474.390015,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+MDB,MDB,USD,2026-12-31,281.720001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+MERCARI,4385.T,JPY,2026-12-30,3721.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+META,META,USD,2026-12-31,703.130005,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+MNDY,MNDY,USD,2026-12-31,68.050003,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+MONOTARO,3064.T,JPY,2026-12-30,2301.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NAUKRI,NAUKRI.NS,INR,2026-12-31,1150.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NAVER,035420.KS,KRW,2026-12-30,155100.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NEC,6701.T,JPY,2026-12-30,6198.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NET,NET,USD,2026-12-31,410.410004,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NEXON,3659.T,JPY,2026-12-30,3413.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NINTENDO,7974.T,JPY,2026-12-30,9707.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NOW,NOW,USD,2026-12-31,81.629997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NRI,4307.T,JPY,2026-12-30,7753.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+NSSOL,2327.T,JPY,2026-12-30,4440.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+OBIC,4684.T,JPY,2026-12-30,7033.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+OKTA,OKTA,USD,2026-12-31,248.970001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+PANW,PANW,USD,2026-12-31,514.169983,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+PERSOL,2181.T,JPY,2026-12-30,276.799988,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+PINS,PINS,USD,2026-12-31,19.58,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+PLTR,PLTR,USD,2026-12-31,210.539993,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+PYPL,PYPL,USD,2026-12-31,54.48,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+QLYS,QLYS,USD,2026-12-31,250.960007,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+RAKUTEN,4755.T,JPY,2026-12-30,600.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+RANDSTAD,RAND.AS,EUR,2026-12-31,43.669998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,報價中繼資料的最近成交價（日線缺當日，取 regularMarketPrice）
+RDDT,RDDT,USD,2026-12-31,104.870003,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+RECRUIT,6098.T,JPY,2026-12-30,16650.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+RELX,RELX,USD,2026-12-31,42.540001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+RHI,RHI,USD,2026-12-31,34.060001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+S,S,USD,2026-12-31,39.290001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+SAMSUNGSDS,018260.KS,KRW,2026-12-30,298000.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+SAP,SAP,USD,2026-12-31,205.240005,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,ADR（美元）；法蘭克福掛牌見 SAP_DE
+SEEK,SEK.AX,AUD,2026-12-31,13.49,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+SNOW,SNOW,USD,2026-12-31,312.799988,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+SPGI,SPGI,USD,2026-12-31,466.76001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+SQUAREENIX,9684.T,JPY,2026-12-30,3629.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TEAM,TEAM,USD,2026-12-31,127.769997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TENCENT,0700.HK,HKD,2026-12-31,349.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TIS,3626.T,JPY,2026-12-30,4518.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TRENDMICRO,4704.T,JPY,2026-12-30,8404.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TRI,TRI,USD,2026-12-31,101.150002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TTD,TTD,USD,2026-12-31,14.53,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TTWO,TTWO,USD,2026-12-31,204.850006,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TWLO,TWLO,USD,2026-12-31,174.380005,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+U,U,USD,2026-12-31,52.75,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+VRSK,VRSK,USD,2026-12-31,213.490005,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+WB,WB,USD,2026-12-31,5.13,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+WDAY,WDAY,USD,2026-12-31,167.440002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+WIT,WIT,USD,2026-12-31,2.04,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+WKL,WKL.AS,EUR,2026-12-31,97.800003,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,報價中繼資料的最近成交價（日線缺當日，取 regularMarketPrice）
+XYZ,XYZ,USD,2026-12-31,71.68,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ZIP,ZIP,USD,2026-12-31,7.76,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ZM,ZM,USD,2026-12-31,88.25,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ZOZO,3092.T,JPY,2026-12-30,1105.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+ZS,ZS,USD,2026-12-31,301.119995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+SAP_DE,SAP.DE,EUR,2026-12-30,195.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,報價中繼資料的最近成交價（日線缺當日，取 regularMarketPrice）
+TEP,TEP.PA,EUR,2026-12-31,64.220001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TCS,TCS.NS,INR,2026-12-31,2518.899902,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+OMC,OMC,USD,2026-12-31,89.82,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+MEITUAN,3690.HK,HKD,2026-12-31,69.900002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+CNXC,CNXC,USD,2026-12-31,29.57,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+G,G,USD,2026-12-31,43.349998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Genpact
+EXLS,EXLS,USD,2026-12-31,45.779999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+TTEC,TTEC,USD,2026-12-31,4.05,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+WPP,WPP,USD,2026-12-31,25.950001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,美國 ADR；1 ADR＝5 股倫敦普通股（股數須以 ADR 等值計，營收換美元）
+WPP_L,WPP.L,GBp,2026-12-31,412.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,倫敦普通股，單位便士（GBp）；P/S 計算須除以 100 換英鎊
+PUB,PUB.PA,EUR,2026-12-31,105.449997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Publicis Groupe
+DENTSU,4324.T,JPY,2026-12-30,3494.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,電通集團
+HAVAS,HAVAS.AS,EUR,2026-12-31,18.549999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+HCLTECH,HCLTECH.NS,INR,2026-12-31,1434.5,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,
+BABA,BABA,USD,2026-12-31,82.190002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,美國 ADS；1 ADS＝8 股普通股
+PDD,PDD,USD,2026-12-31,86.480003,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,美國 ADS；1 ADS＝4 股普通股
+JD,JD,USD,2026-12-31,26.67,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,美國 ADS；1 ADS＝2 股 A 類普通股
+TCOM,TCOM,USD,2026-12-31,41.549999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,美國 ADS；1 ADS＝1 股普通股
+FX_EURUSD,EURUSD=X,USD per EUR,2026-12-31,1.059715,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_USDJPY,JPY=X,JPY per USD,2026-12-31,162.427002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_USDKRW,KRW=X,KRW per USD,2026-12-31,1333.609985,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_USDHKD,HKD=X,HKD per USD,2026-12-31,7.84173,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_USDCNY,CNY=X,CNY per USD,2026-12-31,6.7052,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_USDCAD,CAD=X,CAD per USD,2026-12-31,1.4424,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_USDINR,INR=X,INR per USD,2026-12-31,93.681297,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_GBPUSD,GBPUSD=X,USD per GBP,2026-12-31,1.270083,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+FX_AUDUSD,AUDUSD=X,USD per AUD,2026-12-31,0.64714,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,匯率
+AMZN,AMZN,USD,2026-12-31,270.019989,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,阿里巴巴同業
+SE,SE,USD,2026-12-31,74.669998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,拼多多同業；美國 ADS（1 ADS＝1 股）
+MELI,MELI,USD,2026-12-31,1478.849976,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,拼多多同業
+NFLX,NFLX,USD,2026-12-31,62.34,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Netflix 本公司
+DIS,DIS,USD,2026-12-31,133.119995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Netflix 同業
+SPOT,SPOT,USD,2026-12-31,624.02002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Netflix 同業；美國掛牌普通股
+MSCI,MSCI,USD,2026-12-31,648.119995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,S&P Global 同業
+ICE,ICE,USD,2026-12-31,179.720001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,S&P Global 同業
+LSEG,LSEG.L,GBp,2026-12-31,11085.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,"S&P Global 同業；倫敦普通股，收盤單位便士 GBp（10,615 便士＝106.15 英鎊）"
+VEEV,VEEV,USD,2026-12-31,277.589996,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Veeva 本公司
+IQV,IQV,USD,2026-12-31,272.959991,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Veeva 同業
+ADP,ADP,USD,2026-12-31,317.76001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,ADP 本公司
+PAYX,PAYX,USD,2026-12-31,113.879997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,ADP 同業
+PAYC,PAYC,USD,2026-12-31,251.190002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,ADP 同業
+PTC,PTC,USD,2026-12-31,197.139999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Autodesk 同業
+BSY,BSY,USD,2026-12-31,35.93,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Autodesk 同業
+TRMB,TRMB,USD,2026-12-31,57.18,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Autodesk 同業
+FIG,FIG,USD,2026-12-31,13.69,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Autodesk 同業；Figma（2025-07 上市）
+SHOP,SHOP,USD,2026-12-31,172.110001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Shopify 本公司（NASDAQ）
+BKNG,BKNG,USD,2026-12-31,145.330002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Booking 本公司（NASDAQ）；2026-04-02 已 1 拆 25
+EXPE,EXPE,USD,2026-12-31,225.029999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Booking 同業
+ABNB,ABNB,USD,2026-12-31,178.100006,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,Booking 同業
+MEITU,1357.HK,HKD,2026-12-31,3.525,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 53264928584）,美圖公司 本公司（港交所）
