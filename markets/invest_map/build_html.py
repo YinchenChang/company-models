@@ -26,8 +26,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 
 
 # 頁首日期（tools/weekly_px/update_map.py 每週改寫這兩行；各市場的收盤日由 data/prices.csv 自動整理，見 price_note）
-BUILT = "2026-12-26"
-LAST_CLOSE = "2026-12-25"
+BUILT = "2027-01-02"
+LAST_CLOSE = "2026-12-31"
 # 模型狀態註記（data/model_status.csv：代號, 狀態）——偏離旗標旁顯示：最近／下次財報與模型更新計畫
 STATUS = {}
 _sf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "model_status.csv")
