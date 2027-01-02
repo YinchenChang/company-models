@@ -1,0 +1,42 @@
+{
+ "as_of": "2027-01-01",
+ "source": "data/relmult_hist/peer_ps.d/20270101/tcs.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "tcs": {
+   "ticker": "TCS",
+   "own_ps": 3.2011,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.92,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 5,
+     "stale": [
+      "INFY(2026-12-31)",
+      "WIT(2026-12-31)",
+      "ACN(2026-12-31)",
+      "CTSH(2026-12-31)",
+      "GIB(2026-12-31)"
+     ],
+     "peers": {
+      "INFY": 2.3682,
+      "WIT": 1.9936,
+      "HCLTECH": 2.7062,
+      "ACN": 1.8464,
+      "CTSH": 1.2571,
+      "GIB": 1.5001
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.62,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.18518518518518512,
+     "note": ""
+    }
+   }
+  }
+ }
+}

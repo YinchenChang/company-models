@@ -7517,33 +7517,33 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 2518.899902,
+    "value": 2506,
     "cell": "Val!B5",
     "file": "software_ai/tcs/dist/20261229_TCS個股模型_v0.3.xlsx",
     "label": "現價（INR）",
-    "date": "2026-12-31"
+    "date": "2027-01-01"
    },
    "ccy": "INR",
    "dcf": {
-    "value": 1542.69442231072,
+    "value": 1543.12607918145,
     "cell": "Val!B8",
     "file": "software_ai/tcs/dist/20261229_TCS個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權；INR）"
    },
    "comp": {
-    "value": 2899.58189858383,
+    "value": 2899.69949291766,
     "cell": "Val!B9",
     "file": "software_ai/tcs/dist/20261229_TCS個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；INR）"
    },
    "tp": {
-    "value": 2221.13816044728,
+    "value": 2221.41278604955,
     "cell": "Val!B10",
     "file": "software_ai/tcs/dist/20261229_TCS個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；INR）"
    },
    "upside": {
-    "value": -0.118211025899164,
+    "value": -0.113562335973842,
     "cell": "Val!B11",
     "file": "software_ai/tcs/dist/20261229_TCS個股模型_v0.3.xlsx",
     "label": "上檔空間（相對現價）"
@@ -7577,9 +7577,9 @@
    },
    "scen": {
     "values": [
-     2384.64106386296,
-     2241.15209962113,
-     2017.60737868389
+     2385.05041264071,
+     2241.44081028831,
+     2017.71911098087
     ],
     "cells": [
      "Val!C83",
@@ -7590,16 +7590,16 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；INR）"
    },
    "sbc_dcf": {
-    "value": 1542.69442231072,
+    "value": 1543.12607918145,
     "cell": "Val!B104",
     "file": "software_ai/tcs/dist/20261229_TCS個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（INR；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     1808.94829884148,
-     1577.8868077072,
-     1206.05577498698
+     1809.45967141613,
+     1578.32905109702,
+     1206.38654311563
     ],
     "cells": [
      "Val!C104",

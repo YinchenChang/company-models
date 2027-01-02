@@ -1,0 +1,33 @@
+{
+ "as_of": "2026-12-31",
+ "source": "data/relmult_hist/peer_ps.d/20270101/booking.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "booking": {
+   "ticker": "BKNG",
+   "own_ps": 3.8428,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.6344,
+     "n_peers": 3,
+     "n_listed": 3,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "EXPE": 1.6474,
+      "ABNB": 7.5058,
+      "TCOM": 2.6344
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 2.48,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.06225806451612903,
+     "note": ""
+    }
+   }
+  }
+ }
+}

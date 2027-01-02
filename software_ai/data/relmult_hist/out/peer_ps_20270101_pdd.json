@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-31",
+ "source": "data/relmult_hist/peer_ps.d/20270101/pdd.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "pdd": {
+   "ticker": "PDD",
+   "own_ps": 1.8271,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.10005,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "BABA": 1.2845,
+      "JD": 0.1824,
+      "MEITUAN": 0.9156,
+      "KUAISHOU": 0.58,
+      "SE": 1.5046,
+      "MELI": 1.9493
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.31,
+      "n_peers": 6
+     },
+     "change_vs_db": -0.16026717557251913,
+     "note": ""
+    }
+   }
+  }
+ }
+}
